@@ -33,6 +33,7 @@ import { UseCases } from "@/components/lab/UseCases";
 import { OevKort } from "@/components/lab/OevKort";
 import { Forside2, Price } from "@/components/lab/Forside2";
 import { Problem } from "@/components/lab/Problem";
+import { KontaktSide } from "@/components/forms/KontaktSide";
 import { FeatureBento } from "@/components/lab/FeatureBento";
 import { LoesningVideo } from "@/components/lab/LoesningVideo";
 import { OevDemo } from "@/components/lab/OevDemo";
@@ -847,7 +848,7 @@ export function NyForside({ miwa, toggle = false, uiMode = "off", hero = "video"
       {/* Marco 2026-11-07: "gå med den vi selv har og bare fjern den store produkt video for nu" (Lunar copy too recognisable). */}
       {hero === "lunar" ? <HeroLunar /> : hero === "pleo" ? <HeroPleo /> : <Hero toggle={toggle} media={miwa ? "none" : "stories"} navSwitch={!toggle} miwa={miwa} />}
       {miwa === "forloeb" && <MiwaForloeb />}
-      {layout === "ny" && system ? <Forside3 practice={practice === "b" ? <Oev3.B /> : undefined} pilot={pilot === "a" ? <Pilot3.A /> : undefined} /> : layout === "ny" ? <Forside2 problem={kritik ? <Problem udenDublet /> : undefined} price={kritik ? <Price key="r" tilbud /> : undefined} platform={aaben ? <LoesningVideo key="p" /> : undefined} practice={aaben ? <OevDemo /> : kritik ? <Oev3.B cta="Tilmeld jer" /> : practice === "a" ? <Oev3.A /> : practice === "b" ? <Oev3.B /> : practice === "c" ? <Oev3.C /> : undefined} pilot={pilot === "a" ? <Pilot3.A /> : pilot === "b" ? <Pilot3.B /> : pilot === "c" ? <Pilot3.C /> : undefined} sep={sep} steps={kritik ? <FeatureBento key="s" enKnap /> : start3 === "a" ? <Start3.A /> : start3 === "b" ? <Start3.B /> : start3 === "c" ? <Start3.C /> : undefined} /> : (<>
+      {layout === "ny" && system ? <Forside3 practice={practice === "b" ? <Oev3.B /> : undefined} pilot={pilot === "a" ? <Pilot3.A /> : undefined} /> : layout === "ny" ? <Forside2 kontakt={kritik ? <KontaktSide key="k" heading="h2" id="kontakt" stjerne /> : undefined} problem={kritik ? <Problem udenDublet /> : undefined} price={kritik ? <Price key="r" tilbud /> : undefined} platform={aaben ? <LoesningVideo key="p" /> : undefined} practice={aaben ? <OevDemo /> : kritik ? <Oev3.B cta="Tilmeld jer" /> : practice === "a" ? <Oev3.A /> : practice === "b" ? <Oev3.B /> : practice === "c" ? <Oev3.C /> : undefined} pilot={pilot === "a" ? <Pilot3.A /> : pilot === "b" ? <Pilot3.B /> : pilot === "c" ? <Pilot3.C /> : undefined} sep={sep} steps={kritik ? <FeatureBento key="s" enKnap /> : start3 === "a" ? <Start3.A /> : start3 === "b" ? <Start3.B /> : start3 === "c" ? <Start3.C /> : undefined} /> : (<>
       {/* Product video right after the hero (Marco 2026-11-10); versions on /preview/sektion-video, "/" unchanged. */}
       {VideoSek && <VideoSek />}
       {/* Feature strip = version F, tall photo cards (Marco 2026-11-03). */}
