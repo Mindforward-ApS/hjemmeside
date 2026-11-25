@@ -38,7 +38,7 @@ const card = "flex flex-col rounded-[20px] border bg-white p-6";
 
 export function FeatureBento({ enKnap = false }: { enKnap?: boolean } = {}) {
   // enKnap (preview 2026-11-25): no button on each card, one "Tilmeld jer" under the grid.
-  const Btn = (props: React.ComponentProps<typeof CardButton>) => (enKnap ? null : <Btn {...props} />);
+  const Btn = (props: React.ComponentProps<typeof CardButton>) => (enKnap ? null : <CardButton {...props} />);
   return (
     <section aria-labelledby="features-title" className="py-[100px]">
       <div className="w-full px-5 sm:px-[3.5vw]">
