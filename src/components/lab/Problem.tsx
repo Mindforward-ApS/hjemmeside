@@ -45,7 +45,7 @@ function Mark() {
   return <img src="/img/miwa-chat.png" alt="" aria-hidden width={43} height={36} className="block h-9 w-auto shrink-0" />;
 }
 
-export function Problem() {
+export function Problem({ udenDublet = false }: { udenDublet?: boolean } = {}) {
   return (
     <section id="problemet" className="relative overflow-x-clip bg-white pb-20 pt-24 sm:pb-24 sm:pt-[7.5rem]">
       <div className="w-full px-5 sm:px-[3.5vw]">
@@ -99,7 +99,7 @@ export function Problem() {
         </div>
 
         <div className="mt-12 flex flex-col items-center gap-5 text-center">
-          <p className={`${head} text-[1.375rem]`} style={{ color: ink }}>Giv hele holdet det samme udgangspunkt.</p>
+          {!udenDublet && <p className={`${head} text-[1.375rem]`} style={{ color: ink }}>Giv hele holdet det samme udgangspunkt.</p>}
           <GrebBtn href={appLinks.startBusiness}>Tilmeld jer</GrebBtn>
         </div>
       </div>

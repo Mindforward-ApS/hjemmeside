@@ -426,7 +426,7 @@ export function Price({ toggle = false, tilbud = false }: { toggle?: boolean; ti
           <ul className="mt-3 grid gap-2.5">
             {items.map((x) => <li key={x} className="flex items-center gap-2.5 text-[0.9375rem] leading-[1.35]" style={{ color: "#1a1614" }}><CheckIcon size={16} weight="bold" aria-hidden className="shrink-0" style={{ color: "#f8400a" }} />{x}</li>)}
           </ul>
-          <Link href={planHref[p.href]} className={`nf-focus nf-press mt-auto flex h-11 translate-y-0 items-center justify-center gap-2 rounded-full text-[0.9375rem] font-semibold transition ${p.featured ? "text-white hover:bg-black" : "border hover:bg-[#f7f5f3]"}`} style={p.featured ? { background: "#0f0d0c", marginTop: 22 } : { borderColor: "#dcd7d3", color: "#0f0d0c", marginTop: 22 }}>{p.cta} {arrow}</Link>
+          <Link href={planHref[p.href]} className={`nf-focus nf-press mt-auto flex h-11 translate-y-0 items-center justify-center gap-2 rounded-full text-[0.9375rem] font-semibold transition ${p.featured ? "text-white hover:bg-black" : "border hover:bg-[#f7f5f3]"}`} style={p.featured ? { background: "#0f0d0c", marginTop: 22 } : { borderColor: "#dcd7d3", color: "#0f0d0c", marginTop: 22 }}>{tilbud && p.href !== "contact" ? (privatMode ? "Tilmeld dig" : "Tilmeld jer") : p.cta} {arrow}</Link>
           {/* The free trial is for the priced plans; Enterprise keeps an invisible copy on desktop for the line-up. */}
           {tilbud && <p aria-hidden={!p.unit || undefined} className={`mt-3 text-center text-[0.8125rem] ${p.unit ? "" : "invisible max-lg:hidden"}`} style={{ color: "#6b625d" }}>7 dages gratis prøve · ingen binding</p>}
         </div>
@@ -639,14 +639,14 @@ function Sec({ sep, k, children }: { sep?: Sep; k: number; children: React.React
   return inner;
 }
 
-export function Forside2({ practice, pilot, sep, steps, platform, price }: { practice?: React.ReactNode; pilot?: React.ReactNode; sep?: Sep; steps?: React.ReactNode; platform?: React.ReactNode; price?: React.ReactNode } = {}) {
+export function Forside2({ practice, pilot, sep, steps, platform, price, problem }: { practice?: React.ReactNode; pilot?: React.ReactNode; sep?: Sep; steps?: React.ReactNode; platform?: React.ReactNode; price?: React.ReactNode; problem?: React.ReactNode } = {}) {
   const parts = [platform ?? <Platform key="p" />, steps ?? <FeatureBento key="s" />, <Cases key="c" />, practice ?? <Practice key="o" />, pilot ?? <Pilot key="l" />, price ?? <Price key="r" />, <Faq key="f" />, <KontaktSide key="k" heading="h2" id="kontakt" />];
   return (
     <div style={{ background: c.page }}>
       {/* In white areas the white cards and buttons switch to the page colour so they still read as cards. */}
       <style>{`[data-tone="white"] .bg-white { background-color: ${c.page}; } [data-tone="sand"] .bg-white { background-color: #fff; }`}</style>
       {/* Marco 2026-11-23: the problem comes right after the hero; the video testimonials row is gone (the videos are in the hero). */}
-      <Problem />
+      {problem ?? <Problem />}
       {parts.map((node, k) => <Sec key={k} sep={sep} k={k}>{node}</Sec>)}
     </div>
   );

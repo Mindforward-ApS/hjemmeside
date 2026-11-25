@@ -71,7 +71,7 @@ export function A() {
 }
 
 /* B · Tekst venstre, kort højre (light) */
-export function B() {
+export function B({ cta = "Prøv øvemiljøet" }: { cta?: string } = {}) {
   return (
     <section id="saadan" className="py-[120px]">
       <div className={`${wrap} grid items-stretch gap-6 lg:grid-cols-[1fr_1.2fr]`}>
@@ -104,7 +104,7 @@ export function B() {
               <div className="mt-4 flex gap-2">
                 {["ChatGPT", "Copilot", "Claude"].map((t) => <span key={t} className="rounded-full px-3 py-1.5 text-[0.8125rem] font-semibold" style={{ background: c.page, color: c.ink }}>{t}</span>)}
               </div>
-              <div className="mt-6"><Pill href={appLinks.startBusiness}>Prøv øvemiljøet</Pill></div>
+              <div className="mt-6"><Pill href={appLinks.startBusiness}>{cta}</Pill></div>
             </div>
           </div>
         </div>
