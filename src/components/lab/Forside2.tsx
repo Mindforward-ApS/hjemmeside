@@ -389,7 +389,7 @@ function Pilot() {
    prices are the approved ones (content/priser.ts). */
 const planHref = { business: appLinks.startBusiness, private: appLinks.buyPrivate(), contact: "/kontakt" } as const;
 
-export function Price({ toggle = false }: { toggle?: boolean } = {}) {
+export function Price({ toggle = false, tilbud = false }: { toggle?: boolean; tilbud?: boolean } = {}) {
   // Follows the Erhverv / Privat choice in the top bar (Marco 2026-11-11). On /priser, which has no top bar, the
   // section shows its own Erhverv / Privat switch (toggle).
   // Layout (Marco 2026-11-23, "præcis på samme måde"): intro column with three facts and customer logos at the bottom,
@@ -417,6 +417,9 @@ export function Price({ toggle = false }: { toggle?: boolean } = {}) {
           </div>
           <p className="mt-3 flex items-baseline gap-2"><span className={`${head} whitespace-nowrap text-[2.5rem] !font-semibold leading-none tracking-[-0.03em]`} style={{ color: "#0f0d0c" }}>{p.price}</span>{p.unit && <span className="text-[1rem]" style={{ color: "#4a4440" }}>/{unitMain}</span>}</p>
           <p className="mt-2 text-[0.9375rem]" style={{ color: "#6b625d" }}>{p.unit ? unitRest.join(" ") : "Pris efter antal brugere"}</p>
+          {/* Preview (Marco 2026-11-25): the launch offer shown where the price is decided, not only in the top bar. */}
+          {/* Enterprise keeps an invisible copy, so the three cards stay the same height and their tops line up. */}
+          {tilbud && <p aria-hidden={!p.unit || undefined} className={`mt-3 text-[0.875rem] font-semibold ${p.unit ? "" : "invisible max-lg:hidden"}`} style={{ color: "#b93a0a" }}>50 % rabat det første år for de første {privatMode ? "100 kunder" : "20 virksomheder"}</p>}
         </div>
         <div className="flex flex-1 flex-col border-t px-5 pb-5 pt-4" style={{ borderColor: "#e8e4e1" }}>
           <p className="text-[0.9375rem]" style={{ color: "#4a4440" }}>{privatMode ? "Det får du" : "Det får I"}</p>
@@ -424,6 +427,8 @@ export function Price({ toggle = false }: { toggle?: boolean } = {}) {
             {items.map((x) => <li key={x} className="flex items-center gap-2.5 text-[0.9375rem] leading-[1.35]" style={{ color: "#1a1614" }}><CheckIcon size={16} weight="bold" aria-hidden className="shrink-0" style={{ color: "#f8400a" }} />{x}</li>)}
           </ul>
           <Link href={planHref[p.href]} className={`nf-focus nf-press mt-auto flex h-11 translate-y-0 items-center justify-center gap-2 rounded-full text-[0.9375rem] font-semibold transition ${p.featured ? "text-white hover:bg-black" : "border hover:bg-[#f7f5f3]"}`} style={p.featured ? { background: "#0f0d0c", marginTop: 22 } : { borderColor: "#dcd7d3", color: "#0f0d0c", marginTop: 22 }}>{p.cta} {arrow}</Link>
+          {/* The free trial is for the priced plans; Enterprise keeps an invisible copy on desktop for the line-up. */}
+          {tilbud && <p aria-hidden={!p.unit || undefined} className={`mt-3 text-center text-[0.8125rem] ${p.unit ? "" : "invisible max-lg:hidden"}`} style={{ color: "#6b625d" }}>7 dages gratis prøve · ingen binding</p>}
         </div>
       </div>
     );
@@ -634,8 +639,8 @@ function Sec({ sep, k, children }: { sep?: Sep; k: number; children: React.React
   return inner;
 }
 
-export function Forside2({ practice, pilot, sep, steps, platform }: { practice?: React.ReactNode; pilot?: React.ReactNode; sep?: Sep; steps?: React.ReactNode; platform?: React.ReactNode } = {}) {
-  const parts = [platform ?? <Platform key="p" />, steps ?? <FeatureBento key="s" />, <Cases key="c" />, practice ?? <Practice key="o" />, pilot ?? <Pilot key="l" />, <Price key="r" />, <Faq key="f" />, <KontaktSide key="k" heading="h2" id="kontakt" />];
+export function Forside2({ practice, pilot, sep, steps, platform, price }: { practice?: React.ReactNode; pilot?: React.ReactNode; sep?: Sep; steps?: React.ReactNode; platform?: React.ReactNode; price?: React.ReactNode } = {}) {
+  const parts = [platform ?? <Platform key="p" />, steps ?? <FeatureBento key="s" />, <Cases key="c" />, practice ?? <Practice key="o" />, pilot ?? <Pilot key="l" />, price ?? <Price key="r" />, <Faq key="f" />, <KontaktSide key="k" heading="h2" id="kontakt" />];
   return (
     <div style={{ background: c.page }}>
       {/* In white areas the white cards and buttons switch to the page colour so they still read as cards. */}
