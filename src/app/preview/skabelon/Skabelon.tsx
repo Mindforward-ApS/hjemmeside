@@ -53,7 +53,15 @@ function Head({ eyebrow, title, intro, dark = false, center = false }: { eyebrow
 }
 
 // Image / video spot: a calm sand block with a label (no dashed wireframe look).
-function Media({ label, ratio = "aspect-[4/3]", dark = false, icon = "play", className = "" }: { label: string; ratio?: string; dark?: boolean; icon?: IconName; className?: string }) {
+// With `src` the real picture is shown (label = alt text); without it a placeholder block.
+function Media({ label, src, ratio = "aspect-[4/3]", dark = false, icon = "play", className = "" }: { label: string; src?: string; ratio?: string; dark?: boolean; icon?: IconName; className?: string }) {
+  if (src) {
+    return (
+      <div className={`${ratio} relative w-full overflow-hidden rounded-[28px] ${className}`}>
+        <Image src={src} alt={label} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+      </div>
+    );
+  }
   return (
     <div role="img" aria-label={label} className={`${ratio} relative grid w-full place-items-center overflow-hidden rounded-[28px] ${dark ? "bg-white/[0.06] text-white/55" : "bg-[#efe7e1] text-[#5a4a44]"} ${className}`}>
       <span className="flex flex-col items-center gap-2 px-4 text-center text-sm font-medium"><Icon name={icon} size={26} />{label}</span>
@@ -370,7 +378,7 @@ function Problem() {
       {/* Marco 2026-11-26: the heading sits at the top, flush with the top of the picture (the pill above it). */}
       <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:items-start">
         <Head eyebrow={p.eyebrow} title={p.overskrift} intro={p.intro} />
-        <Media label={p.billede} ratio="aspect-[16/9]" icon="sparkle" className="lg:mt-[var(--sk-pille,52px)]" />
+        <Media label={p.billede} src={p.billedeSrc} ratio="aspect-[16/9]" icon="sparkle" className="lg:mt-[var(--sk-pille,52px)]" />
       </div>
       <ul className="mt-16 grid gap-x-8 gap-y-10 sm:grid-cols-3">
         {p.punkter.map((x, i) => (

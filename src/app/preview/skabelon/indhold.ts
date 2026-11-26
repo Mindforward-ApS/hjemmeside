@@ -91,7 +91,8 @@ export const indhold = {
       { titel: "Webinarer og videoer", tekst: "Masser af gratis indhold, men det er generelt og spredt over hundrede steder.", konsekvens: "Tiden går med at lede, ikke med at lære." },
       { titel: "Konsulenterne", tekst: "Dyrt, og når de går, går viden med dem.", konsekvens: "I starter forfra, hver gang AI ændrer sig." },
     ],
-    billede: "Billede af problemet",
+    billede: "En medarbejder står med hænderne i håret, omgivet af regninger, kursusdage, webinarer og konsulenter.",
+    billedeSrc: "/skabelon/problem.jpg",
   },
 
   // 5 · Løsningen + sådan virker det (3 trin)
