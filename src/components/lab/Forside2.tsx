@@ -462,7 +462,7 @@ export function Price({ toggle = false, tilbud = false }: { toggle?: boolean; ti
           </div>
         </div>
         {plans.map((p) => p.featured ? (
-          <div key={p.id} data-mind="peek" className="pris-glow relative flex flex-col rounded-[22px] p-[3px] lg:self-end">
+          <div key={p.id} data-mind="peek" data-mind-rise={tilbud ? "0.65" : undefined} className="pris-glow relative flex flex-col rounded-[22px] p-[3px] lg:self-end">
             <p className="relative px-4 pb-2 pt-1.5 text-center text-[0.875rem] font-semibold text-white [text-shadow:0_1px_2px_rgba(120,20,0,0.45)]">{p.tab}</p>
             <div data-brun className="relative flex-1 rounded-[19px] bg-white">{card(p)}</div>
           </div>

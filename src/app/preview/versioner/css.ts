@@ -10,6 +10,8 @@ const open = `background: transparent !important; box-shadow: none !important; b
 export const passCss = `
 /* FAQ answers: 35 px leading on 18 px text was too loose. */
 html.dp body .krit #faq details > p { line-height: 1.55 !important; }
+/* The free-trial line sits on the card's left edge, like the button above it. */
+html.dp body .krit #priser p.text-center.text-\\[0\\.8125rem\\] { text-align: left !important; }
 /* One orange action: the course cards' "Se kurset" become the white secondary pill. */
 html.dp body .krit a.greb-btn.greb-btn.greb-btn[href*="/forloeb/"] { background: #fff !important; color: #201613 !important; padding: 0 26px !important; height: 50px; justify-content: center; box-shadow: inset 0 0 0 1px rgba(32,22,19,.12), 0 1px 1px rgba(0,0,0,.06), 0 3px 6px -2px rgba(0,0,0,.08), 0 12px 20px -12px rgba(0,0,0,.16) !important; }
 html.dp body .krit a.greb-btn.greb-btn.greb-btn[href*="/forloeb/"] .greb-btn__circle { display: none !important; }
@@ -18,8 +20,8 @@ html.dp body .krit a.greb-btn.greb-btn.greb-btn[href*="/forloeb/"] * { color: #2
 html.dp body .krit .grid.grid-cols-2.gap-6.pt-8 p { white-space: nowrap; }
 @media (max-width: 420px) { html.dp body .krit .grid.grid-cols-2.gap-6.pt-8 { gap: 16px !important; } html.dp body .krit .grid.grid-cols-2.gap-6.pt-8 > .border-l { padding-left: 16px !important; } }
 /* A disabled orange button reads as disabled, not as a faded orange one. */
-html.dp body .krit .greb-btn:disabled { opacity: 1 !important; background: #ece5dd !important; color: #8a7f79 !important; box-shadow: none !important; cursor: not-allowed; }
-html.dp body .krit .greb-btn:disabled .greb-btn__circle { background: #d9cfc6 !important; color: #fff !important; }
+html.dp body .krit .krit .greb-btn:disabled, html.dp body .krit button.greb-btn.greb-btn.greb-btn:disabled { opacity: 1 !important; background: #ece5dd !important; color: #8a7f79 !important; box-shadow: none !important; cursor: not-allowed; }
+html.dp body .krit button.greb-btn.greb-btn.greb-btn:disabled .greb-btn__circle { background: #d9cfc6 !important; color: #fff !important; }
 
 /* colorize */
 html.dp body .krit :is(.text-white\\/55, .text-white\\/60, .text-white\\/65, .text-white\\/70) { color: ${cream} !important; }
@@ -82,9 +84,13 @@ html.dp body .vB section:is([aria-labelledby="features-title"], #x#x) article:no
 html.dp body .vB section:is([aria-labelledby="features-title"], #x#x) :has(> article) { column-gap: 40px !important; row-gap: 72px !important; }
 `;
 
-// B · pilot picture edge to edge on phones too.
+// B · pilot picture edge to edge on phones too, and the section ends with the photo; the still payment row wraps.
 export const pilotMobileCss = `
 @media (max-width: 1023px) {
+  html.dp body .vB #virksomheder#virksomheder { padding-bottom: 0 !important; }
+  body:has(.vB) .pay-track { flex-wrap: wrap; width: auto !important; }
+  body:has(.vB) .pay-track > ul:not(:first-child) { display: none; }
+  body:has(.vB) .pay-track > ul { flex-wrap: wrap; justify-content: center; }
   html.dp body .vB #virksomheder > div.grid > div:last-child { margin-inline: -20px; border-radius: 0 !important; }
 }
 `;
@@ -113,4 +119,15 @@ export const motionCss = `
     @media (max-width: 767px) { html.dp body .vA :is(section[aria-labelledby="features-title"] article, #priser .lg\\:self-end, #problemet .mt-\\[60px\\] > div) { animation: none !important; } }
   }
 }
+`;
+
+// A · round 3: the two problem cards share their top and bottom; the intro paragraphs start on the column below them;
+// the practice panel's list follows its text instead of sinking to the bottom.
+export const alignCss = `
+@media (min-width: 768px) { html.dp body .vA #problemet .mt-\\[60px\\] { align-items: stretch !important; } }
+@media (min-width: 1024px) {
+  html.dp body .vA #problemet .grid.lg\\:grid-cols-\\[1\\.1fr_0\\.9fr\\] { grid-template-columns: 1fr 1fr !important; column-gap: 16px !important; }
+}
+@media (min-width: 1280px) { html.dp body .vA #problemet .grid.lg\\:grid-cols-\\[1\\.1fr_0\\.9fr\\] { column-gap: 1.74vw !important; } }
+html.dp body .vA #saadan ul.content-end { align-content: start !important; }
 `;
