@@ -200,7 +200,7 @@ function Hero() {
       {/* Background: a soft warm glow from the logo's orange. */}
       <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(60% 50% at 80% 10%, rgba(248,64,10,0.18), transparent 70%), radial-gradient(50% 45% at 0% 100%, rgba(251,151,10,0.10), transparent 70%)" }} />
       <Nr n={2} navn="Hero" dark />
-      <div className={`${wrap} relative grid grid-cols-[minmax(0,1fr)] items-center gap-12 pb-20 pt-16 lg:grid-cols-[1.05fr_1fr] lg:pb-28 lg:pt-24`}>
+      <div className={`${wrap} relative grid grid-cols-[minmax(0,1fr)] items-center gap-12 pb-20 pt-16 lg:grid-cols-[1.05fr_1fr] lg:items-start lg:pb-28 lg:pt-24`}>
         <div className="flex flex-col gap-7">
           <Eyebrow dark>{h.eyebrow}</Eyebrow>
           <h1 className={`${display} text-[clamp(2.5rem,1.5rem+4vw,4.75rem)] text-balance [overflow-wrap:break-word]`}>{h.overskrift}</h1>
