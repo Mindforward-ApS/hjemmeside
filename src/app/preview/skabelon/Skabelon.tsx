@@ -12,6 +12,7 @@ import { StarIcon } from "@phosphor-icons/react/dist/ssr";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { MindforwardLogo } from "@/components/ui/MindforwardLogo";
 import { HeroStories } from "@/components/lab/HeroStories";
+import { DemoLogo, demoLogos } from "@/components/night/DemoLogos";
 import { indhold as I } from "./indhold";
 
 const c = { dark: "#201613", dark2: "#2c1f1b", cream: "#f7f2ee", sand: "#efe7e1", ink: "#201613", muted: "#5a4a44" };
@@ -249,7 +250,11 @@ function Hero() {
       </div>
       {t.logoer.length > 0 && (
         <ul aria-label="Kunder" className={`${wrap} relative z-10 order-2 grid grid-cols-3 gap-2 pb-8 lg:grid-cols-6 lg:gap-3 lg:pt-6`}>
-          {t.logoer.map((l, i) => <li key={i}><span className="grid h-10 place-items-center rounded-xl bg-white/[0.06] text-[13px] font-semibold text-white/55 lg:h-14 lg:rounded-2xl lg:text-sm">{l}</span></li>)}
+          {t.logoer.map((navn) => {
+            // Fictional demo logos (no real customers yet); the name in indhold.ts picks the logo.
+            const logo = demoLogos.find((d) => d.name === navn);
+            return <li key={navn}><span className="grid h-10 place-items-center rounded-xl bg-white/[0.06] px-2 text-white/70 [--bg:#2a1e1a] lg:h-14 lg:rounded-2xl">{logo ? <DemoLogo logo={logo} className="!text-[13px] sm:!text-[1.0625rem]" /> : <span className="text-[13px] font-semibold">{navn}</span>}</span></li>;
+          })}
         </ul>
       )}
     </section>

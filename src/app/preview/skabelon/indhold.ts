@@ -51,7 +51,8 @@ export const indhold = {
   // 3 · Tillid i heroen: billeder af kunder, stjerner, antal anmeldelser, tre nøgletal og logostriben i bunden.
   tillid: {
     vis: true,
-    logoer: ["Logo 1", "Logo 2", "Logo 3", "Logo 4", "Logo 5", "Logo 6"],
+    // Fiktive demo-logoer indtil der er rigtige kunder (navnene findes i components/night/DemoLogos.tsx).
+    logoer: ["Nordhavn Logistik", "Kvist & Co", "Bølge", "Havnø Energi", "Mølle", "Fyrtårn"],
     billeder: ["Kunde 1", "Kunde 2", "Kunde 3"],
     stjerner: 5,
     anmeldelser: "000+ anmeldelser",
