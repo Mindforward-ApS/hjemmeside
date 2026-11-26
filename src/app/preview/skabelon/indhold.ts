@@ -42,16 +42,17 @@ export const indhold = {
   // 2 · Hero
   hero: {
     vis: true,
-    overskrift: "Kort budskab i to linjer",
-    undertekst: "To til fire linjer, der forklarer hvad I tilbyder, hvem det er til, og hvad man får ud af det.",
+    overskrift: "Kort budskab",
+    undertekst: "To til tre linjer, der forklarer hvad I tilbyder, hvem det er til, og hvad man får ud af det.",
     cta: { tekst: "Primær handling", href: "#kontakt" },
     cta2: { tekst: "Sekundær handling", href: "#demo" },
     billede: "Hero-billede eller video",
   },
 
-  // 3 · Tillid (nederst i heroen): billeder af kunder, stjerner, antal anmeldelser og tre nøgletal.
+  // 3 · Tillid i heroen: billeder af kunder, stjerner, antal anmeldelser, tre nøgletal og logostriben i bunden.
   tillid: {
     vis: true,
+    logoer: ["Logo 1", "Logo 2", "Logo 3", "Logo 4", "Logo 5", "Logo 6"],
     billeder: ["Kunde 1", "Kunde 2", "Kunde 3"],
     stjerner: 5,
     anmeldelser: "000+ anmeldelser",

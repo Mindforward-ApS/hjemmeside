@@ -206,20 +206,21 @@ function Hero() {
     addEventListener("resize", set);
     return () => { ro.disconnect(); removeEventListener("resize", set); };
   }, []);
-  // Layout (Marco's reference, 2026-11-26): a very large two-line headline that runs over the picture, text and
-  // buttons below it, then reviews and three figures. The picture fills the right half out to the screen edge.
+  // Layout (Marco's reference, 2026-11-26): a very large headline that runs over the picture, text and buttons below
+  // it, then reviews and three figures. The picture fills the right half out to the screen edge. The logo strip sits
+  // across the bottom of the hero (phone: under the text, above the picture).
   return (
     <section ref={ref} id="top" aria-label="Hero" data-dark className="relative flex flex-col overflow-hidden text-white lg:min-h-[calc(100svh-var(--sk-top,120px))]" style={{ background: c.dark }}>
       <Nr n={2} navn="Hero" dark />
-      <div className="lg:absolute lg:bottom-10 lg:left-[47%] lg:right-0 lg:top-8">
+      <div className="order-3 lg:absolute lg:bottom-[112px] lg:left-[47%] lg:right-0 lg:top-8">
         <Media label={h.billede} dark icon="play" ratio="aspect-[4/3] lg:aspect-auto lg:h-full" className="order-last !rounded-none lg:!rounded-l-[28px]" />
       </div>
-      <div className={`${wrap} relative z-10 order-first flex flex-1 flex-col justify-center gap-7 pb-12 pt-12 lg:max-w-none lg:pb-10 lg:pt-14`}>
+      <div className={`${wrap} relative z-10 order-1 flex flex-1 flex-col justify-center gap-5 pb-6 pt-8 lg:gap-7 lg:pb-10 lg:pt-14`}>
         <h1 className={`${display} max-w-[12ch] text-[clamp(2.75rem,1rem+6vw,6.5rem)] text-balance lg:max-w-[64%]`}>{h.overskrift}</h1>
-        <p className="max-w-[46ch] text-[1.125rem] leading-relaxed text-white/75 lg:max-w-[38%]">{h.undertekst}</p>
+        <p className="max-w-[40ch] text-[1.25rem] leading-relaxed text-white/80 lg:max-w-[40%] lg:text-[1.375rem]">{h.undertekst}</p>
         <Ctas cta={h.cta} cta2={h.cta2} dark />
         {t.vis && (
-          <div id="tillid" aria-label="Tillid" className="mt-4 flex flex-col gap-7 lg:mt-8">
+          <div id="tillid" aria-label="Tillid" className="mt-1 flex flex-col gap-5 lg:mt-8 lg:gap-7">
             <div className="flex items-center gap-4">
               <ul className="flex">
                 {t.billeder.map((b, i) => (
@@ -233,10 +234,10 @@ function Hero() {
                 <p className="mt-1 text-[1.0625rem] text-white/80">{t.anmeldelser}</p>
               </div>
             </div>
-            <dl className="flex flex-wrap gap-y-4">
+            <dl className="flex gap-y-4">
               {t.tal.map((x, i) => (
-                <div key={i} className={`flex flex-col pr-8 ${i ? "border-l border-white/20 pl-8" : ""}`}>
-                  <dd className={`${display} order-first text-[clamp(2.5rem,1.6rem+2vw,3.5rem)] tabular-nums`}>{x.tal}</dd>
+                <div key={i} className={`flex flex-col pr-5 lg:pr-8 ${i ? "border-l border-white/20 pl-5 lg:pl-8" : ""}`}>
+                  <dd className={`${display} order-first text-[clamp(2.25rem,1.6rem+2vw,3.5rem)] tabular-nums`}>{x.tal}</dd>
                   <dt className="text-[15px] text-white/65">{x.tekst}</dt>
                 </div>
               ))}
@@ -244,6 +245,11 @@ function Hero() {
           </div>
         )}
       </div>
+      {t.logoer.length > 0 && (
+        <ul aria-label="Kunder" className={`${wrap} relative z-10 order-2 grid grid-cols-3 gap-2 pb-8 lg:grid-cols-6 lg:gap-3 lg:pt-6`}>
+          {t.logoer.map((l, i) => <li key={i}><span className="grid h-10 place-items-center rounded-xl bg-white/[0.06] text-[13px] font-semibold text-white/55 lg:h-14 lg:rounded-2xl lg:text-sm">{l}</span></li>)}
+        </ul>
+      )}
     </section>
   );
 }
