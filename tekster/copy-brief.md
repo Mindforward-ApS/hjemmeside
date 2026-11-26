@@ -14,7 +14,7 @@ eller **antagelse** (skal tjekkes med rigtige kunder).
 | 6 | Hvordan giver produktet dem resultatet? | Indholdet tilpasser sig brugerens branche. De øver sig på rigtige opgaver, de møder i deres hverdag. Vi gør det let at forstå, så alle kan være med: ikke kun lederen, der har tid til at dykke ned i AI, men alle medarbejdere får en reel chance for at lære. | Fakta (Marco 26/11) |
 | 7 | Hvorfor os frem for ingenting eller et alternativ? | Ikke en kursusdag, hvor medarbejderne har glemt det hele ugen efter. Det er hands-on. Lederen kan skubbe til folk direkte i platformen, hvis de kommer bagud. Tænk på det næsten som en uddannelse, et gym eller noget andet videregående: man skal bestå for at komme videre, og man bliver bedre hver dag, fordi man lærer noget nyt. Løbende, så man holdes opdateret. | Fakta (Marco 26/11) |
 | 8 | Hvad kan vi bevise lige nu? | Intet endnu. Planen: find 5 privatpersoner og 5 virksomheder, der bliver de første testimonials. Dem viser vi på hjemmesiden, så folk kan se, hvad de har fået ud af det, og deres ærlige vurdering af platformen. Indtil da må tal, logoer og citater ikke opdigtes. | Fakta (Marco 26/11) |
-| 9 | Hvad kan få dem til ikke at købe? | | |
+| 9 | Hvad kan få dem til ikke at købe? | 1) Frygt for, at det er endnu en ny platform, de ikke får noget ud af. 2) Frygt for at bruge flere penge på AI, end de gør i dag. 3) De forstår ikke, hvordan indholdet kan tilpasses deres branche. | Antagelse (Marco 26/11), tjekkes i piloterne |
 | 10 | Hvad er det nemmeste næste skridt? | | |
 
 ## Kundernes egne ord
