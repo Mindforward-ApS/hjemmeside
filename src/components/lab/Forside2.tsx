@@ -266,7 +266,7 @@ const cases = [
   { tag: "Copilot", logo: "/logos/copilot.png", t: "Fra helt grøn til ekspert i Copilot", d: "Bagefter ved du, hvilken Copilot du har, og kan bruge den trygt i hverdagen.", s: [["4 niveauer", "Grøn til ekspert"], ["6 lektioner", "I modul 1, klar nu"]], href: "/forloeb/copilot" },
   { tag: "Claude", logo: "/logos/claude.png", t: "Fra helt grøn til ekspert i Claude", d: "Bagefter kan du bruge Claude til hverdagsopgaver og ved, hvad du ikke må dele.", s: [["4 niveauer", "Grøn til ekspert"], ["6 lektioner", "I modul 1, klar nu"]], href: "/forloeb/claude" },
 ];
-function Cases() {
+export function Cases() {
   const [i, setI] = useState(0);
   const go = (d: number) => setI((x) => Math.min(cases.length - 1, Math.max(0, x + d)));
   // Marco 2026-11-10: no photos below the hero.
