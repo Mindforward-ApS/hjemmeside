@@ -29,7 +29,7 @@ body:has(.flad) header span.flex.items-center.gap-2.text-white > span.whitespace
 body:has(.flad) header span.flex.items-center.gap-2.text-white > span.whitespace-nowrap::after { font-size: 26px; }
 body:has(.flad) footer span.flex.items-center.gap-2.text-white > span.whitespace-nowrap::before,
 body:has(.flad) footer span.flex.items-center.gap-2.text-white > span.whitespace-nowrap::after { font-size: 24px; }
-body:has(.flad) :is(header, footer) span.flex.items-center.gap-2.text-white > span.whitespace-nowrap::before { content: "M"; color: #f8580a; }
+body:has(.flad) :is(header, footer) span.flex.items-center.gap-2.text-white > span.whitespace-nowrap::before { content: "M"; background: linear-gradient(90deg, #fb970a, #f8400a); -webkit-background-clip: text; background-clip: text; color: transparent; } /* Marco 2026-11-26: the M in the buttons' orange gradient */
 body:has(.flad) :is(header, footer) span.flex.items-center.gap-2.text-white > span.whitespace-nowrap::after { content: "indforward"; color: #fff; }
 `;
 
