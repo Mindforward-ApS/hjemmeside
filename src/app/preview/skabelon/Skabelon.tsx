@@ -46,7 +46,7 @@ function Head({ eyebrow, title, intro, dark = false, center = false }: { eyebrow
   return (
     <div className={`flex max-w-[52rem] flex-col gap-5 ${center ? "mx-auto items-center text-center" : ""}`}>
       {eyebrow && <span className={center ? "self-center" : "self-start"}><Eyebrow dark={dark}>{eyebrow}</Eyebrow></span>}
-      <h2 className={h2}>{title}</h2>
+      <h2 className={`${h2} whitespace-pre-line`}>{title}</h2>
       {intro && <p className={`max-w-[60ch] text-[1.0625rem] leading-relaxed ${dark ? "text-white/70" : "text-[#5a4a44]"}`}>{intro}</p>}
     </div>
   );

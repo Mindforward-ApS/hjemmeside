@@ -84,8 +84,8 @@ export const indhold = {
   problem: {
     vis: true,
     eyebrow: "Problemet",
-    overskrift: "Overskrift, læseren kan genkende sig selv i",
-    intro: "Kort indledning til problemet.",
+    overskrift: "AI-læring\nfindes overalt.\nBare ikke ét sted.", // \n = linjeskift
+    intro: "Mulighederne er næsten uendelige: kurser, webinarer, YouTube, guides og konsulenter. Men hver gang er det noget nyt, I skal finde, tilmelde jer og betale for. Og bagefter står medarbejderne alene med det i hverdagen.",
     punkter: [
       { titel: "Smertepunkt 1", tekst: "Hvad sker der i dag.", konsekvens: "Konsekvens" },
       { titel: "Smertepunkt 2", tekst: "Hvad sker der i dag.", konsekvens: "Konsekvens" },
