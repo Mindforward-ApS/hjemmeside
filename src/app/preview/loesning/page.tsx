@@ -20,6 +20,17 @@ ${S} .rounded-\\[32px\\].bg-white p.flex { color: #fff !important; }
 ${S} .rounded-\\[32px\\].bg-white > div { border-color: rgba(255,255,255,0.14) !important; }
 /* The video: flat in the section, no frame, no shadow. */
 ${S} .aspect-video.rounded-\\[32px\\] { border-radius: 0 !important; box-shadow: none !important; }
+
+/* Logo (Marco 2026-11-26): no icon, just the name "Mindforward" with the M in our orange. Header and footer. The
+   word is drawn from CSS here so the live lockup stays untouched until this is approved. */
+body:has(.flad) :is(header, footer) [data-mind-spot], body:has(.flad) :is(header, footer) span.flex.items-center.gap-2.text-white > span.relative.inline-block { display: none !important; }
+body:has(.flad) :is(header, footer) span.flex.items-center.gap-2.text-white > span.whitespace-nowrap { font-size: 0 !important; max-width: none !important; opacity: 1 !important; margin-left: 0 !important; display: inline-block !important; }
+body:has(.flad) header span.flex.items-center.gap-2.text-white > span.whitespace-nowrap::before,
+body:has(.flad) header span.flex.items-center.gap-2.text-white > span.whitespace-nowrap::after { font-size: 26px; }
+body:has(.flad) footer span.flex.items-center.gap-2.text-white > span.whitespace-nowrap::before,
+body:has(.flad) footer span.flex.items-center.gap-2.text-white > span.whitespace-nowrap::after { font-size: 24px; }
+body:has(.flad) :is(header, footer) span.flex.items-center.gap-2.text-white > span.whitespace-nowrap::before { content: "M"; color: #f8580a; }
+body:has(.flad) :is(header, footer) span.flex.items-center.gap-2.text-white > span.whitespace-nowrap::after { content: "indforward"; color: #fff; }
 `;
 
 export const metadata = { robots: { index: false } };
