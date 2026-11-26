@@ -6,12 +6,12 @@ eller **antagelse** (skal tjekkes med rigtige kunder).
 
 | # | Punkt | Svar | Fakta / antagelse |
 |---|---|---|---|
-| 1 | Hvem taler vi til? | | |
+| 1 | Hvem taler vi til? | Den, der kan sige ja i en virksomhed: direktør, HR-chef, udviklingschef, teamleder, eller en medarbejder, der tager det med til sin chef. Virksomheder fra 10 til 4.000+ ansatte, i alle brancher. | Fakta (Marco 26/11) |
 | 2 | Hvilket problem oplever de i hverdagen? | | |
 | 3 | Hvordan føles det, og hvad koster det ud over penge? | | |
 | 4 | Hvad vil de egentlig opnå? | | |
 | 5 | Hvad sælger vi præcist? (ikke "kurser") | | |
-| 6 | Hvordan giver produktet dem resultatet? | | |
+| 6 | Hvordan giver produktet dem resultatet? | Indholdet tilpasser sig brugerens branche. (Mere kommer.) | Fakta (Marco 26/11) |
 | 7 | Hvorfor os frem for ingenting eller et alternativ? | | |
 | 8 | Hvad kan vi bevise lige nu? | | |
 | 9 | Hvad kan få dem til ikke at købe? | | |
