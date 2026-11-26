@@ -5,6 +5,7 @@
 // indhold.ts) plus the parts the /udtalelser subpage reuses. All text comes from indhold.ts. Image spots are plain
 // sand blocks with a label until real material arrives.
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { GrebBtn } from "@/components/ui/GrebBtn";
@@ -290,7 +291,13 @@ function Hero() {
               <ul className="flex">
                 {t.billeder.map((b, i) => (
                   <li key={i} className={i ? "-ml-3" : ""}>
-                    <span role="img" aria-label={b} className="grid size-14 place-items-center rounded-full bg-[#4a3a34] text-white/60 ring-[3px] ring-[#201613]"><Icon name="user" size={22} /></span>
+                    {b.startsWith("/") ? (
+                      <span className="relative block size-14 overflow-hidden rounded-full bg-[#4a3a34] ring-[3px] ring-[#201613]">
+                        <Image src={b} alt="" fill sizes="56px" className="scale-[1.8] object-cover object-[50%_18%]" style={{ transformOrigin: "50% 22%" }} />
+                      </span>
+                    ) : (
+                      <span role="img" aria-label={b} className="grid size-14 place-items-center rounded-full bg-[#4a3a34] text-white/60 ring-[3px] ring-[#201613]"><Icon name="user" size={22} /></span>
+                    )}
                   </li>
                 ))}
               </ul>
