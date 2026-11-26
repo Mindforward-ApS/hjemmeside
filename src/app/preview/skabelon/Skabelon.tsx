@@ -364,7 +364,7 @@ function Hero() {
 
 function Problem() {
   const p = I.problem;
-  const icons: IconName[] = ["clock", "doc", "lock", "chart"];
+  const icons: IconName[] = ["clock", "play", "user"]; // kursusdag, videoer, konsulenter
   return (
     <Section id="problem" n={4} navn="Problem" tone="cream">
       {/* Marco 2026-11-26: the heading sits at the top, flush with the top of the picture (the pill above it). */}

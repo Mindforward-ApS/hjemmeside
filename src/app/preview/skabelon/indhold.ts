@@ -87,9 +87,9 @@ export const indhold = {
     overskrift: "AI-læring\nfindes overalt.\nBare ikke ét sted.", // \n = linjeskift
     intro: "Mulighederne er næsten uendelige: kurser, webinarer, YouTube, guides og konsulenter. Men hver gang er det noget nyt, I skal finde, tilmelde jer og betale for. Og bagefter står medarbejderne alene med det i hverdagen.",
     punkter: [
-      { titel: "Smertepunkt 1", tekst: "Hvad sker der i dag.", konsekvens: "Konsekvens" },
-      { titel: "Smertepunkt 2", tekst: "Hvad sker der i dag.", konsekvens: "Konsekvens" },
-      { titel: "Smertepunkt 3", tekst: "Hvad sker der i dag.", konsekvens: "Konsekvens" },
+      { titel: "Kursusdagen", tekst: "I tager en dag ud af kalenderen, og ugen efter er det meste glemt.", konsekvens: "Pengene er brugt, vanerne er de samme." },
+      { titel: "Webinarer og videoer", tekst: "Masser af gratis indhold, men det er generelt og spredt over hundrede steder.", konsekvens: "Tiden går med at lede, ikke med at lære." },
+      { titel: "Konsulenterne", tekst: "Dyrt, og når de går, går viden med dem.", konsekvens: "I starter forfra, hver gang AI ændrer sig." },
     ],
     billede: "Billede af problemet",
   },
