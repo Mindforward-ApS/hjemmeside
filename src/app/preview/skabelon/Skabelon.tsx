@@ -220,7 +220,7 @@ function Hero() {
       </div>
       <div className={`${wrap} relative z-10 order-1 flex flex-1 flex-col justify-center gap-5 pb-6 pt-8 lg:gap-6 lg:pb-8 lg:pt-10`}>
         <h1 className={`${display} text-[clamp(2.25rem,1rem+3.2vw,3.875rem)] !font-bold whitespace-pre-line lg:max-w-[64%]`}>{h.overskrift}</h1>
-        <p className="max-w-[44ch] text-[1.125rem] leading-relaxed text-white/80 lg:max-w-[46%] lg:text-[1.375rem]">{h.undertekst}</p>
+        <p className="max-w-[44ch] text-[1.125rem] leading-relaxed text-white/80 text-balance lg:max-w-[46%] lg:text-[1.375rem]">{h.undertekst}</p>
         <Ctas cta={h.cta} cta2={h.cta2} dark />
         {t.vis && (
           <div id="tillid" aria-label="Tillid" className="mt-1 flex flex-col gap-5 lg:mt-6 lg:gap-6">
