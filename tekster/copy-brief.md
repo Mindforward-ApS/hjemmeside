@@ -7,7 +7,7 @@ eller **antagelse** (skal tjekkes med rigtige kunder).
 | # | Punkt | Svar | Fakta / antagelse |
 |---|---|---|---|
 | 1 | Hvem taler vi til? | Den, der kan sige ja i en virksomhed: direktør, HR-chef, udviklingschef, teamleder, eller en medarbejder, der tager det med til sin chef. Virksomheder fra 10 til 4.000+ ansatte, i alle brancher. | Fakta (Marco 26/11) |
-| 2 | Hvilket problem oplever de i hverdagen? | | |
+| 2 | Hvilket problem oplever de i hverdagen? | Den AI-læring, der findes i dag, er meget generel. Folk har stadig svært ved at gennemskue, hvordan de bruger AI i deres eget arbejde. | Antagelse (Marco 26/11: "nok"), tjekkes i piloterne |
 | 3 | Hvordan føles det, og hvad koster det ud over penge? | | |
 | 4 | Hvad vil de egentlig opnå? | | |
 | 5 | Hvad sælger vi præcist? (ikke "kurser") | | |
