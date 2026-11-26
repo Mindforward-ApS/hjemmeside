@@ -10,7 +10,7 @@ eller **antagelse** (skal tjekkes med rigtige kunder).
 | 2 | Hvilket problem oplever de i hverdagen? | Den AI-læring, der findes i dag, er meget generel. Folk har stadig svært ved at gennemskue, hvordan de bruger AI i deres eget arbejde. | Antagelse (Marco 26/11: "nok"), tjekkes i piloterne |
 | 3 | Hvordan føles det, og hvad koster det ud over penge? | De spilder tid og føler sig usikre på AI. De bruger penge på noget, de oprigtigt ikke ved, om kommer til at virke. | Antagelse (Marco 26/11), tjekkes i piloterne |
 | 4 | Hvad vil de egentlig opnå? | De bruger AI hver dag i deres arbejde og sparer tid. De ved, hvor AI passer ind, så det bliver specifikt til deres egne arbejdsdage og processer. | Marco 26/11 (ønsket resultat) |
-| 5 | Hvad sælger vi præcist? (ikke "kurser") | | |
+| 5 | Hvad sælger vi præcist? (ikke "kurser") | En læringsplatform, ikke kurser. Platformen er en ny måde at holde medarbejderne opdateret med udviklingen i AI. | Fakta (Marco 26/11) |
 | 6 | Hvordan giver produktet dem resultatet? | Indholdet tilpasser sig brugerens branche. (Mere kommer.) | Fakta (Marco 26/11) |
 | 7 | Hvorfor os frem for ingenting eller et alternativ? | | |
 | 8 | Hvad kan vi bevise lige nu? | | |
