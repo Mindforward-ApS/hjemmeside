@@ -273,8 +273,11 @@ function Hero() {
   return (
     <section ref={ref} id="top" aria-label="Hero" data-dark className="relative flex flex-col overflow-hidden text-white lg:min-h-[calc(100svh-var(--sk-top,120px))]" style={{ background: c.dark }}>
       {/* Marco 2026-11-26: our testimonial carousel sits where the hero picture was. */}
-      <div className="order-3 overflow-hidden px-5 pb-12 pt-4 lg:absolute lg:bottom-[112px] lg:left-[47%] lg:right-0 lg:top-8 lg:grid lg:place-items-center lg:p-0">
-        <HeroStories />
+      <div className="order-3 overflow-hidden px-5 pb-12 pt-4 lg:absolute lg:bottom-[112px] lg:left-[47%] lg:right-0 lg:top-8 lg:grid lg:place-items-center lg:p-0 lg:[container-type:size]">
+        {/* Marco 2026-11-26: the carousel about 10 % bigger here (on trial; revert this commit to go back). The shared
+            component is untouched; only this wrapper widens it. */}
+        <div className="sk-historier contents"><HeroStories /></div>
+        <style>{`@media (min-width: 1024px) { .sk-historier > div { max-width: min(420px, calc((100cqh - 120px) * 0.682)) !important; } }`}</style>
       </div>
       <div className={`${wrap} relative z-10 order-1 flex flex-1 flex-col justify-center gap-5 pb-6 pt-8 lg:gap-6 lg:pb-8 lg:pt-8`}>
         <StakOverskrift tekst={h.overskrift} orange={h.orangeLinje} ord={h.ord} className={`${display} text-[clamp(2.25rem,1rem+3.2vw,3.875rem)] !font-bold !leading-[1] !tracking-[-0.01em]`} />
