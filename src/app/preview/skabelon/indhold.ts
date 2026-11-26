@@ -9,32 +9,32 @@ const side = "/preview/skabelon";
 export const indhold = {
   // 1 · Header
   header: {
-    nyhedsbar: { vis: true, tekst: "Kort nyhed, lancering eller tilbud", link: { tekst: "Læs mere", href: "#" } },
+    nyhedsbar: { vis: true, tekst: "Nyt: Prøv Mindforward gratis i 7 dage", link: { tekst: "Kom i gang", href: "#kontakt" } },
     menu: [
       { titel: "Produkt", punkter: [
-        { tekst: "Sådan virker det", beskrivelse: "Kort beskrivelse", href: "#loesning" },
-        { tekst: "Øvemiljøet", beskrivelse: "Kort beskrivelse", href: "#demo" },
-        { tekst: "Funktioner", beskrivelse: "Kort beskrivelse", href: "#funktioner" },
-        { tekst: "Platformen", beskrivelse: "Kort beskrivelse", href: "/platform" },
+        { tekst: "Sådan virker det", beskrivelse: "Fra opstart til hverdag i tre trin", href: "#loesning" },
+        { tekst: "Se en opgave", beskrivelse: "Prøv, hvordan træningen ser ud", href: "#demo" },
+        { tekst: "Funktioner", beskrivelse: "Alt det, holdet skal bruge", href: "#funktioner" },
+        { tekst: "Platformen", beskrivelse: "Hele vejen rundt om platformen", href: `${side}/platform` },
       ] },
       { titel: "Løsninger", punkter: [
-        { tekst: "Branche 1", beskrivelse: "Kort beskrivelse", href: "/loesninger" },
-        { tekst: "Branche 2", beskrivelse: "Kort beskrivelse", href: "/loesninger" },
-        { tekst: "Branche 3", beskrivelse: "Kort beskrivelse", href: "/loesninger" },
-        { tekst: "Til ledere", beskrivelse: "Kort beskrivelse", href: "/loesninger" },
+        { tekst: "Til jeres branche", beskrivelse: "Opgaver fra jeres egen hverdag", href: `${side}/loesninger` },
+        { tekst: "Til ledere", beskrivelse: "Overblik og skub til holdet", href: `${side}/loesninger#ledere` },
+        { tekst: "Til HR og udvikling", beskrivelse: "Kompetenceløft for alle", href: `${side}/loesninger#hr` },
+        { tekst: "Til medarbejdere", beskrivelse: "Lær AI i dit eget job", href: `${side}/loesninger#medarbejdere` },
       ] },
       { titel: "Kunder", punkter: [
-        { tekst: "Udtalelser", beskrivelse: "Kort beskrivelse", href: `${side}/udtalelser` },
-        { tekst: "Cases", beskrivelse: "Kort beskrivelse", href: "/kunder" },
+        { tekst: "Udtalelser", beskrivelse: "Hvad brugerne siger", href: `${side}/udtalelser` },
+        { tekst: "Cases", beskrivelse: "Sådan gjorde de", href: `${side}/kunder` },
       ] },
       { titel: "Om os", punkter: [
-        { tekst: "Om Mindforward", beskrivelse: "Kort beskrivelse", href: "/om-os" },
-        { tekst: "Sikkerhed", beskrivelse: "Kort beskrivelse", href: "/sikkerhed" },
-        { tekst: "Blog", beskrivelse: "Kort beskrivelse", href: "/blog" },
-        { tekst: "Kontakt", beskrivelse: "Kort beskrivelse", href: "#kontakt" },
+        { tekst: "Om Mindforward", beskrivelse: "Hvorfor vi gør det her", href: `${side}/om-os` },
+        { tekst: "Sikkerhed", beskrivelse: "Jeres data i EU", href: `${side}/sikkerhed` },
+        { tekst: "Blog", beskrivelse: "Nyt om AI på arbejdet", href: `${side}/blog` },
+        { tekst: "Kontakt", beskrivelse: "Tal med os", href: `${side}/kontakt` },
       ] },
     ],
-    priser: { tekst: "Priser", href: "#priser" },
+    priser: { tekst: "Priser", href: `${side}/priser` },
     login: { tekst: "Log ind", href: "#" },
     cta: { tekst: "Tilmeld jer", href: "#kontakt" },
   },
@@ -102,26 +102,26 @@ export const indhold = {
   loesning: {
     vis: true,
     eyebrow: "Løsningen",
-    overskrift: "Overskrift om løsningen",
-    tekst: "Hvad er det, i to til tre sætninger.",
+    overskrift: "Ét sted, hvor\nAI-læringen bare kører",
+    tekst: "Mindforward samler det hele i én læringsplatform. Indholdet tilpasser sig jeres branche og stillinger, og hele holdet træner lidt hver dag på opgaver fra deres eget arbejde.",
     trin: [
-      { titel: "Trin 1", tekst: "Hvad sker der." },
-      { titel: "Trin 2", tekst: "Hvad sker der." },
-      { titel: "Trin 3", tekst: "Hvad sker der." },
+      { titel: "Fortæl, hvem I er", tekst: "Vælg branche og stillinger. Platformen bygger et forløb, der passer til hver medarbejder." },
+      { titel: "Træn på rigtige opgaver", tekst: "Medarbejderne løser opgaver fra deres egen hverdag og skal bestå for at komme videre." },
+      { titel: "Bliv ved med at blive bedre", tekst: "Nyt indhold kommer løbende, når AI ændrer sig. Lederen kan se, hvem der kommer bagud, og skubbe til dem." },
     ],
-    billede: "Produktbillede eller video",
-    cta: { tekst: "Handling", href: "#kontakt" },
+    billede: "Produktbillede eller video af platformen",
+    cta: { tekst: "Prøv 7 dage gratis", href: "#kontakt" },
   },
 
-  // 6 · Udtalelser (de 3 stærkeste; resten på undersiden)
+  // 6 · Udtalelser (de 3 stærkeste; resten på undersiden). Pladsholdere, indtil de første 10 kunder har sagt noget.
   udtalelser: {
     vis: true,
     eyebrow: "Udtalelser",
     overskrift: "Hvad kunderne siger",
     citater: [
-      { citat: "Citat fra en kunde.", navn: "Navn", stilling: "Stilling", firma: "Virksomhed" },
-      { citat: "Citat fra en kunde.", navn: "Navn", stilling: "Stilling", firma: "Virksomhed" },
-      { citat: "Citat fra en kunde.", navn: "Navn", stilling: "Stilling", firma: "Virksomhed" },
+      { citat: "Her kommer citatet fra en af de første fem virksomheder.", navn: "Navn", stilling: "Stilling", firma: "Virksomhed" },
+      { citat: "Her kommer citatet fra en af de første fem privatpersoner.", navn: "Navn", stilling: "Stilling", firma: "Virksomhed" },
+      { citat: "Her kommer citatet fra en leder, der har haft hele holdet med.", navn: "Navn", stilling: "Stilling", firma: "Virksomhed" },
     ],
     link: { tekst: "Se flere udtalelser", href: `${side}/udtalelser` },
   },
@@ -129,15 +129,15 @@ export const indhold = {
   // 7 · Funktioner (højst 6)
   funktioner: {
     vis: true,
-    eyebrow: "Funktioner",
-    overskrift: "Hvad produktet kan",
+    eyebrow: "Platformen",
+    overskrift: "Alt det, holdet skal bruge, ét sted",
     punkter: [
-      { titel: "Funktion 1", tekst: "Hvad den gør, og hvad man får ud af det." },
-      { titel: "Funktion 2", tekst: "Hvad den gør, og hvad man får ud af det." },
-      { titel: "Funktion 3", tekst: "Hvad den gør, og hvad man får ud af det." },
-      { titel: "Funktion 4", tekst: "Hvad den gør, og hvad man får ud af det." },
-      { titel: "Funktion 5", tekst: "Hvad den gør, og hvad man får ud af det." },
-      { titel: "Data i EU", tekst: "Hvad den gør, og hvad man får ud af det." },
+      { titel: "Tilpasset branche og stilling", tekst: "Opgaverne ligner dem, medarbejderne møder i deres eget job, uanset om de sidder i økonomi, salg eller på lageret." },
+      { titel: "Træning på rigtige opgaver", tekst: "Man lærer ved at gøre det. Hver lektion slutter med en opgave, man selv skal løse." },
+      { titel: "Bestå for at komme videre", tekst: "Hvert niveau skal bestås, så I ved, at kompetencerne faktisk er der." },
+      { titel: "Overblik til lederen", tekst: "Se, hvem der er i gang, og hvem der er kommet bagud, og skub til dem direkte i platformen." },
+      { titel: "Altid opdateret", tekst: "Når AI-værktøjerne ændrer sig, kommer der nyt indhold. Uden en ny kursusdag i kalenderen." },
+      { titel: "Lidt hver dag", tekst: "Korte forløb, der passer ind i en travl arbejdsdag, også på telefonen." },
     ],
   },
 
@@ -145,27 +145,27 @@ export const indhold = {
   demo: {
     vis: true,
     eyebrow: "Prøv selv",
-    overskrift: "Oplev produktet",
+    overskrift: "Se, hvordan en opgave ser ud",
     faner: ["Demo", "Før og efter"],
-    demo: "Interaktiv demo eller live preview",
-    foer: "Før",
-    efter: "Efter",
-    cta: { tekst: "Handling", href: "#kontakt" },
+    demo: "Interaktiv demo af en opgave",
+    foer: "Før: et generelt AI-kursus",
+    efter: "Efter: en opgave fra jeres egen branche",
+    cta: { tekst: "Prøv 7 dage gratis", href: "#kontakt" },
   },
 
-  // 9 · Priser (kun pakkerne; detaljer og sammenligning på /priser)
+  // 9 · Priser (kun pakkerne; detaljer på priser-undersiden). PRISERNE SKAL BEKRÆFTES af Marco.
   priser: {
     vis: true,
     eyebrow: "Priser",
-    overskrift: "Overskrift om priser",
-    forklaring: "Kort forklaring af prismodellen.",
+    overskrift: "Én pris pr. medarbejder",
+    forklaring: "Betal pr. bruger pr. måned. Prøv gratis i 7 dage, og stop når som helst.",
     pakker: [
-      { navn: "Pakke 1", pris: "00", enhed: "kr. / md.", tekst: "Til hvem.", punkter: ["Punkt", "Punkt", "Punkt"], cta: "Vælg", fremhaevet: false },
-      { navn: "Pakke 2", pris: "00", enhed: "kr. / md.", tekst: "Til hvem.", punkter: ["Punkt", "Punkt", "Punkt", "Punkt"], cta: "Vælg", fremhaevet: true },
-      { navn: "Pakke 3", pris: "00", enhed: "kr. / md.", tekst: "Til hvem.", punkter: ["Punkt", "Punkt", "Punkt", "Punkt", "Punkt"], cta: "Kontakt os", fremhaevet: false },
+      { navn: "Privat", pris: "69", enhed: "kr. / md.", tekst: "Til dig, der vil lære AI til dit eget arbejde.", punkter: ["Hele platformen", "Tilpasset din stilling", "Nyt indhold hver måned"], cta: "Prøv 7 dage gratis", fremhaevet: false },
+      { navn: "Virksomhed", pris: "69", enhed: "kr. / bruger / md.", tekst: "Til teams. 55 kr. pr. bruger fra 10 brugere.", punkter: ["Alt i Privat", "Tilpasset jeres branche", "Overblik til lederen", "Skub til dem, der er bagud"], cta: "Prøv 7 dage gratis", fremhaevet: true },
+      { navn: "Stor virksomhed", pris: "Aftale", enhed: "", tekst: "Til organisationer med mange afdelinger.", punkter: ["Alt i Virksomhed", "Forløb pr. afdeling", "Fast kontaktperson", "Hjælp til opstart"], cta: "Book en demo", fremhaevet: false },
     ],
-    vilkaar: "Betalingsvilkår, fx ingen binding og betaling pr. måned.",
-    link: { tekst: "Se alle detaljer om priser", href: "/priser" },
+    vilkaar: "Alle priser er ekskl. moms for virksomheder. Ingen binding.",
+    link: { tekst: "Se alle detaljer om priser", href: `${side}/priser` },
   },
 
   // 10 · Spørgsmål og svar (5–6)
@@ -174,55 +174,60 @@ export const indhold = {
     eyebrow: "Spørgsmål og svar",
     overskrift: "Spørgsmål, vi ofte får",
     spoergsmaal: [
-      { q: "Spørgsmål 1", a: "Svar." },
-      { q: "Spørgsmål 2", a: "Svar." },
-      { q: "Spørgsmål 3", a: "Svar." },
-      { q: "Spørgsmål 4", a: "Svar." },
-      { q: "Spørgsmål 5", a: "Svar." },
-      { q: "Spørgsmål 6", a: "Svar." },
+      { q: "Hvad er Mindforward?", a: "En læringsplatform, hvor hele holdet træner AI på opgaver fra deres eget arbejde. Indholdet tilpasser sig jeres branche, stillinger og behov." },
+      { q: "Hvordan kan det passe til lige netop vores branche?", a: "Når I starter, vælger I branche og stillinger. Opgaverne bygges ud fra det, så en bogholder og en sælger træner på hver deres hverdag." },
+      { q: "Hvor lang tid skal medarbejderne bruge?", a: "Lidt hver dag. Forløbene er korte, så de kan passes ind mellem møder og opgaver." },
+      { q: "Hvad sker der efter de 7 gratis dage?", a: "I vælger selv, om I vil fortsætte. Der er ingen binding, og I betaler pr. bruger pr. måned." },
+      { q: "Er vores data sikre?", a: "Platformen er hostet i EU, og I får en databehandleraftale fra start." },
+      { q: "Hvad hvis nogen kommer bagud?", a: "Lederen kan se, hvem der er i gang, og skubbe til dem, der er kommet bagud, direkte i platformen." },
     ],
   },
 
   // 11 · Afsluttende CTA
   slutCta: {
     vis: true,
-    overskrift: "Stærk afsluttende overskrift",
-    tekst: "Én sætning, der giver lyst til at gå i gang.",
-    cta: { tekst: "Primær handling", href: "#kontakt" },
-    cta2: { tekst: "Sekundær handling", href: "#demo" },
-    tillid: "Kort tillidslinje",
+    overskrift: "Giv hele holdet en reel chance for at lære AI",
+    tekst: "Prøv Mindforward gratis i 7 dage, og se selv, hvordan det passer til jeres hverdag.",
+    cta: { tekst: "Prøv 7 dage gratis", href: "#kontakt" },
+    cta2: { tekst: "Book en demo", href: `${side}/kontakt` },
+    tillid: "Ingen binding. Data i EU.",
   },
 
-  // 12 · Footer (med nyhedsbrevet)
+  // 12 · Footer (med nyhedsbrevet). Sociale links mangler rigtige adresser (href "#").
   footer: {
     nyhedsbrev: {
-      overskrift: "Tilmeld dig nyhedsbrevet",
-      tekst: "Hvad får man, og hvor tit.",
+      overskrift: "Nyt om AI på arbejdet",
+      tekst: "Nye værktøjer, gode eksempler og nyt fra platformen. Afmeld når som helst.",
       knap: "Tilmeld",
       privatliv: "Vi bruger kun din mail til nyhedsbrevet. Afmeld når som helst.",
       tak: "Tak. Tjek din indbakke.",
     },
-    beskrivelse: "Kort beskrivelse af virksomheden.",
+    beskrivelse: "Læringsplatformen, der tilpasser AI-træning til jeres branche, stillinger og behov.",
     kolonner: [
-      { titel: "Produkt", links: [{ tekst: "Sådan virker det", href: "#loesning" }, { tekst: "Funktioner", href: "#funktioner" }, { tekst: "Priser", href: "/priser" }, { tekst: "Platformen", href: "/platform" }] },
-      { titel: "Løsninger", links: [{ tekst: "Branche 1", href: "/loesninger" }, { tekst: "Branche 2", href: "/loesninger" }, { tekst: "Branche 3", href: "/loesninger" }] },
-      { titel: "Kunder", links: [{ tekst: "Udtalelser", href: `${side}/udtalelser` }, { tekst: "Cases", href: "/kunder" }] },
-      { titel: "Virksomhed", links: [{ tekst: "Om os", href: "/om-os" }, { tekst: "Sikkerhed", href: "/sikkerhed" }, { tekst: "Blog", href: "/blog" }] },
-      { titel: "Support", links: [{ tekst: "Hjælp", href: "#" }, { tekst: "Spørgsmål og svar", href: "#faq" }, { tekst: "Kontakt", href: "#kontakt" }] },
-      { titel: "Juridisk", links: [{ tekst: "Privatliv", href: "/privatliv" }, { tekst: "Vilkår", href: "/vilkaar" }, { tekst: "Cookies", href: "#" }] },
+      { titel: "Platformen", links: [{ tekst: "Sådan virker det", href: `${side}/platform` }, { tekst: "Løsninger", href: `${side}/loesninger` }, { tekst: "Priser", href: `${side}/priser` }, { tekst: "Sikkerhed", href: `${side}/sikkerhed` }] },
+      { titel: "Kunder", links: [{ tekst: "Udtalelser", href: `${side}/udtalelser` }, { tekst: "Cases", href: `${side}/kunder` }] },
+      { titel: "Ressourcer", links: [{ tekst: "Blog", href: `${side}/blog` }, { tekst: "Spørgsmål og svar", href: "#faq" }] },
+      { titel: "Virksomhed", links: [{ tekst: "Om os", href: `${side}/om-os` }, { tekst: "Kontakt", href: `${side}/kontakt` }] },
+      { titel: "Juridisk", links: [{ tekst: "Privatliv", href: "/privatliv" }, { tekst: "Handelsbetingelser", href: "/vilkaar" }, { tekst: "Cookies", href: "/privatliv#cookies" }] },
     ],
-    kontakt: { telefon: "30 12 70 10", mail: "kontakt@mindforward.dk", adresse: "Adresse" },
-    sociale: [{ tekst: "LinkedIn", href: "#" }, { tekst: "Instagram", href: "#" }, { tekst: "YouTube", href: "#" }],
+    kontakt: { telefon: "30 12 70 10", mail: "kontakt@mindforward.dk", adresse: "[Adresse]" },
+    sociale: [
+      { tekst: "LinkedIn", href: "#", ikon: "linkedin" },
+      { tekst: "Instagram", href: "#", ikon: "instagram" },
+      { tekst: "Facebook", href: "#", ikon: "facebook" },
+      { tekst: "YouTube", href: "#", ikon: "youtube" },
+      { tekst: "TikTok", href: "#", ikon: "tiktok" },
+    ],
     firma: "Mindforward ApS",
-    cvr: "CVR 00000000",
+    cvr: "CVR [00000000]",
     aar: "2026",
   },
 
   // Underside: /udtalelser
   udtalelserSide: {
     eyebrow: "Udtalelser",
-    overskrift: "Overskrift om kunderne",
-    intro: "Kort indledning, fx hvor mange der har brugt det.",
+    overskrift: "Hvad brugerne\nsiger",
+    intro: "De første fem virksomheder og fem privatpersoner tester Mindforward nu. Her kan du se og læse, hvad de har fået ud af det, med deres egne ord.",
     videoer: [
       { navn: "Navn", stilling: "Stilling", firma: "Virksomhed", label: "Video-udtalelse 1" },
       { navn: "Navn", stilling: "Stilling", firma: "Virksomhed", label: "Video-udtalelse 2" },

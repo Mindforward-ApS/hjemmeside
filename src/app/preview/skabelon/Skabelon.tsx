@@ -9,25 +9,27 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { GrebBtn } from "@/components/ui/GrebBtn";
-import { StarIcon } from "@phosphor-icons/react/dist/ssr";
+import { FacebookLogoIcon, InstagramLogoIcon, LinkedinLogoIcon, StarIcon, TiktokLogoIcon, YoutubeLogoIcon } from "@phosphor-icons/react/dist/ssr";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { MindforwardLogo } from "@/components/ui/MindforwardLogo";
 import { HeroStories } from "@/components/lab/HeroStories";
 import { DemoLogo, demoLogos } from "@/components/night/DemoLogos";
 import { indhold as I } from "./indhold";
 
+const sociale = { linkedin: LinkedinLogoIcon, instagram: InstagramLogoIcon, facebook: FacebookLogoIcon, youtube: YoutubeLogoIcon, tiktok: TiktokLogoIcon };
+
 const c = { dark: "#201613", dark2: "#2c1f1b", cream: "#f7f2ee", sand: "#efe7e1", ink: "#201613", muted: "#5a4a44" };
-const display = "font-[family-name:var(--font-bebas)] uppercase leading-[0.92] tracking-[0.005em]";
+export const display = "font-[family-name:var(--font-bebas)] uppercase leading-[0.92] tracking-[0.005em]";
 const h2 = `${display} text-[clamp(2.25rem,1.6rem+2.6vw,4rem)] text-balance [overflow-wrap:anywhere]`;
-const wrap = "w-full px-5 sm:px-[3.5vw]";
-const focus = "outline-none focus-visible:ring-2 focus-visible:ring-[#fb970a] focus-visible:ring-offset-2";
+export const wrap = "w-full px-5 sm:px-[3.5vw]";
+export const focus = "outline-none focus-visible:ring-2 focus-visible:ring-[#fb970a] focus-visible:ring-offset-2";
 
 type Tone = "white" | "cream" | "dark";
 const toneBg: Record<Tone, string> = { white: "#ffffff", cream: c.cream, dark: c.dark };
 
 /* ───────────── building blocks ───────────── */
 
-function Section({ id, n, navn, tone = "white", utenNr = false, luft = "py-24 lg:py-32", children }: { id: string; n: number; navn: string; tone?: Tone; utenNr?: boolean; luft?: string; children: ReactNode }) {
+export function Section({ id, n, navn, tone = "white", utenNr = false, luft = "py-24 lg:py-32", children }: { id: string; n: number; navn: string; tone?: Tone; utenNr?: boolean; luft?: string; children: ReactNode }) {
   const dark = tone === "dark";
   return (
     <section id={id} aria-label={navn} data-nr={n} data-dark={dark || undefined} className={`relative scroll-mt-20 ${luft} ${dark ? "text-white" : ""}`} style={{ background: toneBg[tone], color: dark ? "#fff" : c.ink }}>
@@ -38,11 +40,11 @@ function Section({ id, n, navn, tone = "white", utenNr = false, luft = "py-24 lg
   );
 }
 
-function Eyebrow({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
+export function Eyebrow({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
   return <span className={`inline-flex self-start rounded-full border px-3.5 py-1 text-[13px] font-semibold ${dark ? "border-white/20 text-white/80" : "border-black/15 text-[#5a4a44]"}`}>{children}</span>;
 }
 
-function Head({ eyebrow, title, intro, dark = false, center = false }: { eyebrow?: string; title: string; intro?: string; dark?: boolean; center?: boolean }) {
+export function Head({ eyebrow, title, intro, dark = false, center = false }: { eyebrow?: string; title: string; intro?: string; dark?: boolean; center?: boolean }) {
   return (
     <div className={`flex max-w-[52rem] flex-col gap-5 ${center ? "mx-auto items-center text-center" : ""}`}>
       {eyebrow && <span className={center ? "self-center" : "self-start"}><Eyebrow dark={dark}>{eyebrow}</Eyebrow></span>}
@@ -54,7 +56,7 @@ function Head({ eyebrow, title, intro, dark = false, center = false }: { eyebrow
 
 // Image / video spot: a calm sand block with a label (no dashed wireframe look).
 // With `src` the real picture is shown (label = alt text); without it a placeholder block.
-function Media({ label, src, video, poster, ratio = "aspect-[4/3]", dark = false, icon = "play", className = "" }: { label: string; src?: string; video?: string; poster?: string; ratio?: string; dark?: boolean; icon?: IconName; className?: string }) {
+export function Media({ label, src, video, poster, ratio = "aspect-[4/3]", dark = false, icon = "play", className = "" }: { label: string; src?: string; video?: string; poster?: string; ratio?: string; dark?: boolean; icon?: IconName; className?: string }) {
   // A short silent video loops like a moving picture (reduced motion: only the still frame).
   if (video) {
     return (
@@ -78,7 +80,7 @@ function Media({ label, src, video, poster, ratio = "aspect-[4/3]", dark = false
   );
 }
 
-function Secondary({ href, children, dark = false }: { href: string; children: ReactNode; dark?: boolean }) {
+export function Secondary({ href, children, dark = false }: { href: string; children: ReactNode; dark?: boolean }) {
   return (
     <Link href={href} className={`${focus} inline-flex h-[44px] items-center rounded-full px-6 text-[15px] font-bold tracking-[-0.015em] transition-colors ${dark ? "bg-white/10 text-white ring-1 ring-white/25 hover:bg-white/15" : "bg-white text-[#201613] ring-1 ring-black/15 hover:bg-[#f7f2ee]"}`}>
       {children}
@@ -86,7 +88,7 @@ function Secondary({ href, children, dark = false }: { href: string; children: R
   );
 }
 
-function TextLink({ href, children, dark = false }: { href: string; children: ReactNode; dark?: boolean }) {
+export function TextLink({ href, children, dark = false }: { href: string; children: ReactNode; dark?: boolean }) {
   return (
     <Link href={href} className={`${focus} group inline-flex items-center gap-1.5 rounded text-[15px] font-semibold ${dark ? "text-white" : "text-[#201613]"}`}>
       <span className="underline decoration-current/30 underline-offset-4 transition-colors group-hover:decoration-current">{children}</span>
@@ -95,7 +97,7 @@ function TextLink({ href, children, dark = false }: { href: string; children: Re
   );
 }
 
-function Ctas({ cta, cta2, dark = false, center = false }: { cta?: { tekst: string; href: string }; cta2?: { tekst: string; href: string }; dark?: boolean; center?: boolean }) {
+export function Ctas({ cta, cta2, dark = false, center = false }: { cta?: { tekst: string; href: string }; cta2?: { tekst: string; href: string }; dark?: boolean; center?: boolean }) {
   if (!cta && !cta2) return null;
   return (
     <div className={`flex flex-wrap items-center gap-3 ${center ? "justify-center" : ""}`}>
@@ -464,7 +466,7 @@ function Udtalelser() {
 
 function Funktioner() {
   const f = I.funktioner;
-  const icons: IconName[] = ["chart", "mobile", "doc", "lock", "form", "server"];
+  const icons: IconName[] = ["user", "form", "check", "chart", "bell", "mobile"]; // matcher punkterne i indhold.ts
   return (
     <Section id="funktioner" n={7} navn="Funktioner" tone="cream">
       <Head eyebrow={f.eyebrow} title={f.overskrift} />
@@ -510,7 +512,7 @@ function Demo() {
 
 /* ───────────── 9 · Priser ───────────── */
 
-function Priser() {
+export function Priser() {
   const p = I.priser;
   return (
     <Section id="priser" n={9} navn="Priser" tone="cream">
@@ -536,7 +538,7 @@ function Priser() {
 
 /* ───────────── 10 · Spørgsmål og svar ───────────── */
 
-function Accordion({ items }: { items: { q: string; a: string }[] }) {
+export function Accordion({ items }: { items: { q: string; a: string }[] }) {
   const [open, setOpen] = useState<number | null>(0);
   const id = useId();
   return (
@@ -635,7 +637,12 @@ export function Footer({ base = "" }: { base?: string }) {
             <a href={`mailto:${f.kontakt.mail}`} className={`${focus} flex items-center gap-2 rounded hover:text-white`}><Icon name="mail" size={16} />{f.kontakt.mail}</a>
             <span className="flex items-center gap-2"><Icon name="globe" size={16} />{f.kontakt.adresse}</span>
           </address>
-          <ul className="flex gap-2">{f.sociale.map((s) => <li key={s.tekst}><Link href={s.href} className={`${focus} inline-flex h-9 items-center rounded-full bg-white/10 px-3.5 text-[13px] font-semibold hover:bg-white/15`}>{s.tekst}</Link></li>)}</ul>
+          <ul className="flex gap-2">
+            {f.sociale.map((s) => {
+              const Ikon = sociale[s.ikon as keyof typeof sociale];
+              return <li key={s.tekst}><Link href={s.href} aria-label={s.tekst} className={`${focus} grid size-10 place-items-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20`}>{Ikon ? <Ikon size={18} weight="fill" /> : s.tekst}</Link></li>;
+            })}
+          </ul>
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-6">
           {f.kolonner.map((k) => (
