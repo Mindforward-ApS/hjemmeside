@@ -60,7 +60,8 @@ export const indhold = {
     billeder: ["/stories/historie-01.jpg", "/stories/historie-02.jpg", "/stories/historie-04.jpg"],
     stjerner: 0, // antal fyldte stjerner (0 = kun orange omrids, indtil der er rigtige anmeldelser)
     anmeldelser: "000+ anmeldelser",
-    tal: [{ tal: "00+", tekst: "Nøgletal 1" }, { tal: "00+", tekst: "Nøgletal 2" }, { tal: "00+", tekst: "Nøgletal 3" }],
+    // Fakta om produktet indtil der er målte resultater fra piloterne. "3 AI-værktøjer" og "0 binding" skal bekræftes.
+    tal: [{ tal: "7", tekst: "dage gratis" }, { tal: "3", tekst: "AI-værktøjer" }, { tal: "0", tekst: "binding" }],
   },
 
   // 4 · Problem
