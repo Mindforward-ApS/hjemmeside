@@ -367,9 +367,10 @@ function Problem() {
   const icons: IconName[] = ["clock", "doc", "lock", "chart"];
   return (
     <Section id="problem" n={4} navn="Problem" tone="cream">
-      <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:items-end">
+      {/* Marco 2026-11-26: the heading sits at the top, flush with the top of the picture (the pill above it). */}
+      <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:items-start">
         <Head eyebrow={p.eyebrow} title={p.overskrift} intro={p.intro} />
-        <Media label={p.billede} ratio="aspect-[16/9]" icon="sparkle" />
+        <Media label={p.billede} ratio="aspect-[16/9]" icon="sparkle" className="lg:mt-[var(--sk-pille,52px)]" />
       </div>
       <ul className="mt-16 grid gap-x-8 gap-y-10 sm:grid-cols-3">
         {p.punkter.map((x, i) => (
