@@ -54,7 +54,6 @@ export const indhold = {
   // 3 · Tillid (lille stribe under heroen). Indtil der er rigtige kunder: værktøjslogoer eller "Bliv en af de første".
   tillid: {
     vis: true,
-    udsagn: "Kort tillidsudsagn",
     logoer: ["Logo 1", "Logo 2", "Logo 3", "Logo 4", "Logo 5", "Logo 6"],
   },
 

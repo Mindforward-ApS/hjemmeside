@@ -222,8 +222,7 @@ function Hero() {
 function Tillid() {
   const t = I.tillid;
   return (
-    <div id="tillid" aria-label="Tillid" className="order-2 flex flex-col gap-4 border-t border-white/10 pt-6 lg:order-none lg:col-span-2 lg:gap-5">
-      <p className="text-[14px] font-medium text-white/60 lg:text-center">{t.udsagn}</p>
+    <div id="tillid" aria-label="Tillid" className="order-2 lg:order-none lg:col-span-2">
       <ul className="grid grid-cols-3 gap-2 lg:grid-cols-6 lg:gap-3">
         {t.logoer.map((l, i) => <li key={i}><Placeholder tekst={l} /></li>)}
       </ul>
