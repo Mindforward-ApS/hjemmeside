@@ -6,7 +6,7 @@
 // sand blocks with a label until real material arrives.
 
 import Link from "next/link";
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { GrebBtn } from "@/components/ui/GrebBtn";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { MindforwardLogo } from "@/components/ui/MindforwardLogo";
@@ -195,22 +195,36 @@ export function Header({ base = "" }: { base?: string }) {
 
 function Hero() {
   const h = I.hero;
+  const ref = useRef<HTMLElement>(null);
+  // Marco 2026-11-26: at the very top only the news bar, the header and the hero are visible. The hero fills the
+  // rest of the screen; its offset is measured so it also fits after the news bar is closed.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const set = () => el.style.setProperty("--sk-top", `${el.offsetTop}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    if (el.parentElement) ro.observe(el.parentElement);
+    addEventListener("resize", set);
+    return () => { ro.disconnect(); removeEventListener("resize", set); };
+  }, []);
   return (
-    <section id="top" aria-label="Hero" data-dark className="relative overflow-hidden text-white" style={{ background: c.dark }}>
+    <section ref={ref} id="top" aria-label="Hero" data-dark className="relative flex min-h-[calc(100svh-var(--sk-top,120px))] flex-col overflow-hidden text-white" style={{ background: c.dark }}>
       {/* Background: a soft warm glow from the logo's orange. */}
       <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(60% 50% at 80% 10%, rgba(248,64,10,0.18), transparent 70%), radial-gradient(50% 45% at 0% 100%, rgba(251,151,10,0.10), transparent 70%)" }} />
       <Nr n={2} navn="Hero" dark />
-      {/* Marco 2026-11-26: the trust strip must be visible without scrolling. Desktop: text and picture, strip below
-          across both columns. Phone: text, strip, then the picture. */}
-      <div className={`${wrap} relative grid grid-cols-[minmax(0,1fr)] gap-x-12 gap-y-8 pb-8 pt-10 lg:grid-cols-[1.05fr_1fr] lg:items-start lg:pt-14`}>
-        <div className="flex flex-col gap-6 lg:gap-7">
-          <Eyebrow dark>{h.eyebrow}</Eyebrow>
-          <h1 className={`${display} text-[clamp(2.5rem,1.5rem+4vw,4.75rem)] text-balance [overflow-wrap:break-word]`}>{h.overskrift}</h1>
-          <p className="max-w-[52ch] text-[1.125rem] leading-relaxed text-white/75">{h.undertekst}</p>
-          <Ctas cta={h.cta} cta2={h.cta2} dark />
-          <p className="flex items-center gap-2 text-sm text-white/60"><Icon name="shield" size={18} />{h.tillid}</p>
+      {/* Desktop: text and picture centred in the screen, the logos at the bottom. Phone: text, logos, then the picture. */}
+      <div className={`${wrap} relative grid flex-1 grid-cols-[minmax(0,1fr)] gap-y-8 pb-8 pt-10 lg:flex lg:flex-col lg:pt-14`}>
+        <div className="contents lg:my-auto lg:grid lg:grid-cols-[1.05fr_1fr] lg:items-start lg:gap-x-12">
+          <div className="flex flex-col gap-6 lg:gap-7">
+            <Eyebrow dark>{h.eyebrow}</Eyebrow>
+            <h1 className={`${display} text-[clamp(2.5rem,1.5rem+4vw,4.75rem)] text-balance [overflow-wrap:break-word]`}>{h.overskrift}</h1>
+            <p className="max-w-[52ch] text-[1.125rem] leading-relaxed text-white/75">{h.undertekst}</p>
+            <Ctas cta={h.cta} cta2={h.cta2} dark />
+            <p className="flex items-center gap-2 text-sm text-white/60"><Icon name="shield" size={18} />{h.tillid}</p>
+          </div>
+          <div className="order-3 lg:order-none"><Media label={h.billede} dark ratio="aspect-[5/4] lg:aspect-[16/12]" /></div>
         </div>
-        <div className="order-3 lg:order-none"><Media label={h.billede} dark ratio="aspect-[5/4] lg:aspect-[16/12]" /></div>
         {I.tillid.vis && <Tillid />}
       </div>
     </section>
@@ -222,7 +236,7 @@ function Hero() {
 function Tillid() {
   const t = I.tillid;
   return (
-    <div id="tillid" aria-label="Tillid" className="order-2 lg:order-none lg:col-span-2">
+    <div id="tillid" aria-label="Tillid" className="order-2 lg:order-none">
       <ul className="grid grid-cols-3 gap-2 lg:grid-cols-6 lg:gap-3">
         {t.logoer.map((l, i) => <li key={i}><Placeholder tekst={l} /></li>)}
       </ul>
