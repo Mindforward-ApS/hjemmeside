@@ -54,8 +54,17 @@ export const indhold = {
   // 3 · Tillid i heroen: billeder af kunder, stjerner, antal anmeldelser, tre nøgletal og logostriben i bunden.
   tillid: {
     vis: true,
-    // Fiktive demo-logoer indtil der er rigtige kunder (navnene findes i components/night/DemoLogos.tsx).
-    logoer: ["Nordhavn Logistik", "Kvist & Co", "Bølge", "Havnø Energi", "Mølle", "Fyrtårn"],
+    overskrift: "Betroet af virksomheder som",
+    // MIDLERTIDIGT: rigtige firmalogoer kun til preview. Skal fjernes, før noget går live (de er ikke kunder).
+    // Uden src vises et fiktivt demo-logo med samme navn (components/night/DemoLogos.tsx).
+    logoer: [
+      { navn: "IKEA", src: "/logos/midlertidig/ikea.svg", h: 30, b: 84 },
+      { navn: "Spotify", src: "/logos/midlertidig/spotify.svg", h: 26, medNavn: true },
+      { navn: "Volvo", src: "/logos/midlertidig/volvo.svg", h: 34 },
+      { navn: "Ericsson", src: "/logos/midlertidig/ericsson.svg", h: 24, medNavn: true },
+      { navn: "DHL", src: "/logos/midlertidig/dhl.svg", h: 22, b: 104 },
+      { navn: "Siemens", src: "/logos/midlertidig/siemens.svg", h: 18, b: 112 },
+    ] as { navn: string; src?: string; h?: number; b?: number; medNavn?: boolean }[], // h/b = højde/bredde i px
     // Ansigter fra videoerne (AI-avatarer) som pladsholdere; skiftes til rigtige kunder. Tekst i stedet for sti = tom cirkel.
     billeder: ["/stories/historie-01.jpg", "/stories/historie-02.jpg", "/stories/historie-04.jpg"],
     stjerner: 0, // antal fyldte stjerner (0 = kun orange omrids, indtil der er rigtige anmeldelser)

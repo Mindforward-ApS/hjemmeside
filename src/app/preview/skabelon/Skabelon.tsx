@@ -275,18 +275,18 @@ function Hero() {
   return (
     <section ref={ref} id="top" aria-label="Hero" data-dark className="relative flex flex-col overflow-hidden text-white lg:min-h-[calc(100svh-var(--sk-top,120px))]" style={{ background: c.dark }}>
       {/* Marco 2026-11-26: our testimonial carousel sits where the hero picture was. */}
-      <div className="order-3 overflow-hidden px-5 pb-12 pt-4 lg:absolute lg:bottom-[112px] lg:left-[47%] lg:right-0 lg:top-8 lg:grid lg:place-items-center lg:p-0 lg:pr-12 lg:[container-type:size]">
+      <div className="order-3 overflow-hidden px-5 pb-12 pt-4 lg:absolute lg:bottom-[132px] lg:left-[47%] lg:right-0 lg:top-8 lg:grid lg:place-items-center lg:p-0 lg:pr-12 lg:[container-type:size]">
         {/* Marco 2026-11-26: the carousel about 10 % bigger here (on trial; revert this commit to go back). The shared
             component is untouched; only this wrapper widens it. */}
         <div className="sk-historier contents"><HeroStories /></div>
         <style>{`@media (min-width: 1024px) { .sk-historier > div { max-width: min(420px, calc((100cqh - 120px) * 0.682)) !important; } } .sk-historier [aria-hidden="true"] > .opacity-50 { opacity: 1 !important; filter: blur(1.5px) !important; }`}</style>
       </div>
-      <div className={`${wrap} relative z-10 order-1 flex flex-1 flex-col justify-center gap-5 pb-6 pt-8 lg:gap-6 lg:pb-8 lg:pt-8`}>
+      <div className={`${wrap} relative z-10 order-1 flex flex-1 flex-col justify-center gap-5 pb-6 pt-8 lg:gap-5 lg:pb-6 lg:pt-8`}>
         <StakOverskrift tekst={h.overskrift} orange={h.orangeLinje} ord={h.ord} className={`${display} text-[clamp(2.25rem,1rem+3.2vw,3.875rem)] !font-bold !leading-[1] !tracking-[-0.01em]`} />
         <p className="max-w-[44ch] text-[1.125rem] leading-relaxed text-white/80 text-balance lg:max-w-[46%] lg:text-[1.375rem]">{h.undertekst}</p>
         <Ctas cta={h.cta} cta2={h.cta2} dark />
         {t.vis && (
-          <div id="tillid" aria-label="Tillid" className="mt-1 flex flex-col gap-5 lg:mt-6 lg:gap-6">
+          <div id="tillid" aria-label="Tillid" className="mt-1 flex flex-col gap-5 lg:mt-4 lg:gap-5">
             <div className="flex items-center gap-4">
               <ul className="flex">
                 {t.billeder.map((b, i) => (
@@ -319,13 +319,42 @@ function Hero() {
         )}
       </div>
       {t.logoer.length > 0 && (
-        <ul aria-label="Kunder" className={`${wrap} relative z-10 order-2 grid grid-cols-3 gap-2 pb-8 lg:grid-cols-6 lg:gap-3 lg:pt-6`}>
-          {t.logoer.map((navn) => {
-            // Fictional demo logos (no real customers yet); the name in indhold.ts picks the logo.
-            const logo = demoLogos.find((d) => d.name === navn);
-            return <li key={navn}><span className="grid h-10 place-items-center rounded-xl bg-white/[0.06] px-2 text-white/70 [--bg:#2a1e1a] lg:h-14 lg:rounded-2xl">{logo ? <DemoLogo logo={logo} className="!text-[13px] sm:!text-[1.0625rem]" /> : <span className="text-[13px] font-semibold">{navn}</span>}</span></li>;
-          })}
-        </ul>
+        <div className={`${wrap} relative z-10 order-2 flex flex-col gap-2 pb-6 lg:gap-3 lg:pb-8 lg:pt-4`}>
+          {/* Same build as the logo strip on mindforward.dk: small caps label, a grey line out to the edge. */}
+          {t.overskrift && (
+            <div className="flex items-center gap-4">
+              <p className="shrink-0 text-[0.75rem] font-medium uppercase tracking-[0.12em] text-white/55">{t.overskrift}</p>
+              <span aria-hidden className="h-px flex-1 bg-white/10" />
+            </div>
+          )}
+          {/* Marco 2026-11-26: logos stand free, no pills. Real company logos are TEMPORARY in the preview (from Simple
+              Icons, public/logos/midlertidig) and must be removed before anything goes live. */}
+          {/* Marco 2026-11-26: logos close together, running in an endless loop (the list twice, moved by half its width).
+              Hover pauses it; reduced motion keeps it still. */}
+          <div aria-label="Kunder" role="region" className="sk-logobaand overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_6%,#000_94%,transparent)]">
+            <div className="sk-logospor flex w-max items-center">
+              {[0, 1].map((kopi) => (
+                <ul key={kopi} aria-hidden={kopi === 1 || undefined} className="flex shrink-0 items-center gap-x-10 pr-10 lg:gap-x-12 lg:pr-12">
+                  {t.logoer.map((l) => {
+                    const demo = demoLogos.find((d) => d.name === l.navn);
+                    return (
+                      <li key={l.navn} className="flex h-9 shrink-0 items-center text-white [--bg:#201613] max-lg:[zoom:0.8] lg:h-10">
+                        {l.src ? (
+                          <span className="flex items-center gap-2">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src={l.src} alt={kopi ? "" : l.navn} style={{ height: l.h, width: l.b ?? l.h }} className="object-cover [filter:brightness(0)_invert(1)]" />
+                            {l.medNavn && <span className="text-[15px] font-bold tracking-[-0.01em] lg:text-[17px]">{l.navn}</span>}
+                          </span>
+                        ) : demo ? <DemoLogo logo={demo} className="!text-[13px] sm:!text-[1.0625rem]" /> : <span className="text-[13px] font-semibold">{l.navn}</span>}
+                      </li>
+                    );
+                  })}
+                </ul>
+              ))}
+            </div>
+            <style>{`.sk-logospor { animation: sk-logoer 28s linear infinite; } .sk-logobaand:hover .sk-logospor { animation-play-state: paused; } @keyframes sk-logoer { to { transform: translateX(-50%); } } @media (prefers-reduced-motion: reduce) { .sk-logospor { animation: none; } }`}</style>
+          </div>
+        </div>
       )}
     </section>
   );
