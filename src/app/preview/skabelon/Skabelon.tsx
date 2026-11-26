@@ -589,7 +589,7 @@ export function Footer({ base = "" }: { base?: string }) {
       <div className={`${wrap} mt-16 flex flex-col items-start justify-between gap-4 border-t border-white/10 py-8 text-sm text-white/55 md:flex-row md:items-center`}>
         <p>© {f.aar} {f.firma} · {f.cvr}</p>
         <a href="#" onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }}
-          className={`${focus} inline-flex h-9 items-center gap-1.5 rounded-full bg-white/10 px-3.5 font-semibold text-white hover:bg-white/15`}><Icon name="chevronDown" size={15} className="rotate-180" />Til toppen</a>
+          className={`${focus} inline-flex h-9 items-center justify-center gap-1.5 rounded-full bg-white px-4 text-center font-semibold !text-[#201613] transition-colors hover:bg-[#f7f2ee]`}><Icon name="chevronDown" size={15} className="rotate-180" />Til toppen</a>
       </div>
     </footer>
   );
