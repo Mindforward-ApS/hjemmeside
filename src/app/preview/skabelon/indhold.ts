@@ -47,7 +47,7 @@ export const indhold = {
     ord: ["behov", "branche", "tempo", "hverdag", "opgaver", "stillinger"],
     orangeLinje: 0, // hel linje i orange (0 = ingen)
     undertekst: "Mindforward er en læringsplatform, som tilpasser sig selv ud fra jeres branche, stillinger og behov, så I altid bliver trænet i det, I selv arbejder med i dagligdagen.",
-    cta: { tekst: "Primær handling", href: "#kontakt" },
+    cta: { tekst: "Prøv 7 dage gratis", href: "#kontakt" },
     cta2: { tekst: "Sekundær handling", href: "#demo" },
   },
 
