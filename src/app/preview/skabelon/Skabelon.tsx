@@ -295,7 +295,8 @@ function Hero() {
                 ))}
               </ul>
               <div>
-                <span className="flex gap-1 text-[#fb970a]" role="img" aria-label={`${t.stjerner} ud af 5 stjerner`}>{Array.from({ length: 5 }, (_, i) => <StarIcon key={i} size={18} weight="fill" />)}</span>
+                {/* Stars are orange outlines until real reviews exist; `stjerner` in indhold.ts fills them (Marco 2026-11-26). */}
+                <span className="flex gap-1 text-[#fb970a]" role="img" aria-label={t.stjerner ? `${t.stjerner} ud af 5 stjerner` : "Ingen anmeldelser endnu"}>{Array.from({ length: 5 }, (_, i) => <StarIcon key={i} size={18} weight={i < Math.round(t.stjerner) ? "fill" : "bold"} />)}</span>
                 <p className="mt-1 text-[1.0625rem] text-white/80">{t.anmeldelser}</p>
               </div>
             </div>

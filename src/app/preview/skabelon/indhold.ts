@@ -57,7 +57,7 @@ export const indhold = {
     // Fiktive demo-logoer indtil der er rigtige kunder (navnene findes i components/night/DemoLogos.tsx).
     logoer: ["Nordhavn Logistik", "Kvist & Co", "Bølge", "Havnø Energi", "Mølle", "Fyrtårn"],
     billeder: ["Kunde 1", "Kunde 2", "Kunde 3"],
-    stjerner: 5,
+    stjerner: 0, // antal fyldte stjerner (0 = kun orange omrids, indtil der er rigtige anmeldelser)
     anmeldelser: "000+ anmeldelser",
     tal: [{ tal: "00+", tekst: "Nøgletal 1" }, { tal: "00+", tekst: "Nøgletal 2" }, { tal: "00+", tekst: "Nøgletal 3" }],
   },
