@@ -192,10 +192,13 @@ export function Header({ base = "" }: { base?: string }) {
 
 /* ───────────── 2 · Hero ───────────── */
 
+const orangeTekst = "bg-[linear-gradient(90deg,#fb970a,#f8400a)] bg-clip-text !text-transparent";
+
 // Marco 2026-11-26: the headline lines must be equally wide. Every line is scaled to the width of the first one
 // (measured after the font has loaded), so the three lines stand as one block. `orange` = the line number in the
-// buttons' orange gradient.
-function StakOverskrift({ tekst, className, orange }: { tekst: string; className: string; orange?: number }) {
+// buttons' orange gradient. A line with {ord} gets a rotating word in the orange: the size is fixed by the first
+// word, longer words simply run a little further right.
+function StakOverskrift({ tekst, className, orange, ord = [] }: { tekst: string; className: string; orange?: number; ord?: string[] }) {
   const ref = useRef<HTMLHeadingElement>(null);
   const linjer = tekst.split("\n");
   useEffect(() => {
@@ -213,11 +216,38 @@ function StakOverskrift({ tekst, className, orange }: { tekst: string; className
     return () => removeEventListener("resize", fit);
   }, [tekst]);
   return (
-    <h1 ref={ref} aria-label={linjer.join(" ")} className={className}>
-      {linjer.map((l, i) => (
-        <span key={i} data-linje aria-hidden className={`block w-fit whitespace-nowrap ${i + 1 === orange ? "bg-[linear-gradient(90deg,#fb970a,#f8400a)] bg-clip-text !text-transparent" : ""}`}>{l}</span>
-      ))}
+    <h1 ref={ref} aria-label={linjer.join(" ").replace("{ord}", ord[0] ?? "")} className={className}>
+      {linjer.map((l, i) => {
+        const [for_, efter] = l.split("{ord}");
+        return (
+          <span key={i} data-linje aria-hidden className={`block w-fit whitespace-nowrap ${i + 1 === orange ? orangeTekst : ""}`}>
+            {for_}
+            {efter !== undefined && <SkiftendeOrd ord={ord} />}
+            {efter}
+          </span>
+        );
+      })}
     </h1>
+  );
+}
+
+// The rotating word: the next slides up from below every 2.5 s. Its box keeps the first word's width, so the line
+// never changes size. Reduced motion: the first word stays.
+function SkiftendeOrd({ ord }: { ord: string[] }) {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (ord.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => setN((x) => (x + 1) % ord.length), 2500);
+    return () => clearInterval(t);
+  }, [ord.length]);
+  return (
+    <span className="relative inline-block align-bottom [clip-path:inset(-0.05em_-100vw_-0.25em_-0.1em)]">
+      <span className="invisible">{ord[0]}</span>
+      {ord.map((o, i) => {
+        const pos = i === n ? "translate-y-0 opacity-100" : i === (n - 1 + ord.length) % ord.length ? "-translate-y-full opacity-0" : "translate-y-full opacity-0";
+        return <span key={o} className={`absolute left-0 top-0 ${orangeTekst} transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none ${pos}`}>{o}</span>;
+      })}
+    </span>
   );
 }
 
@@ -247,7 +277,7 @@ function Hero() {
         <HeroStories />
       </div>
       <div className={`${wrap} relative z-10 order-1 flex flex-1 flex-col justify-center gap-5 pb-6 pt-8 lg:gap-6 lg:pb-8 lg:pt-8`}>
-        <StakOverskrift tekst={h.overskrift} orange={h.orangeLinje} className={`${display} text-[clamp(2.25rem,1rem+3.2vw,3.875rem)] !font-bold !leading-[1] !tracking-[-0.01em]`} />
+        <StakOverskrift tekst={h.overskrift} orange={h.orangeLinje} ord={h.ord} className={`${display} text-[clamp(2.25rem,1rem+3.2vw,3.875rem)] !font-bold !leading-[1] !tracking-[-0.01em]`} />
         <p className="max-w-[44ch] text-[1.125rem] leading-relaxed text-white/80 text-balance lg:max-w-[46%] lg:text-[1.375rem]">{h.undertekst}</p>
         <Ctas cta={h.cta} cta2={h.cta2} dark />
         {t.vis && (
