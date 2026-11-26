@@ -156,7 +156,8 @@ export function Header({ base = "" }: { base?: string }) {
           </nav>
           <div className="ml-auto flex items-center gap-2.5 lg:ml-0">
             <Link href={h.login.href} className={`${focus} hidden h-10 items-center rounded-full px-5 text-[13px] font-bold text-white transition-colors hover:bg-white/10 sm:inline-flex`}>{h.login.tekst}</Link>
-            <span className="hidden lg:inline-flex"><GrebBtn href={til(h.cta.href, base)} onDark small>{h.cta.tekst}</GrebBtn></span>
+            {/* Marco 2026-11-26: the header button is a plain white pill with dark, centred text (no arrow circle). */}
+            <Link href={til(h.cta.href, base)} className={`${focus} hidden h-10 items-center justify-center rounded-full bg-white px-5 text-center text-[15px] font-bold tracking-[-0.015em] !text-[#201613] transition-colors hover:bg-[#f7f2ee] lg:inline-flex`}>{h.cta.tekst}</Link>
             <button type="button" aria-label={mobil ? "Luk menu" : "Åbn menu"} aria-expanded={mobil} aria-controls="sk-mobil" onClick={() => setMobil((v) => !v)}
               className={`${focus} grid size-12 place-items-center rounded-full bg-white/10 text-white ring-1 ring-white/20 hover:bg-white/15 lg:hidden`}>
               <Icon name={mobil ? "close" : "menu"} size={20} />
