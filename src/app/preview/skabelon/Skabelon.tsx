@@ -213,7 +213,6 @@ function Hero() {
   // across the bottom of the hero (phone: under the text, above the picture).
   return (
     <section ref={ref} id="top" aria-label="Hero" data-dark className="relative flex flex-col overflow-hidden text-white lg:min-h-[calc(100svh-var(--sk-top,120px))]" style={{ background: c.dark }}>
-      <Nr n={2} navn="Hero" dark />
       {/* Marco 2026-11-26: our testimonial carousel sits where the hero picture was. */}
       <div className="order-3 overflow-hidden px-5 pb-12 pt-4 lg:absolute lg:bottom-[112px] lg:left-[47%] lg:right-0 lg:top-8 lg:grid lg:place-items-center lg:p-0">
         <HeroStories />
