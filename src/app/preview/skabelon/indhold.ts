@@ -64,6 +64,13 @@ export const indhold = {
       { navn: "Ericsson", src: "/logos/midlertidig/ericsson.svg", h: 24, medNavn: true },
       { navn: "DHL", src: "/logos/midlertidig/dhl.svg", h: 22, b: 104 },
       { navn: "Siemens", src: "/logos/midlertidig/siemens.svg", h: 18, b: 112 },
+      { navn: "Nokia", src: "/logos/midlertidig/nokia.svg", h: 16, b: 96 },
+      { navn: "SAP", src: "/logos/midlertidig/sap.svg", h: 30, b: 58 },
+      { navn: "Bosch", src: "/logos/midlertidig/bosch.svg", h: 28, medNavn: true },
+      { navn: "Scania", src: "/logos/midlertidig/scania.svg", h: 30, medNavn: true },
+      { navn: "Telenor", src: "/logos/midlertidig/telenor.svg", h: 26, medNavn: true },
+      { navn: "ABB", src: "/logos/midlertidig/abb.svg", h: 24, b: 62 },
+      { navn: "Klarna", src: "/logos/midlertidig/klarna.svg", h: 24, medNavn: true },
     ] as { navn: string; src?: string; h?: number; b?: number; medNavn?: boolean }[], // h/b = højde/bredde i px
     // Ansigter fra videoerne (AI-avatarer) som pladsholdere; skiftes til rigtige kunder. Tekst i stedet for sti = tom cirkel.
     billeder: ["/stories/historie-01.jpg", "/stories/historie-02.jpg", "/stories/historie-04.jpg"],
