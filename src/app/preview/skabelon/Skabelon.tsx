@@ -27,10 +27,10 @@ const toneBg: Record<Tone, string> = { white: "#ffffff", cream: c.cream, dark: c
 
 /* ───────────── building blocks ───────────── */
 
-function Section({ id, n, navn, tone = "white", utenNr = false, children }: { id: string; n: number; navn: string; tone?: Tone; utenNr?: boolean; children: ReactNode }) {
+function Section({ id, n, navn, tone = "white", utenNr = false, luft = "py-24 lg:py-32", children }: { id: string; n: number; navn: string; tone?: Tone; utenNr?: boolean; luft?: string; children: ReactNode }) {
   const dark = tone === "dark";
   return (
-    <section id={id} aria-label={navn} data-nr={n} data-dark={dark || undefined} className={`relative scroll-mt-20 py-24 lg:py-32 ${dark ? "text-white" : ""}`} style={{ background: toneBg[tone], color: dark ? "#fff" : c.ink }}>
+    <section id={id} aria-label={navn} data-nr={n} data-dark={dark || undefined} className={`relative scroll-mt-20 ${luft} ${dark ? "text-white" : ""}`} style={{ background: toneBg[tone], color: dark ? "#fff" : c.ink }}>
       {/* Section number from the structure list, so the template can be filled in point by point. */}
       {!utenNr && <span className={`sk-nr absolute left-5 top-6 text-[11px] font-semibold uppercase tracking-[0.12em] tabular-nums sm:left-[3.5vw] ${dark ? "text-white/35" : "text-black/30"}`}>{String(n).padStart(2, "0")} · {navn}</span>}
       <div className={wrap}>{children}</div>
@@ -383,14 +383,14 @@ function Problem() {
   const p = I.problem;
   const icons: IconName[] = ["clock", "play", "user"]; // kursusdag, videoer, konsulenter
   return (
-    <Section id="problem" n={4} navn="Problem" tone="cream" utenNr>
+    <Section id="problem" n={4} navn="Problem" tone="cream" utenNr luft="py-20 lg:py-14">
       {/* Marco 2026-11-26: the heading sits at the top, flush with the top of the picture (the pill above it). */}
       <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:items-start">
         <Head eyebrow={p.eyebrow} title={p.overskrift} intro={p.intro} />
         <Media label={p.billede} src={p.billedeSrc} video={p.video} poster={p.videoPoster} ratio="aspect-[16/9]" icon="sparkle" className="lg:mt-[var(--sk-pille,52px)]" />
       </div>
       {/* Marco 2026-11-26: the pain points in white cards. */}
-      <ul className="mt-16 grid gap-4 sm:grid-cols-3">
+      <ul className="mt-12 grid gap-4 sm:grid-cols-3 lg:mt-8">
         {p.punkter.map((x, i) => (
           <li key={i} className="flex flex-col gap-4 rounded-[28px] bg-white p-7 lg:p-8">
             <span className="grid size-12 place-items-center rounded-full bg-[#f7f2ee]"><Icon name={icons[i % icons.length]} size={22} /></span>
