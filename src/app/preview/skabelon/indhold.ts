@@ -42,7 +42,7 @@ export const indhold = {
   // 2 · Hero
   hero: {
     vis: true,
-    overskrift: "Kort budskab",
+    overskrift: "AI-træning tilpasset jeres behov",
     undertekst: "To til tre linjer, der forklarer hvad I tilbyder, hvem det er til, og hvad man får ud af det.",
     cta: { tekst: "Primær handling", href: "#kontakt" },
     cta2: { tekst: "Sekundær handling", href: "#demo" },
