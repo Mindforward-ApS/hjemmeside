@@ -193,8 +193,9 @@ export function Header({ base = "" }: { base?: string }) {
 /* ───────────── 2 · Hero ───────────── */
 
 // Marco 2026-11-26: the headline lines must be equally wide. Every line is scaled to the width of the first one
-// (measured after the font has loaded), so the three lines stand as one block.
-function StakOverskrift({ tekst, className }: { tekst: string; className: string }) {
+// (measured after the font has loaded), so the three lines stand as one block. `orange` = the line number in the
+// buttons' orange gradient.
+function StakOverskrift({ tekst, className, orange }: { tekst: string; className: string; orange?: number }) {
   const ref = useRef<HTMLHeadingElement>(null);
   const linjer = tekst.split("\n");
   useEffect(() => {
@@ -213,7 +214,9 @@ function StakOverskrift({ tekst, className }: { tekst: string; className: string
   }, [tekst]);
   return (
     <h1 ref={ref} aria-label={linjer.join(" ")} className={className}>
-      {linjer.map((l, i) => <span key={i} data-linje aria-hidden className="block w-fit whitespace-nowrap">{l}</span>)}
+      {linjer.map((l, i) => (
+        <span key={i} data-linje aria-hidden className={`block w-fit whitespace-nowrap ${i + 1 === orange ? "bg-[linear-gradient(90deg,#fb970a,#f8400a)] bg-clip-text !text-transparent" : ""}`}>{l}</span>
+      ))}
     </h1>
   );
 }
@@ -244,7 +247,7 @@ function Hero() {
         <HeroStories />
       </div>
       <div className={`${wrap} relative z-10 order-1 flex flex-1 flex-col justify-center gap-5 pb-6 pt-8 lg:gap-6 lg:pb-8 lg:pt-8`}>
-        <StakOverskrift tekst={h.overskrift} className={`${display} text-[clamp(2.25rem,1rem+3.2vw,3.875rem)] !font-bold !leading-[1] !tracking-[-0.01em]`} />
+        <StakOverskrift tekst={h.overskrift} orange={h.orangeLinje} className={`${display} text-[clamp(2.25rem,1rem+3.2vw,3.875rem)] !font-bold !leading-[1] !tracking-[-0.01em]`} />
         <p className="max-w-[44ch] text-[1.125rem] leading-relaxed text-white/80 text-balance lg:max-w-[46%] lg:text-[1.375rem]">{h.undertekst}</p>
         <Ctas cta={h.cta} cta2={h.cta2} dark />
         {t.vis && (

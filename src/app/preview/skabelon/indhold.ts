@@ -44,6 +44,7 @@ export const indhold = {
     vis: true,
     // \n = linjeskift i overskriften
     overskrift: "AI-træning\ntilpasset\njeres behov",
+    orangeLinje: 2, // linjen i knappernes orange (0 = ingen)
     undertekst: "Mindforward er en læringsplatform, som tilpasser sig selv ud fra jeres branche, stillinger og behov, så I altid bliver trænet i det, I selv arbejder med i dagligdagen.",
     cta: { tekst: "Primær handling", href: "#kontakt" },
     cta2: { tekst: "Sekundær handling", href: "#demo" },
