@@ -273,7 +273,7 @@ function Hero() {
   return (
     <section ref={ref} id="top" aria-label="Hero" data-dark className="relative flex flex-col overflow-hidden text-white lg:min-h-[calc(100svh-var(--sk-top,120px))]" style={{ background: c.dark }}>
       {/* Marco 2026-11-26: our testimonial carousel sits where the hero picture was. */}
-      <div className="order-3 overflow-hidden px-5 pb-12 pt-4 lg:absolute lg:bottom-[112px] lg:left-[47%] lg:right-0 lg:top-8 lg:grid lg:place-items-center lg:p-0 lg:[container-type:size]">
+      <div className="order-3 overflow-hidden px-5 pb-12 pt-4 lg:absolute lg:bottom-[112px] lg:left-[47%] lg:right-0 lg:top-8 lg:grid lg:place-items-center lg:p-0 lg:pr-12 lg:[container-type:size]">
         {/* Marco 2026-11-26: the carousel about 10 % bigger here (on trial; revert this commit to go back). The shared
             component is untouched; only this wrapper widens it. */}
         <div className="sk-historier contents"><HeroStories /></div>
