@@ -192,6 +192,32 @@ export function Header({ base = "" }: { base?: string }) {
 
 /* ───────────── 2 · Hero ───────────── */
 
+// Marco 2026-11-26: the headline lines must be equally wide. Every line is scaled to the width of the first one
+// (measured after the font has loaded), so the three lines stand as one block.
+function StakOverskrift({ tekst, className }: { tekst: string; className: string }) {
+  const ref = useRef<HTMLHeadingElement>(null);
+  const linjer = tekst.split("\n");
+  useEffect(() => {
+    const h = ref.current;
+    if (!h) return;
+    const fit = () => {
+      const spans = [...h.querySelectorAll<HTMLElement>("[data-linje]")];
+      spans.forEach((s) => (s.style.fontSize = ""));
+      const w = spans.map((s) => s.getBoundingClientRect().width);
+      spans.forEach((s, i) => { if (w[i]) s.style.fontSize = `${w[0] / w[i]}em`; });
+    };
+    fit();
+    void document.fonts?.ready.then(fit);
+    addEventListener("resize", fit);
+    return () => removeEventListener("resize", fit);
+  }, [tekst]);
+  return (
+    <h1 ref={ref} aria-label={linjer.join(" ")} className={className}>
+      {linjer.map((l, i) => <span key={i} data-linje aria-hidden className="block w-fit whitespace-nowrap">{l}</span>)}
+    </h1>
+  );
+}
+
 function Hero() {
   const h = I.hero;
   const t = I.tillid;
@@ -217,8 +243,8 @@ function Hero() {
       <div className="order-3 overflow-hidden px-5 pb-12 pt-4 lg:absolute lg:bottom-[112px] lg:left-[47%] lg:right-0 lg:top-8 lg:grid lg:place-items-center lg:p-0">
         <HeroStories />
       </div>
-      <div className={`${wrap} relative z-10 order-1 flex flex-1 flex-col justify-center gap-5 pb-6 pt-8 lg:gap-6 lg:pb-8 lg:pt-10`}>
-        <h1 className={`${display} text-[clamp(2.25rem,1rem+3.2vw,3.875rem)] !font-bold !leading-[1] !tracking-[-0.01em] whitespace-pre-line lg:max-w-[64%]`}>{h.overskrift}</h1>
+      <div className={`${wrap} relative z-10 order-1 flex flex-1 flex-col justify-center gap-5 pb-6 pt-8 lg:gap-6 lg:pb-8 lg:pt-8`}>
+        <StakOverskrift tekst={h.overskrift} className={`${display} text-[clamp(2.25rem,1rem+3.2vw,3.875rem)] !font-bold !leading-[1] !tracking-[-0.01em]`} />
         <p className="max-w-[44ch] text-[1.125rem] leading-relaxed text-white/80 text-balance lg:max-w-[46%] lg:text-[1.375rem]">{h.undertekst}</p>
         <Ctas cta={h.cta} cta2={h.cta2} dark />
         {t.vis && (
