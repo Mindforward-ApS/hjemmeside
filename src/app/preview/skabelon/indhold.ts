@@ -93,6 +93,9 @@ export const indhold = {
     ],
     billede: "En medarbejder står med hænderne i håret, omgivet af regninger, kursusdage, webinarer og konsulenter.",
     billedeSrc: "/skabelon/problem.jpg",
+    // Video vises i stedet for billedet, når den er sat (5 sek., uden lyd, kører i loop).
+    video: "/skabelon/problem.mp4",
+    videoPoster: "/skabelon/problem-poster.jpg",
   },
 
   // 5 · Løsningen + sådan virker det (3 trin)
