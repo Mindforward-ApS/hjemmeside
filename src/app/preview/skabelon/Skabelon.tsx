@@ -277,7 +277,7 @@ function Hero() {
         {/* Marco 2026-11-26: the carousel about 10 % bigger here (on trial; revert this commit to go back). The shared
             component is untouched; only this wrapper widens it. */}
         <div className="sk-historier contents"><HeroStories /></div>
-        <style>{`@media (min-width: 1024px) { .sk-historier > div { max-width: min(420px, calc((100cqh - 120px) * 0.682)) !important; } } .sk-historier [aria-hidden="true"] > .opacity-50 { opacity: .75 !important; }`}</style>
+        <style>{`@media (min-width: 1024px) { .sk-historier > div { max-width: min(420px, calc((100cqh - 120px) * 0.682)) !important; } } .sk-historier [aria-hidden="true"] > .opacity-50 { opacity: 1 !important; filter: blur(1.5px) !important; }`}</style>
       </div>
       <div className={`${wrap} relative z-10 order-1 flex flex-1 flex-col justify-center gap-5 pb-6 pt-8 lg:gap-6 lg:pb-8 lg:pt-8`}>
         <StakOverskrift tekst={h.overskrift} orange={h.orangeLinje} ord={h.ord} className={`${display} text-[clamp(2.25rem,1rem+3.2vw,3.875rem)] !font-bold !leading-[1] !tracking-[-0.01em]`} />
