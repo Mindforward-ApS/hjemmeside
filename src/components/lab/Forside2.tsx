@@ -112,7 +112,7 @@ function Platform({ skarp = false }: { skarp?: boolean } = {}) {
             height at the bottom (the video hangs from the bottom of the row; the row is as tall as the card). */}
         <div className="mt-[60px] grid gap-4 xl:grid-cols-[400fr_1000fr] xl:gap-[1.74vw]">
           <div className="flex flex-col self-start rounded-[32px] bg-white p-6 xl:self-end 2xl:p-8">
-            {[["10", "min", "Så lang tid tager en lektion"], ["69", "kr.", "Pris pr. bruger pr. måned"]].map(([n, u, l]) => (
+            {(skarp ? [["3", "", "ChatGPT, Copilot og Claude på lige fod"], ["69", "kr.", "Pris pr. bruger pr. måned"]] : [["10", "min", "Så lang tid tager en lektion"], ["69", "kr.", "Pris pr. bruger pr. måned"]]).map(([n, u, l]) => (
               <div key={n} className="grid grid-cols-2 items-start border-b pb-7 pt-0 [&:nth-child(2)]:pt-6" style={{ borderColor: "rgba(32,22,19,0.08)" }}>
                 <p className={`${head} flex items-start text-[56px] leading-[60px] tracking-[-2px]`} style={{ color: c.ink }}>{n}<span className="ml-1.5 mt-0 text-[22px] font-bold leading-6 tracking-normal">{u}</span></p>
                 <p className="pt-4 text-[1rem] leading-6" style={{ color: "#6b625d" }}>{l}</p>

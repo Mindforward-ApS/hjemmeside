@@ -8,6 +8,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpIcon } from "@phosphor-icons/react";
 import { GrebBtn } from "@/components/ui/GrebBtn";
+import { copy } from "@/lib/versionCopy";
 import { appLinks } from "@/lib/app";
 import { Icon } from "@/components/ui/Icon";
 import { Ph } from "@/components/lab/Forside2";
@@ -93,13 +94,13 @@ export function A() {
 }
 
 /* B · Tekst venstre, kort højre (light) */
-export function B({ cta = "Prøv øvemiljøet", liv = false }: { cta?: string; liv?: boolean } = {}) {
+export function B({ cta = "Prøv øvemiljøet", liv = false, skarp = false }: { cta?: string; liv?: boolean; skarp?: boolean } = {}) {
   return (
     <section id="saadan" className="py-[120px]">
       <div className={`${wrap} grid items-stretch gap-6 lg:grid-cols-[1fr_1.2fr]`}>
         <div className="flex flex-col rounded-[32px] p-8 sm:p-10" style={{ background: c.dark }}>
           <Label light>Øvemiljøet</Label>
-          <h2 className={`${h2} mt-4 max-w-[12ch] text-white`}>{HEAD}</h2>
+          <h2 className={`${h2} mt-4 max-w-[12ch] text-white`}>{copy("oev.h2", HEAD, skarp)}</h2>
           <p className="mt-6 max-w-[28rem] text-[1rem] leading-6 text-white/70">{PARA}</p>
           {/* Marco 2026-11-24: the steps follow the text and fill the card, instead of leaving a hole in the middle. */}
           <ul className="mt-10 grid flex-1 content-end gap-3">

@@ -32,7 +32,7 @@ export function LoesningVideo({ skarp = false }: { skarp?: boolean } = {}) {
         </div>
 
         <div className="mx-auto mt-12 flex max-w-[1240px] flex-col items-center justify-center gap-8 sm:flex-row sm:gap-14">
-          {[["10", "min", "Så lang tid tager en lektion"], ["69", "kr.", "Pris pr. bruger pr. måned"]].map(([n, u, l]) => (
+          {(skarp ? [["3", "", "ChatGPT, Copilot og Claude på lige fod"], ["69", "kr.", "Pris pr. bruger pr. måned"]] : [["10", "min", "Så lang tid tager en lektion"], ["69", "kr.", "Pris pr. bruger pr. måned"]]).map(([n, u, l]) => (
             <div key={n} className="flex items-center gap-4">
               <p className={`${head} flex items-start text-[48px] leading-none text-white`}>{n}<span className="ml-1 text-[18px] font-bold leading-6 tracking-normal">{u}</span></p>
               <p className="max-w-[10rem] text-[0.9375rem] leading-5 text-white/60">{l}</p>

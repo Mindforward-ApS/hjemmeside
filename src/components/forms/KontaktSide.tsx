@@ -1,6 +1,7 @@
 "use client";
 
 import { LiveMind } from "@/components/mind/LiveMind";
+import { copy } from "@/lib/versionCopy";
 import Image from "next/image";
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr";
 import { useActionState } from "react";
@@ -42,7 +43,7 @@ export function KontaktSide({ heading: H = "h1", id, stjerne = false, glad = fal
               <Image src="/img/marco-2.jpg" alt="Marco Nielsen" width={72} height={72} className="size-[72px] rounded-full object-cover ring-1 ring-[#0f0d0c]" />
               <div>
                 <p className="text-[1.0625rem] font-medium" style={{ color: ink }}>Marco Nielsen</p>
-                <p className="text-[0.9375rem]" style={{ color: muted }}>Founder og Succes Manager</p>
+                <p className="text-[0.9375rem]" style={{ color: muted }}>{copy("kontakt.titel", "Founder og Succes Manager", stjerne)}</p>
               </div>
             </figcaption>
           </figure>

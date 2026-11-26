@@ -47,7 +47,7 @@ export function OevDemo() {
       <div className="grid w-full items-center gap-12 px-5 sm:px-[3.5vw] lg:grid-cols-[1fr_1.25fr] lg:gap-[5vw]">
         <div>
           <SectionLabel>Øvemiljøet</SectionLabel>
-          <h2 className={`${head} mt-4 max-w-[14ch] text-[clamp(2.25rem,1.4rem+2.6vw,3.5rem)] leading-[1.143]`} style={{ color: ink }}>Øv på dine egne opgaver</h2>
+          <h2 className={`${head} mt-4 max-w-[14ch] text-[clamp(2.25rem,1.4rem+2.6vw,3.5rem)] leading-[1.143]`} style={{ color: ink }}>Øv på jeres egne opgaver</h2>
           <p className="mt-6 max-w-[30rem] text-[1.0625rem] leading-[1.6]" style={{ color: muted }}>Du lærer ikke AI ved at se video. Derfor slutter hver lektion med en opgave, hvor du skriver prompten selv og får feedback med det samme.</p>
           <ol className="mt-10 grid max-w-[30rem] gap-5">
             {["Læs opgaven", "Skriv din prompt", "Få score og feedback"].map((s, i) => (
