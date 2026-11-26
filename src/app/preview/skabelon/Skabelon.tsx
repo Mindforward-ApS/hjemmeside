@@ -389,13 +389,14 @@ function Problem() {
         <Head eyebrow={p.eyebrow} title={p.overskrift} intro={p.intro} />
         <Media label={p.billede} src={p.billedeSrc} video={p.video} poster={p.videoPoster} ratio="aspect-[16/9]" icon="sparkle" className="lg:mt-[var(--sk-pille,52px)]" />
       </div>
-      <ul className="mt-16 grid gap-x-8 gap-y-10 sm:grid-cols-3">
+      {/* Marco 2026-11-26: the pain points in white cards. */}
+      <ul className="mt-16 grid gap-4 sm:grid-cols-3">
         {p.punkter.map((x, i) => (
-          <li key={i} className="flex flex-col gap-3 border-t border-black/15 pt-6">
-            <Icon name={icons[i % icons.length]} size={26} />
-            <h3 className="text-xl font-semibold">{x.titel}</h3>
+          <li key={i} className="flex flex-col gap-4 rounded-[28px] bg-white p-7 lg:p-8">
+            <span className="grid size-12 place-items-center rounded-full bg-[#f7f2ee]"><Icon name={icons[i % icons.length]} size={22} /></span>
+            <h3 className="mt-2 text-xl font-semibold">{x.titel}</h3>
             <p className="text-[#5a4a44]">{x.tekst}</p>
-            <p className="mt-auto text-sm font-semibold text-[#d9480a]">{x.konsekvens}</p>
+            <p className="mt-auto border-t border-black/[0.08] pt-4 text-[15px] font-semibold text-[#d9480a]">{x.konsekvens}</p>
           </li>
         ))}
       </ul>
