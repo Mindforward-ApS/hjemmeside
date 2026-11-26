@@ -8,6 +8,7 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { GrebBtn } from "@/components/ui/GrebBtn";
+import { StarIcon } from "@phosphor-icons/react/dist/ssr";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { MindforwardLogo } from "@/components/ui/MindforwardLogo";
 import { indhold as I } from "./indhold";
@@ -82,10 +83,6 @@ function Ctas({ cta, cta2, dark = false, center = false }: { cta?: { tekst: stri
       {cta2 && <Secondary href={cta2.href} dark={dark}>{cta2.tekst}</Secondary>}
     </div>
   );
-}
-
-function Placeholder({ tekst }: { tekst: string }) {
-  return <div className="grid h-10 place-items-center rounded-xl bg-white/[0.06] text-[13px] font-semibold text-white/55 lg:h-14 lg:rounded-2xl lg:text-sm">{tekst}</div>;
 }
 
 /* ───────────── 1 · Header ───────────── */
@@ -195,6 +192,7 @@ export function Header({ base = "" }: { base?: string }) {
 
 function Hero() {
   const h = I.hero;
+  const t = I.tillid;
   const ref = useRef<HTMLElement>(null);
   // Marco 2026-11-26: at the very top only the news bar, the header and the hero are visible. The hero fills the
   // rest of the screen; its offset is measured so it also fits after the news bar is closed.
@@ -208,39 +206,45 @@ function Hero() {
     addEventListener("resize", set);
     return () => { ro.disconnect(); removeEventListener("resize", set); };
   }, []);
+  // Layout (Marco's reference, 2026-11-26): a very large two-line headline that runs over the picture, text and
+  // buttons below it, then reviews and three figures. The picture fills the right half out to the screen edge.
   return (
-    <section ref={ref} id="top" aria-label="Hero" data-dark className="relative flex min-h-[calc(100svh-var(--sk-top,120px))] flex-col overflow-hidden text-white" style={{ background: c.dark }}>
-      {/* Background: a soft warm glow from the logo's orange. */}
-      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(60% 50% at 80% 10%, rgba(248,64,10,0.18), transparent 70%), radial-gradient(50% 45% at 0% 100%, rgba(251,151,10,0.10), transparent 70%)" }} />
+    <section ref={ref} id="top" aria-label="Hero" data-dark className="relative flex flex-col overflow-hidden text-white lg:min-h-[calc(100svh-var(--sk-top,120px))]" style={{ background: c.dark }}>
       <Nr n={2} navn="Hero" dark />
-      {/* Desktop: text and picture centred in the screen, the logos at the bottom. Phone: text, logos, then the picture. */}
-      <div className={`${wrap} relative grid flex-1 grid-cols-[minmax(0,1fr)] gap-y-8 pb-8 pt-10 lg:flex lg:flex-col lg:pt-14`}>
-        <div className="contents lg:my-auto lg:grid lg:grid-cols-[1.05fr_1fr] lg:items-start lg:gap-x-12">
-          <div className="flex flex-col gap-6 lg:gap-7">
-            <Eyebrow dark>{h.eyebrow}</Eyebrow>
-            <h1 className={`${display} text-[clamp(2.5rem,1.5rem+4vw,4.75rem)] text-balance [overflow-wrap:break-word]`}>{h.overskrift}</h1>
-            <p className="max-w-[52ch] text-[1.125rem] leading-relaxed text-white/75">{h.undertekst}</p>
-            <Ctas cta={h.cta} cta2={h.cta2} dark />
-            <p className="flex items-center gap-2 text-sm text-white/60"><Icon name="shield" size={18} />{h.tillid}</p>
+      <div className="lg:absolute lg:bottom-10 lg:left-[47%] lg:right-0 lg:top-8">
+        <Media label={h.billede} dark icon="play" ratio="aspect-[4/3] lg:aspect-auto lg:h-full" className="order-last !rounded-none lg:!rounded-l-[28px]" />
+      </div>
+      <div className={`${wrap} relative z-10 order-first flex flex-1 flex-col justify-center gap-7 pb-12 pt-12 lg:max-w-none lg:pb-10 lg:pt-14`}>
+        <h1 className={`${display} max-w-[12ch] text-[clamp(2.75rem,1rem+6vw,6.5rem)] text-balance lg:max-w-[64%]`}>{h.overskrift}</h1>
+        <p className="max-w-[46ch] text-[1.125rem] leading-relaxed text-white/75 lg:max-w-[38%]">{h.undertekst}</p>
+        <Ctas cta={h.cta} cta2={h.cta2} dark />
+        {t.vis && (
+          <div id="tillid" aria-label="Tillid" className="mt-4 flex flex-col gap-7 lg:mt-8">
+            <div className="flex items-center gap-4">
+              <ul className="flex">
+                {t.billeder.map((b, i) => (
+                  <li key={i} className={i ? "-ml-3" : ""}>
+                    <span role="img" aria-label={b} className="grid size-14 place-items-center rounded-full bg-[#4a3a34] text-white/60 ring-[3px] ring-[#201613]"><Icon name="user" size={22} /></span>
+                  </li>
+                ))}
+              </ul>
+              <div>
+                <span className="flex gap-1 text-[#fb970a]" role="img" aria-label={`${t.stjerner} ud af 5 stjerner`}>{Array.from({ length: 5 }, (_, i) => <StarIcon key={i} size={18} weight="fill" />)}</span>
+                <p className="mt-1 text-[1.0625rem] text-white/80">{t.anmeldelser}</p>
+              </div>
+            </div>
+            <dl className="flex flex-wrap gap-y-4">
+              {t.tal.map((x, i) => (
+                <div key={i} className={`flex flex-col pr-8 ${i ? "border-l border-white/20 pl-8" : ""}`}>
+                  <dd className={`${display} order-first text-[clamp(2.5rem,1.6rem+2vw,3.5rem)] tabular-nums`}>{x.tal}</dd>
+                  <dt className="text-[15px] text-white/65">{x.tekst}</dt>
+                </div>
+              ))}
+            </dl>
           </div>
-          <div className="order-3 lg:order-none"><Media label={h.billede} dark ratio="aspect-[5/4] lg:aspect-[16/12]" /></div>
-        </div>
-        {I.tillid.vis && <Tillid />}
+        )}
       </div>
     </section>
-  );
-}
-
-/* ───────────── 3 · Tillid (Marco 2026-11-26: inside the hero, at the very bottom) ───────────── */
-
-function Tillid() {
-  const t = I.tillid;
-  return (
-    <div id="tillid" aria-label="Tillid" className="order-2 lg:order-none">
-      <ul className="grid grid-cols-3 gap-2 lg:grid-cols-6 lg:gap-3">
-        {t.logoer.map((l, i) => <li key={i}><Placeholder tekst={l} /></li>)}
-      </ul>
-    </div>
   );
 }
 
