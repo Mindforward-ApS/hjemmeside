@@ -11,7 +11,7 @@ eller **antagelse** (skal tjekkes med rigtige kunder).
 | 3 | Hvordan føles det, og hvad koster det ud over penge? | De spilder tid og føler sig usikre på AI. De bruger penge på noget, de oprigtigt ikke ved, om kommer til at virke. | Antagelse (Marco 26/11), tjekkes i piloterne |
 | 4 | Hvad vil de egentlig opnå? | De bruger AI hver dag i deres arbejde og sparer tid. De ved, hvor AI passer ind, så det bliver specifikt til deres egne arbejdsdage og processer. | Marco 26/11 (ønsket resultat) |
 | 5 | Hvad sælger vi præcist? (ikke "kurser") | En læringsplatform, ikke kurser. Platformen er en ny måde at holde medarbejderne opdateret med udviklingen i AI. | Fakta (Marco 26/11) |
-| 6 | Hvordan giver produktet dem resultatet? | Indholdet tilpasser sig brugerens branche. (Mere kommer.) | Fakta (Marco 26/11) |
+| 6 | Hvordan giver produktet dem resultatet? | Indholdet tilpasser sig brugerens branche. De øver sig på rigtige opgaver, de møder i deres hverdag. Vi gør det let at forstå, så alle kan være med: ikke kun lederen, der har tid til at dykke ned i AI, men alle medarbejdere får en reel chance for at lære. | Fakta (Marco 26/11) |
 | 7 | Hvorfor os frem for ingenting eller et alternativ? | | |
 | 8 | Hvad kan vi bevise lige nu? | | |
 | 9 | Hvad kan få dem til ikke at købe? | | |
