@@ -22,3 +22,51 @@ eller **antagelse** (skal tjekkes med rigtige kunder).
 Citater fra rigtige samtaler (piloter, salgsmøder, LinkedIn, anmeldelser af alternativer). Teksterne skal bygge på dem.
 
 -
+
+## Pains, dreams og følelser (Hormozi-øvelsen, 26/11)
+
+Udkast bygget på svarene ovenfor. Alt er **antagelser**, indtil piloterne har bekræftet det med kundernes egne ord.
+
+### Virksomheder (direktør, HR-chef, udviklingschef, teamleder)
+
+**5 pains**
+1. Den AI-læring, de har prøvet, er for generel. Medarbejderne kan ikke se, hvordan den passer til deres job.
+2. De har betalt for kursusdage, webinarer og konsulenter, og ugen efter er det glemt.
+3. Kun lederen og de mest nysgerrige har tid til at sætte sig ind i AI. Resten bliver hægtet af.
+4. De ved ikke, om pengene virker, fordi ingen kan se, hvem der faktisk har lært noget.
+5. AI ændrer sig hele tiden, så det, holdet lærte sidste år, er allerede forældet.
+
+**5 dreams**
+1. Hele holdet bruger AI hver dag i deres eget arbejde og sparer tid.
+2. Ét sted, hvor læringen bare kører, uden nye tilmeldinger, fakturaer eller konsulenter.
+3. Alle får en reel chance, ikke kun dem, der har tid.
+4. Lederen kan se, hvem der er med, og skubbe til dem, der kommer bagud.
+5. Virksomheden er altid opdateret, uanset hvad AI finder på næste gang.
+
+**Følelser:** usikkerhed ("gør vi det rigtigt?"), spild ("vi har brugt penge på noget, der ikke virkede"), frygt for at blive overhalet af konkurrenterne, lettelse ("nu kører det bare"), stolthed ("mit hold kan det her").
+
+**Dybest:** frygten for at virksomheden bliver overhalet, fordi holdet ikke følger med.
+
+### Privatpersoner (medarbejdere og jobsøgende, der vil lære selv)
+
+**5 pains**
+1. De ved, at AI er vigtigt, men aner ikke, hvor de skal starte.
+2. YouTube og gratis guides er spredt og generelle og passer ikke til deres eget job.
+3. De har ikke tid til lange kurser ved siden af arbejde og familie.
+4. Kollegerne bruger allerede AI, og de føler sig bagud.
+5. De er usikre på, om de bruger AI rigtigt, eller om de laver fejl uden at vide det.
+
+**5 dreams**
+1. De bruger AI trygt hver dag og bliver hurtigere i deres arbejde.
+2. Læringen passer til deres egen stilling og branche, ikke til alle andres.
+3. Lidt hver dag, i deres eget tempo, også på telefonen.
+4. De kan vise, at de kan det, og står stærkere på jobbet og på jobmarkedet.
+5. De bliver ved med at være opdaterede, uden at skulle lede efter det selv.
+
+**Følelser:** usikkerhed ("jeg ved ikke, hvor jeg skal starte"), skam over at være bagud ("alle andre kan det"), stress over ikke at have tid, lettelse ("nu forstår jeg det"), selvtillid ("jeg kan det her").
+
+**Dybest:** frygten for at blive overflødig eller hægtet af på jobbet.
+
+### Det fælles
+
+Begge grupper frygter at blive hægtet af. "Alle får en reel chance" svarer på den frygt for både lederen og medarbejderen.
