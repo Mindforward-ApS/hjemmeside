@@ -46,7 +46,6 @@ export const indhold = {
     undertekst: "To til tre linjer, der forklarer hvad I tilbyder, hvem det er til, og hvad man får ud af det.",
     cta: { tekst: "Primær handling", href: "#kontakt" },
     cta2: { tekst: "Sekundær handling", href: "#demo" },
-    billede: "Hero-billede eller video",
   },
 
   // 3 · Tillid i heroen: billeder af kunder, stjerner, antal anmeldelser, tre nøgletal og logostriben i bunden.

@@ -11,6 +11,7 @@ import { GrebBtn } from "@/components/ui/GrebBtn";
 import { StarIcon } from "@phosphor-icons/react/dist/ssr";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { MindforwardLogo } from "@/components/ui/MindforwardLogo";
+import { HeroStories } from "@/components/lab/HeroStories";
 import { indhold as I } from "./indhold";
 
 const c = { dark: "#201613", dark2: "#2c1f1b", cream: "#f7f2ee", sand: "#efe7e1", ink: "#201613", muted: "#5a4a44" };
@@ -212,8 +213,9 @@ function Hero() {
   return (
     <section ref={ref} id="top" aria-label="Hero" data-dark className="relative flex flex-col overflow-hidden text-white lg:min-h-[calc(100svh-var(--sk-top,120px))]" style={{ background: c.dark }}>
       <Nr n={2} navn="Hero" dark />
-      <div className="order-3 lg:absolute lg:bottom-[112px] lg:left-[47%] lg:right-0 lg:top-8">
-        <Media label={h.billede} dark icon="play" ratio="aspect-[4/3] lg:aspect-auto lg:h-full" className="order-last !rounded-none lg:!rounded-l-[28px]" />
+      {/* Marco 2026-11-26: our testimonial carousel sits where the hero picture was. */}
+      <div className="order-3 overflow-hidden px-5 pb-12 pt-4 lg:absolute lg:bottom-[112px] lg:left-[47%] lg:right-0 lg:top-8 lg:grid lg:place-items-center lg:p-0">
+        <HeroStories />
       </div>
       <div className={`${wrap} relative z-10 order-1 flex flex-1 flex-col justify-center gap-5 pb-6 pt-8 lg:gap-7 lg:pb-10 lg:pt-14`}>
         <h1 className={`${display} max-w-[12ch] text-[clamp(2.75rem,1rem+6vw,6.5rem)] text-balance lg:max-w-[64%]`}>{h.overskrift}</h1>
