@@ -27,12 +27,12 @@ const toneBg: Record<Tone, string> = { white: "#ffffff", cream: c.cream, dark: c
 
 /* ───────────── building blocks ───────────── */
 
-function Section({ id, n, navn, tone = "white", children }: { id: string; n: number; navn: string; tone?: Tone; children: ReactNode }) {
+function Section({ id, n, navn, tone = "white", utenNr = false, children }: { id: string; n: number; navn: string; tone?: Tone; utenNr?: boolean; children: ReactNode }) {
   const dark = tone === "dark";
   return (
     <section id={id} aria-label={navn} data-nr={n} data-dark={dark || undefined} className={`relative scroll-mt-20 py-24 lg:py-32 ${dark ? "text-white" : ""}`} style={{ background: toneBg[tone], color: dark ? "#fff" : c.ink }}>
       {/* Section number from the structure list, so the template can be filled in point by point. */}
-      <span className={`sk-nr absolute left-5 top-6 text-[11px] font-semibold uppercase tracking-[0.12em] tabular-nums sm:left-[3.5vw] ${dark ? "text-white/35" : "text-black/30"}`}>{String(n).padStart(2, "0")} · {navn}</span>
+      {!utenNr && <span className={`sk-nr absolute left-5 top-6 text-[11px] font-semibold uppercase tracking-[0.12em] tabular-nums sm:left-[3.5vw] ${dark ? "text-white/35" : "text-black/30"}`}>{String(n).padStart(2, "0")} · {navn}</span>}
       <div className={wrap}>{children}</div>
     </section>
   );
@@ -374,7 +374,7 @@ function Problem() {
   const p = I.problem;
   const icons: IconName[] = ["clock", "play", "user"]; // kursusdag, videoer, konsulenter
   return (
-    <Section id="problem" n={4} navn="Problem" tone="cream">
+    <Section id="problem" n={4} navn="Problem" tone="cream" utenNr>
       {/* Marco 2026-11-26: the heading sits at the top, flush with the top of the picture (the pill above it). */}
       <div className="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:items-start">
         <Head eyebrow={p.eyebrow} title={p.overskrift} intro={p.intro} />
