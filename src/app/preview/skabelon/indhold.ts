@@ -48,7 +48,7 @@ export const indhold = {
     orangeLinje: 0, // hel linje i orange (0 = ingen)
     undertekst: "Mindforward er en læringsplatform, som tilpasser sig selv ud fra jeres branche, stillinger og behov, så I altid bliver trænet i det, I selv arbejder med i dagligdagen.",
     cta: { tekst: "Prøv 7 dage gratis", href: "#kontakt" },
-    cta2: { tekst: "Sekundær handling", href: "#demo" },
+    cta2: { tekst: "Se det, før I køber", href: "#demo" },
   },
 
   // 3 · Tillid i heroen: billeder af kunder, stjerner, antal anmeldelser, tre nøgletal og logostriben i bunden.
