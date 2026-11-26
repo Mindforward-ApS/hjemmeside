@@ -2,6 +2,7 @@
 // border, left-aligned copy and the price section's buttons; the course certificate is the highlighted card in the
 // M logo's gradient frame. Real Mindforward content: the platform recorded on a phone, the approved certificate (V7) and the
 // three tools' own logos. Phones: every card reads picture → title and text → button.
+import { copy } from "@/lib/versionCopy";
 import Image from "next/image";
 import Link from "next/link";
 import { appLinks } from "@/lib/app";
@@ -36,8 +37,9 @@ function Copy({ title, children }: { title: string; children: React.ReactNode })
 
 const card = "flex flex-col rounded-[20px] border bg-white p-6";
 
-export function FeatureBento({ enKnap = false }: { enKnap?: boolean } = {}) {
+export function FeatureBento({ enKnap = false, skarp = false }: { enKnap?: boolean; skarp?: boolean } = {}) {
   // enKnap (preview 2026-11-25): no button on each card, one "Tilmeld jer" under the grid.
+  const intro = copy("funktioner.intro", "Lektioner, øvemiljø, kursusbevis og overblik til lederen arbejder sammen på én platform, så holdet bruger tiden på at lære.", skarp);
   const Btn = (props: React.ComponentProps<typeof CardButton>) => (enKnap ? null : <CardButton {...props} />);
   return (
     <section aria-labelledby="features-title" className="py-[100px]">
@@ -47,7 +49,7 @@ export function FeatureBento({ enKnap = false }: { enKnap?: boolean } = {}) {
             <SectionLabel>Funktioner</SectionLabel>
             <h2 id="features-title" className="mt-4" style={{ color: ink }}>Alt, holdet har brug for,<br />ét sted</h2>
           </div>
-          <p className="max-w-[26rem] text-[1rem] leading-6" style={{ color: muted }}>Lektioner, øvemiljø, kursusbevis og overblik til lederen arbejder sammen på én platform, så holdet bruger tiden på at lære.</p>
+          <p className="max-w-[26rem] text-[1rem] leading-6" style={{ color: muted }}>{intro}</p>
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">

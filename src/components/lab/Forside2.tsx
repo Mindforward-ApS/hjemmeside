@@ -3,6 +3,7 @@
 // Front page below the hero, new structure (Marco 2026-11-10: "kom så tæt på som overhovedet muligt", hero untouched).
 // One light page colour with white cards, two dark bands (øvemiljø, contact). Headings 56/64 medium, a small coral
 // square before every label, coral pill buttons with an arrow. Our colours, our copy and our facts only.
+import { copy } from "@/lib/versionCopy";
 import Image from "next/image";
 import Link from "next/link";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -93,7 +94,8 @@ export function PlatformVideo() {
 /* 1 · Platformen. Measured at 1440: heading column starts where the big picture starts (left card 460, gap 25,
    picture 895, both 656 tall, radius 32); stats 72/80 with a small bold unit, description in the right half;
    floating card 380 wide, 32 in from the picture's bottom-right corner. */
-function Platform() {
+function Platform({ skarp = false }: { skarp?: boolean } = {}) {
+  const h2 = copy("loesning.h2", "Korte lektioner, et rigtigt øvemiljø og overblik til lederen", skarp);
   return (
     <section id="kurser" className="relative isolate overflow-hidden pb-24 pt-24 sm:pt-[7.5rem]">
       {/* Marco 2026-11-24: the same background as the hero (office photo, heavy blur, brown veil); text in white. */}
@@ -104,7 +106,7 @@ function Platform() {
       <div className={wrap}>
         <div>
           <SectionLabel light>Løsningen</SectionLabel>
-          <h2 className={`${head} mt-4 max-w-[790px] !font-semibold text-[clamp(2.25rem,1.4rem+2.6vw,3.5rem)] leading-[1.143] tracking-[-0.045em]`} style={{ color: "#fff" }}>Korte lektioner, et rigtigt øvemiljø og overblik til lederen</h2>
+          <h2 className={`${head} mt-4 max-w-[790px] !font-semibold text-[clamp(2.25rem,1.4rem+2.6vw,3.5rem)] leading-[1.143] tracking-[-0.045em]`} style={{ color: "#fff" }}>{h2}</h2>
         </div>
         {/* Marco 2026-11-11: the product video (16:9, with sound) is shown whole; the stats card is only as tall as its content, and on desktop the video is lifted so both end at the same
             height at the bottom (the video hangs from the bottom of the row; the row is as tall as the card). */}
@@ -639,8 +641,8 @@ function Sec({ sep, k, children }: { sep?: Sep; k: number; children: React.React
   return inner;
 }
 
-export function Forside2({ practice, pilot, sep, steps, platform, price, problem, kontakt }: { practice?: React.ReactNode; pilot?: React.ReactNode; sep?: Sep; steps?: React.ReactNode; platform?: React.ReactNode; price?: React.ReactNode; problem?: React.ReactNode; kontakt?: React.ReactNode } = {}) {
-  const parts = [platform ?? <Platform key="p" />, steps ?? <FeatureBento key="s" />, <Cases key="c" />, practice ?? <Practice key="o" />, pilot ?? <Pilot key="l" />, price ?? <Price key="r" />, <Faq key="f" />, kontakt ?? <KontaktSide key="k" heading="h2" id="kontakt" />];
+export function Forside2({ practice, pilot, sep, steps, platform, price, problem, kontakt, skarp }: { practice?: React.ReactNode; pilot?: React.ReactNode; sep?: Sep; steps?: React.ReactNode; platform?: React.ReactNode; price?: React.ReactNode; problem?: React.ReactNode; kontakt?: React.ReactNode; skarp?: boolean } = {}) {
+  const parts = [platform ?? <Platform key="p" skarp={skarp} />, steps ?? <FeatureBento key="s" />, <Cases key="c" />, practice ?? <Practice key="o" />, pilot ?? <Pilot key="l" />, price ?? <Price key="r" />, <Faq key="f" />, kontakt ?? <KontaktSide key="k" heading="h2" id="kontakt" />];
   return (
     <div style={{ background: c.page }}>
       {/* In white areas the white cards and buttons switch to the page colour so they still read as cards. */}

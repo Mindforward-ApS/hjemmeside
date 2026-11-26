@@ -745,7 +745,11 @@ function CtaBand() {
 }
 
 /* ───────────── Page + motion layer ───────────── */
-export function NyForside({ miwa, toggle = false, uiMode = "off", hero = "video", video, start, skills, oev, cert = true, layout, practice, pilot, sep, start3, system, aaben, kritik: kritik0, pass }: { miwa?: "velkommen" | "glad" | "live" | "forloeb" | "video"; toggle?: boolean; uiMode?: UiMode; hero?: "video" | "lunar" | "pleo"; video?: VideoVersion; start?: "kort"; skills?: "cases"; oev?: "kort"; cert?: boolean; layout?: "ny"; practice?: "a" | "b" | "c"; pilot?: "a" | "b" | "c"; sep?: 1 | 2 | 3 | 4 | 5; start3?: "a" | "b" | "c"; system?: boolean; aaben?: boolean; kritik?: boolean; pass?: boolean } = {}) {
+export function NyForside({ miwa, toggle = false, uiMode = "off", hero = "video", video, start, skills, oev, cert = true, layout, practice, pilot, sep, start3, system, aaben: aaben0, kritik: kritik0, pass: pass0, version }: { miwa?: "velkommen" | "glad" | "live" | "forloeb" | "video"; toggle?: boolean; uiMode?: UiMode; hero?: "video" | "lunar" | "pleo"; video?: VideoVersion; start?: "kort"; skills?: "cases"; oev?: "kort"; cert?: boolean; layout?: "ny"; practice?: "a" | "b" | "c"; pilot?: "a" | "b" | "c"; sep?: 1 | 2 | 3 | 4 | 5; start3?: "a" | "b" | "c"; system?: boolean; aaben?: boolean; kritik?: boolean; pass?: boolean; version?: "a" | "b" } = {}) {
+  // version (2026-11-26): A = today's cards with more motion, B = fewer cards (the open layout) and calmer. Both build
+  // on the critique fixes and the Impeccable passes, with sharper copy (skarp).
+  const pass = pass0 || !!version;
+  const aaben = aaben0 || version === "b";
   const kritik = kritik0 || pass; // pass (/preview/impeccable) builds on the critique fixes
   const VideoSek = video ? videoVersions[video] : null;
   const root = useRef<HTMLDivElement>(null);
@@ -822,7 +826,7 @@ export function NyForside({ miwa, toggle = false, uiMode = "off", hero = "video"
     { scope: root },
   );
 
-  return (
+  const tree = (
     <UiMotionProvider mode={uiMode}>
     <div ref={root} data-page className="bg-white">
       {/* Marco 2026-11-23: MIND, the living logo (only on the new home page). */}
@@ -849,7 +853,7 @@ export function NyForside({ miwa, toggle = false, uiMode = "off", hero = "video"
       {/* Marco 2026-11-07: "gå med den vi selv har og bare fjern den store produkt video for nu" (Lunar copy too recognisable). */}
       {hero === "lunar" ? <HeroLunar /> : hero === "pleo" ? <HeroPleo /> : <Hero toggle={toggle} media={miwa ? "none" : "stories"} navSwitch={!toggle} miwa={miwa} />}
       {miwa === "forloeb" && <MiwaForloeb />}
-      {layout === "ny" && system ? <Forside3 practice={practice === "b" ? <Oev3.B /> : undefined} pilot={pilot === "a" ? <Pilot3.A /> : undefined} /> : layout === "ny" ? <Forside2 kontakt={kritik ? <KontaktSide key="k" heading="h2" id="kontakt" stjerne glad={pass} /> : undefined} problem={kritik ? <Problem udenDublet /> : undefined} price={kritik ? <Price key="r" tilbud /> : undefined} platform={aaben ? <LoesningVideo key="p" /> : undefined} practice={aaben ? <OevDemo /> : kritik ? <Oev3.B cta="Tilmeld jer" liv={pass} /> : practice === "a" ? <Oev3.A /> : practice === "b" ? <Oev3.B /> : practice === "c" ? <Oev3.C /> : undefined} pilot={pilot === "a" ? <Pilot3.A /> : pilot === "b" ? <Pilot3.B /> : pilot === "c" ? <Pilot3.C /> : undefined} sep={sep} steps={kritik ? <FeatureBento key="s" enKnap /> : start3 === "a" ? <Start3.A /> : start3 === "b" ? <Start3.B /> : start3 === "c" ? <Start3.C /> : undefined} /> : (<>
+      {layout === "ny" && system ? <Forside3 practice={practice === "b" ? <Oev3.B /> : undefined} pilot={pilot === "a" ? <Pilot3.A /> : undefined} /> : layout === "ny" ? <Forside2 skarp={!!version} kontakt={kritik ? <KontaktSide key="k" heading="h2" id="kontakt" stjerne glad={pass} /> : undefined} problem={kritik ? <Problem udenDublet /> : undefined} price={kritik ? <Price key="r" tilbud /> : undefined} platform={aaben ? <LoesningVideo key="p" skarp={!!version} /> : undefined} practice={aaben ? <OevDemo /> : kritik ? <Oev3.B cta="Tilmeld jer" liv={pass} /> : practice === "a" ? <Oev3.A /> : practice === "b" ? <Oev3.B /> : practice === "c" ? <Oev3.C /> : undefined} pilot={pilot === "a" ? <Pilot3.A /> : pilot === "b" ? <Pilot3.B /> : pilot === "c" ? <Pilot3.C /> : undefined} sep={sep} steps={kritik ? <FeatureBento key="s" enKnap skarp={!!version} /> : start3 === "a" ? <Start3.A /> : start3 === "b" ? <Start3.B /> : start3 === "c" ? <Start3.C /> : undefined} /> : (<>
       {/* Product video right after the hero (Marco 2026-11-10); versions on /preview/sektion-video, "/" unchanged. */}
       {VideoSek && <VideoSek />}
       {/* Feature strip = version F, tall photo cards (Marco 2026-11-03). */}
@@ -875,4 +879,5 @@ export function NyForside({ miwa, toggle = false, uiMode = "off", hero = "video"
     </div>
     </UiMotionProvider>
   );
+  return tree;
 }
