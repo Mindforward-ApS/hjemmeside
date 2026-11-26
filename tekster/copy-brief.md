@@ -9,7 +9,7 @@ eller **antagelse** (skal tjekkes med rigtige kunder).
 | 1 | Hvem taler vi til? | Den, der kan sige ja i en virksomhed: direktør, HR-chef, udviklingschef, teamleder, eller en medarbejder, der tager det med til sin chef. Virksomheder fra 10 til 4.000+ ansatte, i alle brancher. | Fakta (Marco 26/11) |
 | 2 | Hvilket problem oplever de i hverdagen? | Den AI-læring, der findes i dag, er meget generel. Folk har stadig svært ved at gennemskue, hvordan de bruger AI i deres eget arbejde. | Antagelse (Marco 26/11: "nok"), tjekkes i piloterne |
 | 3 | Hvordan føles det, og hvad koster det ud over penge? | De spilder tid og føler sig usikre på AI. De bruger penge på noget, de oprigtigt ikke ved, om kommer til at virke. | Antagelse (Marco 26/11), tjekkes i piloterne |
-| 4 | Hvad vil de egentlig opnå? | | |
+| 4 | Hvad vil de egentlig opnå? | De bruger AI hver dag i deres arbejde og sparer tid. De ved, hvor AI passer ind, så det bliver specifikt til deres egne arbejdsdage og processer. | Marco 26/11 (ønsket resultat) |
 | 5 | Hvad sælger vi præcist? (ikke "kurser") | | |
 | 6 | Hvordan giver produktet dem resultatet? | Indholdet tilpasser sig brugerens branche. (Mere kommer.) | Fakta (Marco 26/11) |
 | 7 | Hvorfor os frem for ingenting eller et alternativ? | | |
