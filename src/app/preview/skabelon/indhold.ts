@@ -43,7 +43,7 @@ export const indhold = {
   hero: {
     vis: true,
     // \n = linjeskift i overskriften
-    overskrift: "AI-træning\ntilpasset jeres behov",
+    overskrift: "AI-træning\ntilpasset\njeres behov",
     undertekst: "To til tre linjer, der forklarer hvad I tilbyder, hvem det er til, og hvad man får ud af det.",
     cta: { tekst: "Primær handling", href: "#kontakt" },
     cta2: { tekst: "Sekundær handling", href: "#demo" },

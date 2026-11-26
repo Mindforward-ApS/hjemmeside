@@ -219,7 +219,7 @@ function Hero() {
         <HeroStories />
       </div>
       <div className={`${wrap} relative z-10 order-1 flex flex-1 flex-col justify-center gap-5 pb-6 pt-8 lg:gap-7 lg:pb-10 lg:pt-14`}>
-        <h1 className={`${display} text-[1.6875rem] sm:text-[clamp(2.25rem,1rem+3.2vw,3.875rem)] !font-bold whitespace-pre-line lg:max-w-[64%]`}>{h.overskrift}</h1>
+        <h1 className={`${display} text-[clamp(2.25rem,1rem+3.2vw,3.875rem)] !font-bold whitespace-pre-line lg:max-w-[64%]`}>{h.overskrift}</h1>
         <p className="max-w-[40ch] text-[1.25rem] leading-relaxed text-white/80 lg:max-w-[40%] lg:text-[1.375rem]">{h.undertekst}</p>
         <Ctas cta={h.cta} cta2={h.cta2} dark />
         {t.vis && (
