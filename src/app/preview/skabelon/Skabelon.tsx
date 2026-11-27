@@ -293,6 +293,14 @@ function Hero() {
   // across the bottom of the hero (phone: under the text, above the picture).
   return (
     <section ref={ref} id="top" aria-label="Hero" data-dark className="relative flex flex-col overflow-hidden text-white lg:min-h-[calc(100svh-var(--sk-top,120px))]" style={{ background: c.dark }}>
+      {/* Marco 2026-11-27: the same background as the live mindforward.dk hero: the home photo, heavily blurred, under
+          a brown veil, with a faint orange haze on the left. */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden lg:bottom-auto lg:aspect-[2752/1536] lg:[mask-image:linear-gradient(180deg,black_72%,transparent)]">
+        <Image src="/img/hero-hjem.jpg" alt="" fill priority sizes="100vw" className="scale-[1.03] object-cover object-[72%_40%] lg:object-[50%_40%]" />
+        <div className="absolute inset-0" style={{ backdropFilter: "blur(40px)", WebkitBackdropFilter: "blur(40px)" }} />
+      </div>
+      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "rgba(32,22,19,0.92)" }} />
+      <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(232,102,74,0.075) 0%, rgba(232,102,74,0.06) 30%, rgba(232,102,74,0.025) 48%, transparent 58%)" }} />
       {/* Marco 2026-11-26: our testimonial carousel sits where the hero picture was. */}
       <div className="order-3 overflow-hidden px-5 pb-12 pt-4 lg:absolute lg:bottom-[132px] lg:left-[47%] lg:right-0 lg:top-8 lg:grid lg:place-items-center lg:p-0 lg:pr-12 lg:[container-type:size]">
         {/* Marco 2026-11-26: the carousel about 10 % bigger here (on trial; revert this commit to go back). The shared
