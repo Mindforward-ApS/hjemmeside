@@ -334,14 +334,7 @@ function Hero() {
                 <p className="mt-1 text-[1.0625rem] text-white/80">{t.anmeldelser}</p>
               </div>
             </div>
-            <dl className="flex gap-y-4">
-              {t.tal.map((x, i) => (
-                <div key={i} className={`flex flex-col pr-5 lg:pr-8 ${i ? "border-l border-white/20 pl-5 lg:pl-8" : ""}`}>
-                  <dd className={`${display} order-first text-[clamp(2.25rem,1.6rem+2vw,3.5rem)] tabular-nums`}>{x.tal}</dd>
-                  <dt className="text-[15px] text-white/65">{x.tekst}</dt>
-                </div>
-              ))}
-            </dl>
+            {/* Marco 2026-11-27: the three key numbers are taken out of the hero (the values stay in indhold.ts). */}
           </div>
         )}
       </div>
