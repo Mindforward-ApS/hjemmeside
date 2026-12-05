@@ -24,8 +24,12 @@ adgangsnøgler.
 
 ## Forudsætninger (tjek FØRST - stop hvis noget mangler)
 
-1. Hent repoet: tilføj `Mindforward-ApS/hjemmeside` til sessionen med
-   skriveadgang, klon det, og stå på `main` med seneste ændringer.
+1. Stå i repoet `Mindforward-ApS/hjemmeside` på en ren kopi af `main`:
+   `git fetch origin main && git checkout --detach origin/main`. Kørslen skal
+   ske i en session, der har skriveadgang til repoet. Tjek det med
+   `git push --dry-run origin HEAD:main`. Svarer den 403, så **STOP** og
+   rapportér: planlagte opgaver i en frisk session har ikke adgang, og
+   ingen artikel skal skrives, når den ikke kan udgives.
 2. Tjek, at mapperne `content/blog/` og `scripts/blog-check.mjs` findes på
    `main`. Gør de ikke det, er blog-opsætningen ikke flettet ind endnu:
    **STOP**, skriv ikke posten, og rapportér det.
@@ -239,23 +243,22 @@ et indlæg, der ikke består: en fejl i filen stopper hele sidens build.
    klynge, slug.
 2. Commit præcis disse ting og intet andet: `content/blog/<slug>.md`,
    `public/blog/<slug>/` og `seo/blog-log.md`. Commit-besked: `blog: <titel>`.
-3. Push til `main`. Afvises pushet, fordi `main` har fået nye commits, så
-   hent dem (`git pull --rebase origin main`) og push igen. Brug aldrig
-   force-push.
+3. Push til `main` med `git push origin HEAD:main`. Afvises pushet, fordi
+   `main` har fået nye commits, så hent dem
+   (`git pull --rebase origin main`) og push igen. Brug aldrig force-push.
 
-Siden bygger sig selv efter pushet. Tjek, at indlægget kommer ud (kommandoen
-prøver igen hvert 15. sekund i op til 6 minutter):
+Siden bygger sig selv efter pushet, normalt på et par minutter. Tjek én gang
+efter cirka fem minutter, om indlægget er ude:
 
-    curl -sS -f --retry 24 --retry-delay 15 --retry-all-errors -o /tmp/live.html \
-      "https://mindforward.dk/blog/<slug>" && grep -o "<title>[^<]*</title>" /tmp/live.html
+    curl -sS -m 20 -o /tmp/live.html "https://mindforward.dk/blog/<slug>"; grep -o "<title>[^<]*</title>" /tmp/live.html
 
-Viser `<title>` indlæggets titel, er det live. Fejler kommandoen, eller viser
-den forsidens titel, så skriv **ØVERST i rapporten: "IKKE LIVE ENDNU"** -
-indlægget ligger på `main`, men siden er ikke blevet udgivet. Prøv ikke at
-udgive på anden vis.
-
-**Fælde:** en ukendt adresse under `/blog/` kan svare HTTP 200 med en "ikke
-fundet"-side og `noindex`. Statuskoden beviser derfor intet - kig på `<title>`.
+- Viser `<title>` indlæggets titel, er det live.
+- Viser den "Vercel Security Checkpoint", er det sidens robot-tjek, der
+  svarer. Prøv ikke at komme uden om det. Skriv i rapporten, at indlægget er
+  pushet, men at live-tjekket ikke kunne laves automatisk.
+- Viser den forsidens titel eller en 404-side, så skriv **ØVERST i rapporten:
+  "IKKE LIVE ENDNU"** - indlægget ligger på `main`, men siden er ikke blevet
+  udgivet. Prøv ikke at udgive på anden vis.
 
 ## Rapport
 

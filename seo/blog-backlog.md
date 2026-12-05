@@ -32,6 +32,11 @@ efterspørgsel, ikke Mindforwards placering.
 | M14 | hvad koster en ai workshop (AIK-GSC: "ai workshop pris" 204 visninger) (N1) | Hvad koster en workshop - og hvad koster det samme som online kursus | Workshop |
 | M15 | ai foredrag (150) (#10) | Hvad får I ud af et AI-foredrag - og hvornår er et kursus bedre | Workshop |
 
+**M2 venter:** spring M2 (ai literacy / artikel 4) over, indtil siden
+`/ai-forordningen-artikel-4` er juridisk tjekket og live. Emnet kræver en
+præcis gengivelse af lovteksten, og indlægget skal kunne linke til siden.
+Tag M3 i stedet.
+
 ## Ikke overført som emner
 
 Branche-workshops (forsikring, laboratorier, rejsebureauer, advokater,
