@@ -7,6 +7,7 @@ søgeord ikke bliver brugt to gange.
 |---|---|---|---|---|
 | 2026-11-22 | keyword | hvad lærer man på et Copilot-kursus (long-tail af M1 "microsoft copilot kursus" - kernesøgeordet ejes af /copilot-kursus og er brugt som linktekst, ikke som primært søgeord) | Copilot | `hvad-laerer-man-paa-et-copilot-kursus` |
 | 2026-12-06 | keyword | copilot excel (M3; M2 venter på artikel 4-siden). Vinkel: seks opgaver Copilot i Excel løser, og hvor den fejler. Fakta fra Microsofts supportsider, bl.a. at COPILOT-funktionen blev fjernet 14. september 2026 | Copilot | `copilot-i-excel-6-opgaver` |
+| 2026-12-08 | trend | claude i copilot: Microsoft slår Claude til som standard i Microsoft 365 Copilot i EU og EFTA fra 9. december 2026 (MC1546438), og behandlingen flytter ind bag EU's datagrænse. Vinkel: hvad en virksomhed med 20 ansatte skal vælge | Copilot | `claude-i-copilot-slaas-til-9-december` |
 
 ## Udgivelsesnoter
 
