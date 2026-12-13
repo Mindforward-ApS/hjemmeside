@@ -19,7 +19,6 @@ import { erhverv, privat } from "@/content/priser";
 import { setSiteMode, useSiteMode } from "@/lib/siteMode";
 import { Problem } from "./Problem";
 import { FeatureBento } from "./FeatureBento";
-import { FaqMind } from "@/components/mind/FaqMind";
 
 const c = { ink: "#201613", cta: "linear-gradient(90deg, #fb970a, #f8400a)" /* M logo gradient, Marco 2026-11-23 */, muted: "#5a4a44", coral: "#e8664a", coralText: "#b8452c", coralSoft: "#fbe1d7", page: "#f5f2ef", dark: "#201613", line: "rgba(32,22,19,0.1)" };
 const wrap = "w-full px-5 sm:px-[3.5vw]";
@@ -512,9 +511,7 @@ export function Faq() {
             </a>
           </div>
         </div>
-        {/* Marco 2026-11-24: MIND hops from question to question here (FaqMind), so the section's roaming MIND stays away. */}
         <div ref={faqList} className="relative flex flex-col gap-5">
-          <FaqMind listRef={faqList} />
           {faq.map((f, k) => (
             <details key={f.q} name="faq" open={k === 0} className="group rounded-[16px]" style={{ background: "#fbf8f3", boxShadow: faqCard }}>
               <summary className="nf-focus flex cursor-pointer list-none items-center justify-between gap-6 px-[22px] py-5 text-[1.25rem] leading-[1.25] sm:px-7 sm:py-[22px] lg:text-[1.5rem] [&::-webkit-details-marker]:hidden" style={{ color: c.ink }}>
@@ -550,7 +547,7 @@ function Contact() {
           <h2 className={`${h2} !font-semibold tracking-[-0.045em] mt-4 max-w-[14ch] text-white`}>Lad os tale om jeres hold</h2>
           <p className="mt-4 max-w-[24rem] text-[1rem] leading-relaxed text-white/70">Udfyld formularen, så vender vi tilbage inden for 1 hverdag.</p>
           <div className="mt-8 flex max-w-[28rem] items-center gap-4 rounded-[20px] bg-white p-2.5 lg:mt-auto">
-            <span className="grid size-16 shrink-0 place-items-center rounded-[14px]" style={{ background: c.coralSoft }}><Image src="/img/miwa-chat.png" alt="" width={48} height={40} /></span>
+            <span className="grid size-16 shrink-0 place-items-center rounded-[14px]" style={{ background: c.coralSoft }}><Image src="/img/mindforward-m.png" alt="" width={40} height={40} /></span>
             <div>
               <p className="text-[1rem] font-semibold leading-snug" style={{ color: c.ink }}>Hellere skrive direkte?</p>
               <GrebBtn href="mailto:kontakt@mindforward.dk" onDark className="mt-3">kontakt@mindforward.dk</GrebBtn>

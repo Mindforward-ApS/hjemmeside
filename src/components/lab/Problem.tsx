@@ -40,9 +40,9 @@ function Tick() {
 }
 
 function Mark() {
-  // Mindforward's smiling brain, same file as the header logo.
+  // Mindforward's M (Marco 2026-12-13: the old mascot is gone everywhere).
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src="/img/miwa-chat.png" alt="" aria-hidden width={43} height={36} className="block h-9 w-auto shrink-0" />;
+  return <img src="/img/mindforward-m.png" alt="" aria-hidden width={36} height={36} className="block h-9 w-auto shrink-0" />;
 }
 
 export function Problem({ udenDublet = false }: { udenDublet?: boolean } = {}) {

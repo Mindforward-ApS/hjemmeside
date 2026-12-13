@@ -1,6 +1,5 @@
 "use client";
 
-import { LiveMind } from "@/components/mind/LiveMind";
 import { copy } from "@/lib/versionCopy";
 import Image from "next/image";
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr";
@@ -58,7 +57,7 @@ export function KontaktSide({ heading: H = "h1", id, stjerne = false, glad = fal
             glad ? (
               // Preview 2026-11-25 (/impeccable delight): the message lands with Miwa, the one who said hello over the form.
               <div role="status" className="flex min-h-[320px] flex-col items-center justify-center gap-5 text-center">
-                <LiveMind size={72} className="drop-shadow-[0_3px_4px_rgba(120,30,0,0.3)]" />
+                <Image src="/img/mindforward-m.png" alt="" width={56} height={56} />
                 <p className="max-w-[26rem] text-[1.125rem] font-medium leading-snug" style={{ color: ink }}>{state.message}</p>
               </div>
             ) : <p role="status" className="flex min-h-[320px] items-center justify-center text-center text-[1.125rem] font-medium" style={{ color: ink }}>{state.message}</p>
