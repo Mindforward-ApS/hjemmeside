@@ -10,6 +10,7 @@ søgeord ikke bliver brugt to gange.
 | 2026-12-08 | trend | claude i copilot: Microsoft slår Claude til som standard i Microsoft 365 Copilot i EU og EFTA fra 9. december 2026 (MC1546438), og behandlingen flytter ind bag EU's datagrænse. Vinkel: hvad en virksomhed med 20 ansatte skal vælge | Copilot | `claude-i-copilot-slaas-til-9-december` |
 | 2026-12-10 | keyword | copilot kursus online eller fysisk (long-tail af M4 "copilot kursus online" - kernesøgeordet ejes af /copilot-kursus og er brugt som linktekst). Vinkel: hvad hvert format er godt til, tre spørgsmål der afgør valget, og en kombination | Copilot | `copilot-kursus-online-eller-fysisk` |
 | 2026-12-13 | keyword | hvad koster et copilot kursus (M5). Vinkel: tre måder at betale på, markedspriser for åbne endagskurser med kilder (4.500-6.000 kr. ekskl. moms, fundet 13. december 2026), og et regnestykke hvor medarbejdernes tid tæller med. Mindforwards egne priser står kun på /priser | Copilot | `hvad-koster-et-copilot-kursus` |
+| 2026-12-15 | trend | chatgpt chat og work: OpenAI lægger fanerne Chat og Work sammen i ChatGPT fra 14. december 2026, og ChatGPT og Codex deler nu forbrugspulje på Plus, Pro og Business. Vinkel: hvad en virksomhed med 20 ansatte skal gøre ved forbrug, forbundne apps og vaner. Kernesøgeordet "chatgpt kursus" ejes af /chatgpt-kursus og er brugt som linktekst | AI-kursus generelt (ChatGPT) | `chatgpt-samler-chat-og-work` |
 
 ## Udgivelsesnoter
 
