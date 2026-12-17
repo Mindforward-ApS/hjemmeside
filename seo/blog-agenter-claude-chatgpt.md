@@ -45,6 +45,10 @@ kommer oveni. Hvor de er strengere end runbooken, gælder de strengeste.
    uden at sige til hvad.
 7. **Link og CTA** som i runbooken: siden, der ejer kernesøgeordet, i første
    tredjedel, og en CTA til samme side eller `/priser` til sidst.
+8. **"Læs også".** Lige før `## Ofte stillede spørgsmål` står et afsnit
+   `## Læs også` med to-tre links til andre indlæg på bloggen, som en
+   punktliste med indlæggets titel som linktekst. Vælg indlæg om samme
+   værktøj først. Link kun til indlæg, der findes i `content/blog/`.
 
 ## Sådan kendes agenterne fra hinanden
 
