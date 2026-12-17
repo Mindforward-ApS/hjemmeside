@@ -86,6 +86,12 @@ Hos Mindforward tager en lektion cirka ti minutter, og hver lektion slutter med 
 
 Vil du se, hvad et forløb ellers indeholder, har vi skrevet om, [hvad man lærer på et Copilot-kursus](/blog/hvad-laerer-man-paa-et-copilot-kursus) i Outlook, Teams, Word og Excel.
 
+## Læs også
+
+- [Hvad lærer man på et Copilot-kursus? Outlook, Word og Excel](/blog/hvad-laerer-man-paa-et-copilot-kursus)
+- [Hvorfor bruger medarbejderne ikke Copilot? Fem årsager og en plan](/blog/hvorfor-bruger-medarbejderne-ikke-copilot)
+- [Hvad koster et Copilot-kursus? Priser, og hvad I får for pengene](/blog/hvad-koster-et-copilot-kursus)
+
 ## Ofte stillede spørgsmål
 
 ### Kan Copilot i Excel arbejde i en fil på min computer?

@@ -82,6 +82,12 @@ Det understreger en pointe, der bliver ved med at være rigtig: værktøjerne sk
 
 Derfor giver det mening at lære metoden i stedet for knapperne. Hos Mindforward bliver ChatGPT, Copilot og Claude vist side om side, og hver lektion slutter med en opgave i øvemiljøet, hvor du skriver prompten selv og får en score og feedback med det samme. Vil du se Claude for sig, har vi også et [Claude-kursus](/claude-kursus).
 
+## Læs også
+
+- [ChatGPT samler Chat og Work: det ændrer sig i jeres hverdag](/blog/chatgpt-samler-chat-og-work)
+- [Copilot i Excel: 6 opgaver den løser - og hvor den fejler](/blog/copilot-i-excel-6-opgaver)
+- [Hvorfor bruger medarbejderne ikke Copilot? Fem årsager og en plan](/blog/hvorfor-bruger-medarbejderne-ikke-copilot)
+
 ## Ofte stillede spørgsmål
 
 ### Bliver Claude slået til hos os automatisk?
