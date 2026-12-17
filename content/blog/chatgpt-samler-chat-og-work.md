@@ -83,6 +83,12 @@ Værktøjerne flytter sig igen. I sidste uge var det [Claude, der blev slået ti
 
 Hos Mindforward bliver ChatGPT, Copilot og Claude vist side om side, og hver lektion slutter med en opgave i øvemiljøet, hvor du skriver prompten selv og får en score fra 0 til 100 og feedback med det samme. En lektion tager cirka 10 minutter. Skal hele holdet med, så se vores [AI-kursus for virksomheder](/ai-kursus-for-virksomheder).
 
+## Læs også
+
+- [Claude bliver slået til i Copilot 9. december: det skal I vide](/blog/claude-i-copilot-slaas-til-9-december)
+- [Hvorfor bruger medarbejderne ikke Copilot? Fem årsager og en plan](/blog/hvorfor-bruger-medarbejderne-ikke-copilot)
+- [Hvad lærer man på et Copilot-kursus? Outlook, Word og Excel](/blog/hvad-laerer-man-paa-et-copilot-kursus)
+
 ## Ofte stillede spørgsmål
 
 ### Skal vi gøre noget for at få ændringen?

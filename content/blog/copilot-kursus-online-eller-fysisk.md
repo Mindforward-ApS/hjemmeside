@@ -84,6 +84,12 @@ Når en medarbejder er færdig, får vedkommende et kursusbevis med navn, score 
 
 Vil du se, hvad forløbet indeholder, har vi skrevet om, [hvad man lærer på et Copilot-kursus](/blog/hvad-laerer-man-paa-et-copilot-kursus).
 
+## Læs også
+
+- [Hvad koster et Copilot-kursus? Priser, og hvad I får for pengene](/blog/hvad-koster-et-copilot-kursus)
+- [Hvad lærer man på et Copilot-kursus? Outlook, Word og Excel](/blog/hvad-laerer-man-paa-et-copilot-kursus)
+- [Hvorfor bruger medarbejderne ikke Copilot? Fem årsager og en plan](/blog/hvorfor-bruger-medarbejderne-ikke-copilot)
+
 ## Ofte stillede spørgsmål
 
 ### Er et online Copilot-kursus lige så godt som et fysisk?

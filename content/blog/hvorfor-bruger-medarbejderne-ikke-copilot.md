@@ -76,6 +76,12 @@ Mindforward er online AI-træning på dansk. En lektion tager cirka 10 minutter,
 
 Lederen får et overblik over holdets fremskridt og en rapport, så I kan se, hvem der er i gang, uden at spørge rundt. Det dækker uge 2 og 4 i planen. Uge 1 og 3 er jeres egne beslutninger, og dem kan ingen udefra træffe for jer.
 
+## Læs også
+
+- [Copilot-kursus: online eller fysisk? Sådan vælger I](/blog/copilot-kursus-online-eller-fysisk)
+- [Claude bliver slået til i Copilot 9. december: det skal I vide](/blog/claude-i-copilot-slaas-til-9-december)
+- [ChatGPT samler Chat og Work: det ændrer sig i jeres hverdag](/blog/chatgpt-samler-chat-og-work)
+
 ## Ofte stillede spørgsmål
 
 ### Er det normalt, at Copilot ikke bliver brugt?
