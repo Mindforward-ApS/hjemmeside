@@ -27,7 +27,7 @@ const checks = [
   { t: "Længde eller format", tip: "Sig, hvor langt svaret må være, fx \"maks. fem sætninger\".", re: /\b(kort|maks|højst|sætning|linjer|ord|afsnit|punkter)/i },
 ];
 
-export function OevDemo() {
+export function OevDemo({ kompakt = false }: { kompakt?: boolean } = {}) {
   const [text, setText] = useState("");
   const [result, setResult] = useState<boolean[] | null>(null);
   const score = result ? Math.round((result.filter(Boolean).length / checks.length) * 100) : 0;
@@ -42,25 +42,8 @@ export function OevDemo() {
 
   const verdict = score >= 80 ? "Stærk prompt. Den her giver et svar, du kan sende." : score >= 40 ? "God start. Tilføj det, der mangler, og prøv igen." : "Prompten er for åben. AI gætter på det meste.";
 
-  return (
-    <section id="saadan" className="py-[120px]">
-      <div className="grid w-full items-center gap-12 px-5 sm:px-[3.5vw] lg:grid-cols-[1fr_1.25fr] lg:gap-[5vw]">
-        <div>
-          <SectionLabel>Øvemiljøet</SectionLabel>
-          <h2 className={`${head} mt-4 max-w-[14ch] text-[clamp(2.25rem,1.4rem+2.6vw,3.5rem)] leading-[1.143]`} style={{ color: ink }}>Øv på dine egne opgaver</h2>
-          <p className="mt-6 max-w-[30rem] text-[1.0625rem] leading-[1.6]" style={{ color: muted }}>Du lærer ikke AI ved at se video. Derfor slutter hver lektion med en opgave, hvor du skriver prompten selv og får feedback med det samme.</p>
-          <ol className="mt-10 grid max-w-[30rem] gap-5">
-            {["Læs opgaven", "Skriv din prompt", "Få score og feedback"].map((s, i) => (
-              <li key={s} className="flex items-center gap-4 text-[1.125rem] font-semibold tracking-[-0.2px]" style={{ color: ink }}>
-                <span className="grid size-8 shrink-0 place-items-center rounded-full text-[0.875rem] tabular-nums" style={{ background: "#f3eee7", color: ink }}>{i + 1}</span>{s}
-              </li>
-            ))}
-          </ol>
-          <div className="mt-10"><GrebBtn href={appLinks.startBusiness}>Prøv øvemiljøet</GrebBtn></div>
-        </div>
-
-        {/* The demo window: the product itself, so it keeps a frame. */}
-        <div data-mind="peek" data-mind-x="0.85" className="overflow-hidden rounded-[24px] bg-white shadow-[0_0_0_1px_rgba(32,22,19,0.08),0_2px_4px_rgba(32,22,19,0.04),0_30px_60px_-30px_rgba(32,22,19,0.35)]">
+  const demo = (
+                <div data-mind="peek" data-mind-x="0.85" className="overflow-hidden rounded-[24px] bg-white shadow-[0_0_0_1px_rgba(32,22,19,0.08),0_2px_4px_rgba(32,22,19,0.04),0_30px_60px_-30px_rgba(32,22,19,0.35)]">
           <div className="flex items-center justify-between gap-4 border-b px-6 py-4" style={{ borderColor: line }}>
             <p className="text-[0.875rem] font-semibold" style={{ color: ink }}>Opgave · Kundeservice</p>
             <span className="flex items-center gap-2 rounded-full px-3 py-1.5 text-[0.8125rem] font-semibold" style={{ background: "#f3eee7", color: ink }}>
@@ -113,6 +96,27 @@ export function OevDemo() {
             )}
           </div>
         </div>
+  );
+  // kompakt: only the demo window, for a hero that opens with the product.
+  if (kompakt) return demo;
+  return (
+    <section id="saadan" className="py-[120px]">
+      <div className="grid w-full items-center gap-12 px-5 sm:px-[3.5vw] lg:grid-cols-[1fr_1.25fr] lg:gap-[5vw]">
+        <div>
+          <SectionLabel>Øvemiljøet</SectionLabel>
+          <h2 className={`${head} mt-4 max-w-[14ch] text-[clamp(2.25rem,1.4rem+2.6vw,3.5rem)] leading-[1.143]`} style={{ color: ink }}>Øv på jeres egne opgaver</h2>
+          <p className="mt-6 max-w-[30rem] text-[1.0625rem] leading-[1.6]" style={{ color: muted }}>Du lærer ikke AI ved at se video. Derfor slutter hver lektion med en opgave, hvor du skriver prompten selv og får feedback med det samme.</p>
+          <ol className="mt-10 grid max-w-[30rem] gap-5">
+            {["Læs opgaven", "Skriv din prompt", "Få score og feedback"].map((s, i) => (
+              <li key={s} className="flex items-center gap-4 text-[1.125rem] font-semibold tracking-[-0.2px]" style={{ color: ink }}>
+                <span className="grid size-8 shrink-0 place-items-center rounded-full text-[0.875rem] tabular-nums" style={{ background: "#f3eee7", color: ink }}>{i + 1}</span>{s}
+              </li>
+            ))}
+          </ol>
+          <div className="mt-10"><GrebBtn href={appLinks.startBusiness}>Prøv øvemiljøet</GrebBtn></div>
+        </div>
+
+        {demo}
       </div>
     </section>
   );

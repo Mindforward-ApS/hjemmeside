@@ -5,7 +5,10 @@
 // A · Billede venstre: dark band, big screenshot box left, label + heading + text + three steps right.
 // B · Tekst venstre, kort højre: light, heading and steps left, a tall card right with screenshot, score and feedback.
 // C · Delt i tre: light, centred heading, then step cards left and right of a big screenshot in the middle.
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpIcon } from "@phosphor-icons/react";
 import { GrebBtn } from "@/components/ui/GrebBtn";
+import { copy } from "@/lib/versionCopy";
 import { appLinks } from "@/lib/app";
 import { Icon } from "@/components/ui/Icon";
 import { Ph } from "@/components/lab/Forside2";
@@ -32,12 +35,32 @@ function Pill({ href, children }: { href: string; children: React.ReactNode }) {
     <GrebBtn href={href} onDark>{children}</GrebBtn>
   );
 }
-function Score({ dark = false }: { dark?: boolean }) {
+function Score({ dark = false, live = false }: { dark?: boolean; live?: boolean }) {
+  // live (preview 2026-11-25, /impeccable animate): the score counts up from 0 when the card comes into view, so the
+  // "feedback med det samme" promise is seen happening. Reduced motion and no-JS show 86 straight away.
+  const ref = useRef<HTMLParagraphElement>(null);
+  const [n, setN] = useState(86);
+  useEffect(() => {
+    const el = ref.current;
+    if (!live || !el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setN(0);
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now(), dur = 1100;
+      const step = (t: number) => { const k = Math.min(1, (t - t0) / dur); setN(Math.round(86 * (1 - Math.pow(1 - k, 3)))); if (k < 1) raf = requestAnimationFrame(step); };
+      raf = requestAnimationFrame(step);
+    }, { threshold: 0.6 });
+    io.observe(el);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }, [live]);
   return (
     <div className={`rounded-[16px] p-5 ${dark ? "bg-white/[0.06]" : "bg-white"}`}>
       <p className={`text-[0.875rem] ${dark ? "text-white/60" : ""}`} style={dark ? undefined : { color: c.muted }}>Din score</p>
-      <p className="mt-1 flex items-baseline gap-1"><span className={`${head} text-[3rem] leading-none`} style={{ color: dark ? "#fff" : c.ink }}>86</span><span className={`text-[0.875rem] ${dark ? "text-white/60" : ""}`} style={dark ? undefined : { color: c.muted }}>/ 100</span></p>
-      <p className={`mt-3 flex items-start gap-2 text-[0.875rem] leading-snug ${dark ? "text-white/80" : ""}`} style={dark ? undefined : { color: c.ink }}><span style={{ color: c.coral }}>↑</span>Sig også, hvorfor leveringen er forsinket.</p>
+      <p ref={ref} className="mt-1 flex items-baseline gap-1"><span className={`${head} text-[3rem] leading-none tabular-nums`} style={{ color: dark ? "#fff" : c.ink }} aria-label="86">{n}</span><span className={`text-[0.875rem] ${dark ? "text-white/60" : ""}`} style={dark ? undefined : { color: c.muted }}>/ 100</span></p>
+      <p className={`mt-3 flex items-start gap-2 text-[0.875rem] leading-snug ${dark ? "text-white/80" : ""}`} style={dark ? undefined : { color: c.ink }}>{live ? <ArrowUpIcon size={14} weight="bold" aria-hidden className="mt-[3px] shrink-0" style={{ color: c.coral }} /> : <span style={{ color: c.coral }}>↑</span>}Sig også, hvorfor leveringen er forsinket.</p>
     </div>
   );
 }
@@ -71,13 +94,13 @@ export function A() {
 }
 
 /* B · Tekst venstre, kort højre (light) */
-export function B() {
+export function B({ cta = "Prøv øvemiljøet", liv = false, skarp = false }: { cta?: string; liv?: boolean; skarp?: boolean } = {}) {
   return (
     <section id="saadan" className="py-[120px]">
       <div className={`${wrap} grid items-stretch gap-6 lg:grid-cols-[1fr_1.2fr]`}>
         <div className="flex flex-col rounded-[32px] p-8 sm:p-10" style={{ background: c.dark }}>
           <Label light>Øvemiljøet</Label>
-          <h2 className={`${h2} mt-4 max-w-[12ch] text-white`}>{HEAD}</h2>
+          <h2 className={`${h2} mt-4 max-w-[12ch] text-white`}>{copy("oev.h2", HEAD, skarp)}</h2>
           <p className="mt-6 max-w-[28rem] text-[1rem] leading-6 text-white/70">{PARA}</p>
           {/* Marco 2026-11-24: the steps follow the text and fill the card, instead of leaving a hole in the middle. */}
           <ul className="mt-10 grid flex-1 content-end gap-3">
@@ -93,18 +116,18 @@ export function B() {
           </ul>
         </div>
         <div className="grid gap-6">
-          <div data-mind="peek" className="overflow-hidden rounded-[32px] p-3" style={{ background: "#ece4df" }}>
+          <div data-mind="peek" data-mind-react={liv ? "surprise" : undefined} className="overflow-hidden rounded-[32px] p-3" style={{ background: "#ece4df" }}>
             {/* The øvemiljø screen (task, the learner's prompt, the AI's answer); the score sits in its own card below. */}
             <OevemiljoeSkaerm n={999} step={1} className="rounded-[20px]" />
           </div>
           <div className="grid gap-6 sm:grid-cols-2">
-            <Score />
+            <Score live={liv} />
             <div className="flex flex-col justify-between rounded-[16px] bg-white p-5">
               <p className="text-[0.875rem]" style={{ color: c.muted }}>Øv i det værktøj, I bruger</p>
               <div className="mt-4 flex gap-2">
                 {["ChatGPT", "Copilot", "Claude"].map((t) => <span key={t} className="rounded-full px-3 py-1.5 text-[0.8125rem] font-semibold" style={{ background: c.page, color: c.ink }}>{t}</span>)}
               </div>
-              <div className="mt-6"><Pill href={appLinks.startBusiness}>Prøv øvemiljøet</Pill></div>
+              <div className="mt-6"><Pill href={appLinks.startBusiness}>{cta}</Pill></div>
             </div>
           </div>
         </div>

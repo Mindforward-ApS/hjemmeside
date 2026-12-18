@@ -1,0 +1,98 @@
+/* New front page (preview). Cards are white or brown with a small, sharp radius; media sits in a frame with padding. */
+.nh {
+  --ink: #201613;
+  --ink-2: #4a4440;
+  --line: #e3dfdc;
+  --sand: #f5f2ef;
+  --r-card: 10px;
+  --r-frame: 14px;
+  --r-in: 8px;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* Cards: white on the page, a hairline and a soft lift. */
+.nh-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: 0 1px 2px rgba(32,22,19,.04), 0 18px 40px -30px rgba(32,22,19,.35); }
+.nh-dots { background-image: radial-gradient(rgba(32,22,19,.10) 1px, transparent 1.2px); background-size: 14px 14px; }
+
+/* Frame: our padding around photos, videos and screenshots. Outer frame softly rounded, the inside sharper. */
+.nh-frame { padding: 6px; border-radius: var(--r-frame); background: linear-gradient(180deg, #f4efea, #e9e2dc); box-shadow: 0 1px 0 rgba(255,255,255,.8) inset, 0 1px 2px rgba(32,22,19,.06), 0 24px 48px -34px rgba(32,22,19,.45); }
+.nh-frame--dark { background: linear-gradient(180deg, #3a2a24, #201613); box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 24px 48px -30px rgba(32,22,19,.6); }
+.nh-frame__in { position: relative; overflow: hidden; border-radius: var(--r-in); background: #fff; }
+
+/* Buttons next to the orange GrebBtn: white pill (secondary), dark and soft rectangles. */
+.nh-btn-light, .nh-btn-white, .nh-btn-dark, .nh-btn-soft {
+  display: inline-flex; align-items: center; gap: .5rem; height: 2.75rem; padding: 0 1.25rem; font-size: .9375rem; font-weight: 600;
+  border-radius: 999px; transition: background-color .2s ease, color .2s ease, transform .25s var(--ease-out); white-space: nowrap;
+}
+.nh-btn-light { background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.35); backdrop-filter: blur(8px); }
+.nh-btn-light:hover { background: #fff; color: var(--ink); }
+.nh-btn-white { background: #fff; color: var(--ink); border: 1px solid #dcd7d3; }
+.nh-btn-white:hover { background: #f7f5f3; }
+.nh-btn-dark { background: var(--ink); color: #fff; border-radius: var(--r-in); }
+.nh-btn-dark:hover { background: #000; }
+.nh-btn-soft { background: var(--sand); color: var(--ink); border-radius: var(--r-in); }
+.nh-btn-soft:hover { background: #ebe5df; }
+.nh-btn-soft svg { transition: transform .25s var(--ease-out); }
+.nh-btn-soft:hover svg { transform: translateX(4px); }
+:is(.nh-btn-light, .nh-btn-white, .nh-btn-dark, .nh-btn-soft, .nh-chip, .nh-arrow, .nh-track, .nh-poster):focus-visible { outline: 2px solid #f8400a; outline-offset: 3px; }
+:is(.nh-btn-light, .nh-btn-white, .nh-btn-dark, .nh-btn-soft, .nh-arrow):active { transform: scale(.97); }
+
+.nh-num { display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: var(--r-in); background: var(--ink); color: #fff; font-weight: 700; font-size: .9375rem; }
+
+/* "Prøv selv" badge on the live loop. */
+.nh-live { position: absolute; top: -20px; right: 18px; z-index: 5; box-shadow: 0 8px 18px -8px rgba(32,22,19,.5); display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .7rem; border-radius: var(--r-in); background: var(--ink); color: #fff; font-size: .8125rem; font-weight: 600; }
+.nh-live__dot { width: 7px; height: 7px; border-radius: 50%; background: #fb970a; box-shadow: 0 0 0 0 rgba(251,151,10,.6); animation: nhPulse 1.8s ease-out infinite; }
+@keyframes nhPulse { to { box-shadow: 0 0 0 8px rgba(251,151,10,0); } }
+
+/* Facts: four columns with a hairline between them. */
+.nh-fact { padding: 2.25rem 1.5rem; border-left: 1px solid var(--line); text-align: center; }
+@media (max-width: 1023px) { .nh-fact:nth-child(2n+1) { border-left: 0; } }
+@media (min-width: 1024px) { .nh-fact:first-child { border-left: 0; } }
+
+/* The eight tracks: a stacked list, the active one sits on the logo gradient. */
+.nh-track { position: relative; padding: .15em 1.4em; border-radius: var(--r-card); color: var(--ink); transition: color .4s var(--ease-out), opacity .4s var(--ease-out); cursor: default; width: 100%; text-align: center; }
+.nh-track::before { content: ""; position: absolute; inset: 0; border-radius: var(--r-card); background: linear-gradient(90deg, rgba(251,151,10,0) 0%, #fb970a 38%, #f8400a 100%); opacity: 0; transform: scaleX(.6); transition: opacity .45s var(--ease-out), transform .6s var(--ease-out); }
+.nh-track[data-on] { color: #fff; }
+.nh-track[data-on]::before { opacity: 1; transform: none; }
+
+/* Video cards. */
+.nh-chip { height: 2.5rem; padding: 0 1.1rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: .9375rem; transition: background-color .2s ease, color .2s ease; }
+.nh-chip:hover { background: var(--sand); }
+.nh-chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.nh-poster { display: block; cursor: pointer; }
+.nh-play { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 3.75rem; height: 3.75rem; margin: -1.875rem 0 0 -1.875rem; border-radius: 50%; color: #fff; background: linear-gradient(90deg, #fb970a, #f8400a); box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 10px 24px -8px rgba(120,20,0,.6); transition: transform .35s var(--ease-out); }
+.nh-poster:hover .nh-play { transform: scale(1.08); }
+.nh-tag { position: absolute; left: 10px; bottom: 10px; padding: .3rem .6rem; border-radius: 6px; background: rgba(32,22,19,.82); color: #fff; font-size: .8125rem; font-weight: 600; }
+
+/* Why-cards: icon in a brown square. */
+.nh-icon { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: var(--r-card); background: var(--ink); color: #fb970a; }
+.nh-card { transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out); }
+li.nh-card:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(32,22,19,.04), 0 28px 50px -30px rgba(32,22,19,.45); }
+
+/* Price: one sand frame holding a brown and a white card. */
+.nh-pris { padding: 8px; border-radius: var(--r-frame); background: var(--sand); }
+.nh-pris__dark { border-radius: var(--r-card); color: #fff; background: radial-gradient(120% 90% at 20% 0%, #3d2b24 0%, #201613 55%, #140d0b 100%); }
+.nh-pris__light { border-radius: var(--r-card); background: #fff; }
+
+/* Platform carousel: scroll-snap row that starts at the page gutter. */
+.nh-row { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 max(20px, 3.5vw) 8px; scroll-padding-inline: max(20px, 3.5vw); scrollbar-width: none; }
+.nh-row::-webkit-scrollbar { display: none; }
+.nh-row__item { flex: none; width: min(86vw, 46vw + 200px); max-width: 860px; scroll-snap-align: start; }
+
+.nh-arrow { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--r-in); background: var(--sand); color: var(--ink); transition: background-color .2s ease, transform .25s var(--ease-out); }
+.nh-arrow:hover { background: #ebe5df; }
+.nh-arrow--dark { background: var(--ink); color: #fff; }
+.nh-arrow--dark:hover { background: #000; }
+
+/* FAQ. */
+.nh-faq { background: #fff; border: 1px solid var(--line); border-radius: var(--r-card); }
+.nh-faq[open] { box-shadow: 0 18px 40px -30px rgba(32,22,19,.35); }
+
+/* Closing: the certificate, slightly turned. */
+.nh-cert { align-self: center; padding: 0 1rem; }
+.nh-cert img { transform: rotate(-2deg); filter: drop-shadow(0 26px 40px rgba(32,22,19,.28)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .nh-live__dot { animation: none; }
+  .nh-track, .nh-track::before, .nh-card, .nh-play { transition: none; }
+}

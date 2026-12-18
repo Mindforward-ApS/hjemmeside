@@ -13,7 +13,6 @@ import Link from "next/link";
 import { GrebBtn } from "@/components/ui/GrebBtn";
 import { HeroStories } from "@/components/lab/HeroStories";
 import { LaunchBar } from "@/components/lab/LaunchBar";
-import { MindDirector } from "@/components/mind/MindDirector";
 import "./knapper.css";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { appLinks } from "@/lib/app";
@@ -31,7 +30,10 @@ import { StartCalendly } from "@/components/lab/StartCalendly";
 import { StartKort } from "@/components/lab/StartKort";
 import { UseCases } from "@/components/lab/UseCases";
 import { OevKort } from "@/components/lab/OevKort";
-import { Forside2 } from "@/components/lab/Forside2";
+import { Forside2, Price } from "@/components/lab/Forside2";
+import { Problem } from "@/components/lab/Problem";
+import { KontaktSide } from "@/components/forms/KontaktSide";
+import { FeatureBento } from "@/components/lab/FeatureBento";
 import { LoesningVideo } from "@/components/lab/LoesningVideo";
 import { OevDemo } from "@/components/lab/OevDemo";
 import { Forside3 } from "@/components/lab/Forside3";
@@ -127,7 +129,8 @@ function ToolCycler() {
   }, [reduce]);
   const t = cycleTools[i];
   return (
-    <span className="relative -ml-1 inline-flex h-7 min-w-[7.5rem] items-center overflow-hidden" aria-label="Claude, ChatGPT og Copilot">
+    <span className="relative -ml-1 inline-flex h-7 min-w-[7.5rem] items-center overflow-hidden">
+      <span className="sr-only">Claude, ChatGPT og Copilot</span>
       <span key={t.name} aria-hidden className="nf-cycle inline-flex items-center gap-2 font-semibold text-white">
         <Image src={t.src} alt="" width={20} height={20} className="size-5 rounded-[5px]" />
         {t.name}
@@ -742,7 +745,12 @@ function CtaBand() {
 }
 
 /* ───────────── Page + motion layer ───────────── */
-export function NyForside({ miwa, toggle = false, uiMode = "off", hero = "video", video, start, skills, oev, cert = true, layout, practice, pilot, sep, start3, system, aaben }: { miwa?: "velkommen" | "glad" | "live" | "forloeb" | "video"; toggle?: boolean; uiMode?: UiMode; hero?: "video" | "lunar" | "pleo"; video?: VideoVersion; start?: "kort"; skills?: "cases"; oev?: "kort"; cert?: boolean; layout?: "ny"; practice?: "a" | "b" | "c"; pilot?: "a" | "b" | "c"; sep?: 1 | 2 | 3 | 4 | 5; start3?: "a" | "b" | "c"; system?: boolean; aaben?: boolean } = {}) {
+export function NyForside({ miwa, toggle = false, uiMode = "off", hero = "video", video, start, skills, oev, cert = true, layout, practice, pilot, sep, start3, system, aaben: aaben0, kritik: kritik0, pass: pass0, version }: { miwa?: "velkommen" | "glad" | "live" | "forloeb" | "video"; toggle?: boolean; uiMode?: UiMode; hero?: "video" | "lunar" | "pleo"; video?: VideoVersion; start?: "kort"; skills?: "cases"; oev?: "kort"; cert?: boolean; layout?: "ny"; practice?: "a" | "b" | "c"; pilot?: "a" | "b" | "c"; sep?: 1 | 2 | 3 | 4 | 5; start3?: "a" | "b" | "c"; system?: boolean; aaben?: boolean; kritik?: boolean; pass?: boolean; version?: "a" | "b" } = {}) {
+  // version (2026-11-26): A = today's cards with more motion, B = fewer cards (the open layout) and calmer. Both build
+  // on the critique fixes and the Impeccable passes, with sharper copy (skarp).
+  const pass = pass0 || !!version;
+  const aaben = aaben0 || version === "b";
+  const kritik = kritik0 || pass; // pass (/preview/impeccable) builds on the critique fixes
   const VideoSek = video ? videoVersions[video] : null;
   const root = useRef<HTMLDivElement>(null);
 
@@ -818,11 +826,10 @@ export function NyForside({ miwa, toggle = false, uiMode = "off", hero = "video"
     { scope: root },
   );
 
-  return (
+  const tree = (
     <UiMotionProvider mode={uiMode}>
     <div ref={root} data-page className="bg-white">
-      {/* Marco 2026-11-23: MIND, the living logo (only on the new home page). */}
-      {layout === "ny" && !miwa && <MindDirector />}
+      {/* Marco 2026-12-13: the old mascot (the living logo) is gone everywhere. */}
       <style>{`
         @keyframes nfFloat { 0%,100% { transform: translateY(0) rotate(var(--r,0deg)); } 50% { transform: translateY(-10px) rotate(var(--r,0deg)); } }
         .nf-float { transform: rotate(var(--r,0deg)); animation: nfFloat var(--float-d,5s) ease-in-out var(--delay,0s) infinite; }
@@ -845,7 +852,7 @@ export function NyForside({ miwa, toggle = false, uiMode = "off", hero = "video"
       {/* Marco 2026-11-07: "gå med den vi selv har og bare fjern den store produkt video for nu" (Lunar copy too recognisable). */}
       {hero === "lunar" ? <HeroLunar /> : hero === "pleo" ? <HeroPleo /> : <Hero toggle={toggle} media={miwa ? "none" : "stories"} navSwitch={!toggle} miwa={miwa} />}
       {miwa === "forloeb" && <MiwaForloeb />}
-      {layout === "ny" && system ? <Forside3 practice={practice === "b" ? <Oev3.B /> : undefined} pilot={pilot === "a" ? <Pilot3.A /> : undefined} /> : layout === "ny" ? <Forside2 platform={aaben ? <LoesningVideo key="p" /> : undefined} practice={aaben ? <OevDemo /> : practice === "a" ? <Oev3.A /> : practice === "b" ? <Oev3.B /> : practice === "c" ? <Oev3.C /> : undefined} pilot={pilot === "a" ? <Pilot3.A /> : pilot === "b" ? <Pilot3.B /> : pilot === "c" ? <Pilot3.C /> : undefined} sep={sep} steps={start3 === "a" ? <Start3.A /> : start3 === "b" ? <Start3.B /> : start3 === "c" ? <Start3.C /> : undefined} /> : (<>
+      {layout === "ny" && system ? <Forside3 practice={practice === "b" ? <Oev3.B /> : undefined} pilot={pilot === "a" ? <Pilot3.A /> : undefined} /> : layout === "ny" ? <Forside2 skarp={!!version} kontakt={kritik ? <KontaktSide key="k" heading="h2" id="kontakt" stjerne glad={pass} /> : undefined} problem={kritik ? <Problem udenDublet /> : undefined} price={kritik ? <Price key="r" tilbud /> : undefined} platform={aaben ? <LoesningVideo key="p" skarp={!!version} /> : undefined} practice={aaben ? <OevDemo /> : kritik ? <Oev3.B cta="Tilmeld jer" liv={pass} skarp={!!version} /> : practice === "a" ? <Oev3.A /> : practice === "b" ? <Oev3.B /> : practice === "c" ? <Oev3.C /> : undefined} pilot={pilot === "a" ? <Pilot3.A /> : pilot === "b" ? <Pilot3.B /> : pilot === "c" ? <Pilot3.C /> : undefined} sep={sep} steps={kritik ? <FeatureBento key="s" enKnap skarp={!!version} /> : start3 === "a" ? <Start3.A /> : start3 === "b" ? <Start3.B /> : start3 === "c" ? <Start3.C /> : undefined} /> : (<>
       {/* Product video right after the hero (Marco 2026-11-10); versions on /preview/sektion-video, "/" unchanged. */}
       {VideoSek && <VideoSek />}
       {/* Feature strip = version F, tall photo cards (Marco 2026-11-03). */}
@@ -871,4 +878,5 @@ export function NyForside({ miwa, toggle = false, uiMode = "off", hero = "video"
     </div>
     </UiMotionProvider>
   );
+  return tree;
 }

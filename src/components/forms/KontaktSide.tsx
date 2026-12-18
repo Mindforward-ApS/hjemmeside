@@ -1,5 +1,6 @@
 "use client";
 
+import { copy } from "@/lib/versionCopy";
 import Image from "next/image";
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr";
 import { useActionState } from "react";
@@ -15,7 +16,7 @@ const promises = ["Svar inden for 1 hverdag", "Data i EU med databehandleraftale
 // The section has a warm background with soft glows in the M logo's colours (Marco 2026-11-23, not plain white).
 const input = "w-full rounded-[10px] border px-3.5 text-[0.9375rem] outline-none transition placeholder:text-[#6b625d] focus:border-[#f8400a] focus:ring-2 focus:ring-[#f8400a]/20";
 
-export function KontaktSide({ heading: H = "h1", id }: { heading?: "h1" | "h2"; id?: string } = {}) {
+export function KontaktSide({ heading: H = "h1", id, stjerne = false, glad = false }: { heading?: "h1" | "h2"; id?: string; stjerne?: boolean; glad?: boolean } = {}) {
   const [state, action, pending] = useActionState<FormState, FormData>(contactAction, { ok: false });
   const e = state.errors ?? {};
   const err = (n: "name" | "email" | "message") => e[n] && <p id={`k-${n}-err`} className="mt-1.5 text-[0.8125rem]" style={{ color: "#b8452c" }}>{e[n]}</p>;
@@ -41,7 +42,7 @@ export function KontaktSide({ heading: H = "h1", id }: { heading?: "h1" | "h2"; 
               <Image src="/img/marco-2.jpg" alt="Marco Nielsen" width={72} height={72} className="size-[72px] rounded-full object-cover ring-1 ring-[#0f0d0c]" />
               <div>
                 <p className="text-[1.0625rem] font-medium" style={{ color: ink }}>Marco Nielsen</p>
-                <p className="text-[0.9375rem]" style={{ color: muted }}>Founder og Succes Manager</p>
+                <p className="text-[0.9375rem]" style={{ color: muted }}>{copy("kontakt.titel", "Founder og Succes Manager", stjerne)}</p>
               </div>
             </figcaption>
           </figure>
@@ -53,7 +54,13 @@ export function KontaktSide({ heading: H = "h1", id }: { heading?: "h1" | "h2"; 
         {/* Marco 2026-11-24: MIND peeks well up over the form's top-left corner. */}
         <div data-mind="peek" data-mind-x="0.1" data-mind-rise="0.8" data-mind-react="hello" className="relative rounded-[16px] p-6 sm:p-7" style={{ background: "#fff", boxShadow: "0 1px 0 rgba(31,22,17,0.04), 0 24px 48px -28px rgba(31,22,17,0.35)" }}>
           {state.ok ? (
-            <p role="status" className="flex min-h-[320px] items-center justify-center text-center text-[1.125rem] font-medium" style={{ color: ink }}>{state.message}</p>
+            glad ? (
+              // Preview 2026-11-25 (/impeccable delight): the message lands with Miwa, the one who said hello over the form.
+              <div role="status" className="flex min-h-[320px] flex-col items-center justify-center gap-5 text-center">
+                <Image src="/img/mindforward-m.png" alt="" width={56} height={56} />
+                <p className="max-w-[26rem] text-[1.125rem] font-medium leading-snug" style={{ color: ink }}>{state.message}</p>
+              </div>
+            ) : <p role="status" className="flex min-h-[320px] items-center justify-center text-center text-[1.125rem] font-medium" style={{ color: ink }}>{state.message}</p>
           ) : (
             <form action={action} noValidate className="grid gap-5">
               <input className="hidden" name="company_website" tabIndex={-1} autoComplete="off" aria-hidden />
@@ -69,7 +76,7 @@ export function KontaktSide({ heading: H = "h1", id }: { heading?: "h1" | "h2"; 
               </div>
               <div>
                 <label htmlFor="k-message" className="sr-only">Fortæl os om jeres hold</label>
-                <textarea id="k-message" name="message" required rows={3} placeholder="Fortæl os lidt om jeres hold" defaultValue={state.values?.message} aria-invalid={!!e.message} aria-describedby={e.message ? "k-message-err" : undefined} className={`${input} resize-y py-3`} style={{ borderColor: "#e3ddd8", color: ink, background: "#fbf9f7" }} />
+                <textarea id="k-message" name="message" required rows={3} placeholder={stjerne ? "Fortæl os lidt om jeres hold *" : "Fortæl os lidt om jeres hold"} defaultValue={state.values?.message} aria-invalid={!!e.message} aria-describedby={e.message ? "k-message-err" : undefined} className={`${input} resize-y py-3`} style={{ borderColor: "#e3ddd8", color: ink, background: "#fbf9f7" }} />
                 {err("message")}
               </div>
               <fieldset className="mt-1">

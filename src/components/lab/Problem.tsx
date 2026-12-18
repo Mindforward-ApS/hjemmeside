@@ -40,12 +40,12 @@ function Tick() {
 }
 
 function Mark() {
-  // Mindforward's smiling brain, same file as the header logo.
+  // Mindforward's M (Marco 2026-12-13: the old mascot is gone everywhere).
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src="/img/miwa-chat.png" alt="" aria-hidden width={43} height={36} className="block h-9 w-auto shrink-0" />;
+  return <img src="/img/mindforward-m.png" alt="" aria-hidden width={36} height={36} className="block h-9 w-auto shrink-0" />;
 }
 
-export function Problem() {
+export function Problem({ udenDublet = false }: { udenDublet?: boolean } = {}) {
   return (
     <section id="problemet" className="relative overflow-x-clip bg-white pb-20 pt-24 sm:pb-24 sm:pt-[7.5rem]">
       <div className="w-full px-5 sm:px-[3.5vw]">
@@ -76,7 +76,7 @@ export function Problem() {
               <p className={`${head} text-[1.25rem]`} style={{ color: ink }}>Selvlært, i farten</p>
             </div>
             <p className={`${head} mt-8 !font-semibold text-[clamp(2.75rem,2rem+2vw,3.25rem)] leading-none tracking-[-0.04em] tabular-nums`} style={{ color: ink }}>1 ud af 10</p>
-            <p className="mt-3 text-[1rem]" style={{ color: muted }}>har fået formel AI-træning på jobbet <span className="text-[0.8125rem] opacity-70">(CBS, 2026)</span></p>
+            <p className="mt-3 text-[1rem]" style={{ color: muted }}>har fået formel AI-træning på jobbet <span className="text-[0.8125rem]">(CBS, 2026)</span></p>
             <ul className="mt-7 space-y-3.5 border-t pt-7" style={{ borderColor: line }}>
               {uden.map((t) => <li key={t} className="flex gap-3 text-[1rem] leading-6" style={{ color: muted }}><Minus />{t}</li>)}
             </ul>
@@ -99,7 +99,7 @@ export function Problem() {
         </div>
 
         <div className="mt-12 flex flex-col items-center gap-5 text-center">
-          <p className={`${head} text-[1.375rem]`} style={{ color: ink }}>Giv hele holdet det samme udgangspunkt.</p>
+          {!udenDublet && <p className={`${head} text-[1.375rem]`} style={{ color: ink }}>Giv hele holdet det samme udgangspunkt.</p>}
           <GrebBtn href={appLinks.startBusiness}>Tilmeld jer</GrebBtn>
         </div>
       </div>

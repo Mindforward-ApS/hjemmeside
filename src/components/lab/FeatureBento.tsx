@@ -2,12 +2,15 @@
 // border, left-aligned copy and the price section's buttons; the course certificate is the highlighted card in the
 // M logo's gradient frame. Real Mindforward content: the platform recorded on a phone, the approved certificate (V7) and the
 // three tools' own logos. Phones: every card reads picture → title and text → button.
+import { copy } from "@/lib/versionCopy";
 import Image from "next/image";
 import Link from "next/link";
 import { appLinks } from "@/lib/app";
+import { GrebBtn } from "@/components/ui/GrebBtn";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { VaerktoejBeam } from "./VaerktoejBeam";
 import { EuBadge } from "./EuBadge";
+import { LazyVideo } from "@/components/lab/LazyVideo";
 
 const ink = "#0f0d0c";
 const muted = "#4a4440";
@@ -35,7 +38,10 @@ function Copy({ title, children }: { title: string; children: React.ReactNode })
 
 const card = "flex flex-col rounded-[20px] border bg-white p-6";
 
-export function FeatureBento() {
+export function FeatureBento({ enKnap = false, skarp = false }: { enKnap?: boolean; skarp?: boolean } = {}) {
+  // enKnap (preview 2026-11-25): no button on each card, one "Tilmeld jer" under the grid.
+  const intro = copy("funktioner.intro", "Lektioner, øvemiljø, kursusbevis og overblik til lederen arbejder sammen på én platform, så holdet bruger tiden på at lære.", skarp);
+  const Btn = (props: React.ComponentProps<typeof CardButton>) => (enKnap ? null : <CardButton {...props} />);
   return (
     <section aria-labelledby="features-title" className="py-[100px]">
       <div className="w-full px-5 sm:px-[3.5vw]">
@@ -44,7 +50,7 @@ export function FeatureBento() {
             <SectionLabel>Funktioner</SectionLabel>
             <h2 id="features-title" className="mt-4" style={{ color: ink }}>Alt, holdet har brug for,<br />ét sted</h2>
           </div>
-          <p className="max-w-[26rem] text-[1rem] leading-6" style={{ color: muted }}>Lektioner, øvemiljø, kursusbevis og overblik til lederen arbejder sammen på én platform, så holdet bruger tiden på at lære.</p>
+          <p className="max-w-[26rem] text-[1rem] leading-6" style={{ color: muted }}>{intro}</p>
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
@@ -67,7 +73,7 @@ export function FeatureBento() {
               ))}
             </div>
             <Copy title="Teamoverblik">Se, hvordan holdet kommer videre, og hvem der mangler et lille skub.</Copy>
-            <CardButton href="#priser">Se priser</CardButton>
+            <Btn href="#priser">Se priser</Btn>
           </article>
 
           {/* Platformen på telefonen (Marco 2026-11-23): a real recording of the platform at phone size, in a phone frame */}
@@ -76,12 +82,12 @@ export function FeatureBento() {
               <Copy title="Lær på telefonen">Hele platformen virker på mobilen: lektioner, kurser og dit kursusbevis. Ti minutter i toget er nok.</Copy>
               <p className="mt-5 text-[2.5rem] font-semibold leading-none tracking-[-0.03em] lg:mt-8 lg:text-[3rem]" style={{ color: ink }}>10 min</p>
               <p className="mt-2 text-[0.9375rem]" style={{ color: muted }}>pr. lektion, hvor du er</p>
-              <div className="mt-auto"><CardButton href="#kurser">Se kurserne</CardButton></div>
+              <div className="mt-auto"><Btn href="#kurser">Se kurserne</Btn></div>
             </div>
             <div className="order-first flex flex-1 justify-center lg:order-none">
               <div data-mind="peek" className="relative w-[250px] rounded-[42px] p-[8px] shadow-[0_30px_60px_-28px_rgba(31,22,17,0.55)] lg:w-[236px]" style={{ background: "#0f0d0c" }}>
                 <div className="relative overflow-hidden rounded-[34px] bg-white" style={{ aspectRatio: "390 / 844" }}>
-                  <video src="/video/platform-mobil.mp4" poster="/video/platform-mobil-poster.jpg" autoPlay muted loop playsInline aria-label="Platformen på en telefon: oversigt, kurser og kursusbeviser" className="absolute inset-0 h-full w-full object-cover" />
+                  <LazyVideo src="/video/platform-mobil.mp4" poster="/video/platform-mobil-poster.jpg" autoPlay muted loop playsInline aria-label="Platformen på en telefon: oversigt, kurser og kursusbeviser" className="absolute inset-0 h-full w-full object-cover" />
                 </div>
                 <span aria-hidden className="absolute left-1/2 top-[15px] h-[20px] w-[72px] -translate-x-1/2 rounded-full" style={{ background: "#0f0d0c" }} />
               </div>
@@ -103,7 +109,7 @@ export function FeatureBento() {
               </div>
             </div>
             <Copy title="Data i EU">Hostet i Frankfurt, og I får en databehandleraftale med fra start.</Copy>
-            <CardButton href="#faq">FAQ</CardButton>
+            <Btn href="#faq">FAQ</Btn>
           </article>
 
 
@@ -113,7 +119,7 @@ export function FeatureBento() {
             <div data-brun className="relative flex flex-1 flex-col gap-6 rounded-[19px] bg-white p-6 lg:flex-row">
               <div className="flex flex-col lg:w-[40%]">
                 <Copy title="Kursusbevis">Alle får et bevis med navn, score og et unikt ID, der kan tjekkes via QR-koden.</Copy>
-                <div className="mt-auto"><CardButton href="#priser" dark>Se priser</CardButton></div>
+                <div className="mt-auto"><Btn href="#priser" dark>Se priser</Btn></div>
               </div>
               <div className="relative order-first flex flex-1 items-center justify-center lg:order-none">
                 <Image src="/cert/certifikat-v7.webp" alt="Eksempel på et kursusbevis fra Mindforward" width={1124} height={794} sizes="(min-width: 1024px) 420px, 90vw" className="h-auto w-full max-w-[440px] rounded-[10px] border shadow-[0_24px_48px_-28px_rgba(31,22,17,0.45)]" style={{ borderColor: line }} />
@@ -133,7 +139,7 @@ export function FeatureBento() {
               ))}
             </div>
             <Copy title="Log ind på sekunder">Med Microsoft, Google eller en kode på mail. Ingen nye kodeord at huske.</Copy>
-            <CardButton href={appLinks.startBusiness}>Opret konto</CardButton>
+            <Btn href={appLinks.startBusiness}>Opret konto</Btn>
           </article>
 
           {/* Øv i jeres værktøj */}
@@ -149,9 +155,10 @@ export function FeatureBento() {
               ))}
             </div>
             <Copy title="Øv i jeres værktøj">Opgaverne foregår i det værktøj, I allerede bruger.</Copy>
-            <CardButton href="#saadan">Se øvemiljøet</CardButton>
+            <Btn href="#saadan">Se øvemiljøet</Btn>
           </article>
         </div>
+        {enKnap && <div className="mt-12 flex justify-center"><GrebBtn href={appLinks.startBusiness}>Tilmeld jer</GrebBtn></div>}
       </div>
     </section>
   );

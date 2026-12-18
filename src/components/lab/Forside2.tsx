@@ -3,6 +3,7 @@
 // Front page below the hero, new structure (Marco 2026-11-10: "kom så tæt på som overhovedet muligt", hero untouched).
 // One light page colour with white cards, two dark bands (øvemiljø, contact). Headings 56/64 medium, a small coral
 // square before every label, coral pill buttons with an arrow. Our colours, our copy and our facts only.
+import { copy } from "@/lib/versionCopy";
 import Image from "next/image";
 import Link from "next/link";
 import { SectionLabel } from "@/components/ui/SectionLabel";
@@ -18,7 +19,6 @@ import { erhverv, privat } from "@/content/priser";
 import { setSiteMode, useSiteMode } from "@/lib/siteMode";
 import { Problem } from "./Problem";
 import { FeatureBento } from "./FeatureBento";
-import { FaqMind } from "@/components/mind/FaqMind";
 
 const c = { ink: "#201613", cta: "linear-gradient(90deg, #fb970a, #f8400a)" /* M logo gradient, Marco 2026-11-23 */, muted: "#5a4a44", coral: "#e8664a", coralText: "#b8452c", coralSoft: "#fbe1d7", page: "#f5f2ef", dark: "#201613", line: "rgba(32,22,19,0.1)" };
 const wrap = "w-full px-5 sm:px-[3.5vw]";
@@ -93,7 +93,8 @@ export function PlatformVideo() {
 /* 1 · Platformen. Measured at 1440: heading column starts where the big picture starts (left card 460, gap 25,
    picture 895, both 656 tall, radius 32); stats 72/80 with a small bold unit, description in the right half;
    floating card 380 wide, 32 in from the picture's bottom-right corner. */
-function Platform() {
+function Platform({ skarp = false }: { skarp?: boolean } = {}) {
+  const h2 = copy("loesning.h2", "Korte lektioner, et rigtigt øvemiljø og overblik til lederen", skarp);
   return (
     <section id="kurser" className="relative isolate overflow-hidden pb-24 pt-24 sm:pt-[7.5rem]">
       {/* Marco 2026-11-24: the same background as the hero (office photo, heavy blur, brown veil); text in white. */}
@@ -104,13 +105,13 @@ function Platform() {
       <div className={wrap}>
         <div>
           <SectionLabel light>Løsningen</SectionLabel>
-          <h2 className={`${head} mt-4 max-w-[790px] !font-semibold text-[clamp(2.25rem,1.4rem+2.6vw,3.5rem)] leading-[1.143] tracking-[-0.045em]`} style={{ color: "#fff" }}>Korte lektioner, et rigtigt øvemiljø og overblik til lederen</h2>
+          <h2 className={`${head} mt-4 max-w-[790px] !font-semibold text-[clamp(2.25rem,1.4rem+2.6vw,3.5rem)] leading-[1.143] tracking-[-0.045em]`} style={{ color: "#fff" }}>{h2}</h2>
         </div>
         {/* Marco 2026-11-11: the product video (16:9, with sound) is shown whole; the stats card is only as tall as its content, and on desktop the video is lifted so both end at the same
             height at the bottom (the video hangs from the bottom of the row; the row is as tall as the card). */}
         <div className="mt-[60px] grid gap-4 xl:grid-cols-[400fr_1000fr] xl:gap-[1.74vw]">
           <div className="flex flex-col self-start rounded-[32px] bg-white p-6 xl:self-end 2xl:p-8">
-            {[["10", "min", "Så lang tid tager en lektion"], ["69", "kr.", "Pris pr. bruger pr. måned"]].map(([n, u, l]) => (
+            {(skarp ? [["3", "", "ChatGPT, Copilot og Claude på lige fod"], ["69", "kr.", "Pris pr. bruger pr. måned"]] : [["10", "min", "Så lang tid tager en lektion"], ["69", "kr.", "Pris pr. bruger pr. måned"]]).map(([n, u, l]) => (
               <div key={n} className="grid grid-cols-2 items-start border-b pb-7 pt-0 [&:nth-child(2)]:pt-6" style={{ borderColor: "rgba(32,22,19,0.08)" }}>
                 <p className={`${head} flex items-start text-[56px] leading-[60px] tracking-[-2px]`} style={{ color: c.ink }}>{n}<span className="ml-1.5 mt-0 text-[22px] font-bold leading-6 tracking-normal">{u}</span></p>
                 <p className="pt-4 text-[1rem] leading-6" style={{ color: "#6b625d" }}>{l}</p>
@@ -264,7 +265,7 @@ const cases = [
   { tag: "Copilot", logo: "/logos/copilot.png", t: "Fra helt grøn til ekspert i Copilot", d: "Bagefter ved du, hvilken Copilot du har, og kan bruge den trygt i hverdagen.", s: [["4 niveauer", "Grøn til ekspert"], ["6 lektioner", "I modul 1, klar nu"]], href: "/forloeb/copilot" },
   { tag: "Claude", logo: "/logos/claude.png", t: "Fra helt grøn til ekspert i Claude", d: "Bagefter kan du bruge Claude til hverdagsopgaver og ved, hvad du ikke må dele.", s: [["4 niveauer", "Grøn til ekspert"], ["6 lektioner", "I modul 1, klar nu"]], href: "/forloeb/claude" },
 ];
-function Cases() {
+export function Cases() {
   const [i, setI] = useState(0);
   const go = (d: number) => setI((x) => Math.min(cases.length - 1, Math.max(0, x + d)));
   // Marco 2026-11-10: no photos below the hero.
@@ -389,7 +390,7 @@ function Pilot() {
    prices are the approved ones (content/priser.ts). */
 const planHref = { business: appLinks.startBusiness, private: appLinks.buyPrivate(), contact: "/kontakt" } as const;
 
-export function Price({ toggle = false }: { toggle?: boolean } = {}) {
+export function Price({ toggle = false, tilbud = false }: { toggle?: boolean; tilbud?: boolean } = {}) {
   // Follows the Erhverv / Privat choice in the top bar (Marco 2026-11-11). On /priser, which has no top bar, the
   // section shows its own Erhverv / Privat switch (toggle).
   // Layout (Marco 2026-11-23, "præcis på samme måde"): intro column with three facts and customer logos at the bottom,
@@ -417,13 +418,18 @@ export function Price({ toggle = false }: { toggle?: boolean } = {}) {
           </div>
           <p className="mt-3 flex items-baseline gap-2"><span className={`${head} whitespace-nowrap text-[2.5rem] !font-semibold leading-none tracking-[-0.03em]`} style={{ color: "#0f0d0c" }}>{p.price}</span>{p.unit && <span className="text-[1rem]" style={{ color: "#4a4440" }}>/{unitMain}</span>}</p>
           <p className="mt-2 text-[0.9375rem]" style={{ color: "#6b625d" }}>{p.unit ? unitRest.join(" ") : "Pris efter antal brugere"}</p>
+          {/* Preview (Marco 2026-11-25): the launch offer shown where the price is decided, not only in the top bar. */}
+          {/* Enterprise keeps an invisible copy, so the three cards stay the same height and their tops line up. */}
+          {tilbud && <p aria-hidden={!p.unit || undefined} className={`mt-3 text-[0.875rem] font-semibold ${p.unit ? "" : "invisible max-lg:hidden"}`} style={{ color: "#b93a0a" }}>50 % rabat det første år for de første {privatMode ? "100 kunder" : "20 virksomheder"}</p>}
         </div>
         <div className="flex flex-1 flex-col border-t px-5 pb-5 pt-4" style={{ borderColor: "#e8e4e1" }}>
           <p className="text-[0.9375rem]" style={{ color: "#4a4440" }}>{privatMode ? "Det får du" : "Det får I"}</p>
           <ul className="mt-3 grid gap-2.5">
             {items.map((x) => <li key={x} className="flex items-center gap-2.5 text-[0.9375rem] leading-[1.35]" style={{ color: "#1a1614" }}><CheckIcon size={16} weight="bold" aria-hidden className="shrink-0" style={{ color: "#f8400a" }} />{x}</li>)}
           </ul>
-          <Link href={planHref[p.href]} className={`nf-focus nf-press mt-auto flex h-11 translate-y-0 items-center justify-center gap-2 rounded-full text-[0.9375rem] font-semibold transition ${p.featured ? "text-white hover:bg-black" : "border hover:bg-[#f7f5f3]"}`} style={p.featured ? { background: "#0f0d0c", marginTop: 22 } : { borderColor: "#dcd7d3", color: "#0f0d0c", marginTop: 22 }}>{p.cta} {arrow}</Link>
+          <Link href={planHref[p.href]} className={`nf-focus nf-press mt-auto flex h-11 translate-y-0 items-center justify-center gap-2 rounded-full text-[0.9375rem] font-semibold transition ${p.featured ? "text-white hover:bg-black" : "border hover:bg-[#f7f5f3]"}`} style={p.featured ? { background: "#0f0d0c", marginTop: 22 } : { borderColor: "#dcd7d3", color: "#0f0d0c", marginTop: 22 }}>{tilbud && p.href !== "contact" ? (privatMode ? "Tilmeld dig" : "Tilmeld jer") : p.cta} {arrow}</Link>
+          {/* The free trial is for the priced plans; Enterprise keeps an invisible copy on desktop for the line-up. */}
+          {tilbud && <p aria-hidden={!p.unit || undefined} className={`mt-3 text-center text-[0.8125rem] ${p.unit ? "" : "invisible max-lg:hidden"}`} style={{ color: "#6b625d" }}>7 dages gratis prøve · ingen binding</p>}
         </div>
       </div>
     );
@@ -455,7 +461,7 @@ export function Price({ toggle = false }: { toggle?: boolean } = {}) {
           </div>
         </div>
         {plans.map((p) => p.featured ? (
-          <div key={p.id} data-mind="peek" className="pris-glow relative flex flex-col rounded-[22px] p-[3px] lg:self-end">
+          <div key={p.id} data-mind="peek" data-mind-rise={tilbud ? "0.65" : undefined} className="pris-glow relative flex flex-col rounded-[22px] p-[3px] lg:self-end">
             <p className="relative px-4 pb-2 pt-1.5 text-center text-[0.875rem] font-semibold text-white [text-shadow:0_1px_2px_rgba(120,20,0,0.45)]">{p.tab}</p>
             <div data-brun className="relative flex-1 rounded-[19px] bg-white">{card(p)}</div>
           </div>
@@ -505,9 +511,7 @@ export function Faq() {
             </a>
           </div>
         </div>
-        {/* Marco 2026-11-24: MIND hops from question to question here (FaqMind), so the section's roaming MIND stays away. */}
         <div ref={faqList} className="relative flex flex-col gap-5">
-          <FaqMind listRef={faqList} />
           {faq.map((f, k) => (
             <details key={f.q} name="faq" open={k === 0} className="group rounded-[16px]" style={{ background: "#fbf8f3", boxShadow: faqCard }}>
               <summary className="nf-focus flex cursor-pointer list-none items-center justify-between gap-6 px-[22px] py-5 text-[1.25rem] leading-[1.25] sm:px-7 sm:py-[22px] lg:text-[1.5rem] [&::-webkit-details-marker]:hidden" style={{ color: c.ink }}>
@@ -543,7 +547,7 @@ function Contact() {
           <h2 className={`${h2} !font-semibold tracking-[-0.045em] mt-4 max-w-[14ch] text-white`}>Lad os tale om jeres hold</h2>
           <p className="mt-4 max-w-[24rem] text-[1rem] leading-relaxed text-white/70">Udfyld formularen, så vender vi tilbage inden for 1 hverdag.</p>
           <div className="mt-8 flex max-w-[28rem] items-center gap-4 rounded-[20px] bg-white p-2.5 lg:mt-auto">
-            <span className="grid size-16 shrink-0 place-items-center rounded-[14px]" style={{ background: c.coralSoft }}><Image src="/img/miwa-chat.png" alt="" width={48} height={40} /></span>
+            <span className="grid size-16 shrink-0 place-items-center rounded-[14px]" style={{ background: c.coralSoft }}><Image src="/img/mindforward-m.png" alt="" width={40} height={40} /></span>
             <div>
               <p className="text-[1rem] font-semibold leading-snug" style={{ color: c.ink }}>Hellere skrive direkte?</p>
               <GrebBtn href="mailto:kontakt@mindforward.dk" onDark className="mt-3">kontakt@mindforward.dk</GrebBtn>
@@ -634,14 +638,14 @@ function Sec({ sep, k, children }: { sep?: Sep; k: number; children: React.React
   return inner;
 }
 
-export function Forside2({ practice, pilot, sep, steps, platform }: { practice?: React.ReactNode; pilot?: React.ReactNode; sep?: Sep; steps?: React.ReactNode; platform?: React.ReactNode } = {}) {
-  const parts = [platform ?? <Platform key="p" />, steps ?? <FeatureBento key="s" />, <Cases key="c" />, practice ?? <Practice key="o" />, pilot ?? <Pilot key="l" />, <Price key="r" />, <Faq key="f" />, <KontaktSide key="k" heading="h2" id="kontakt" />];
+export function Forside2({ practice, pilot, sep, steps, platform, price, problem, kontakt, skarp }: { practice?: React.ReactNode; pilot?: React.ReactNode; sep?: Sep; steps?: React.ReactNode; platform?: React.ReactNode; price?: React.ReactNode; problem?: React.ReactNode; kontakt?: React.ReactNode; skarp?: boolean } = {}) {
+  const parts = [platform ?? <Platform key="p" skarp={skarp} />, steps ?? <FeatureBento key="s" />, <Cases key="c" />, practice ?? <Practice key="o" />, pilot ?? <Pilot key="l" />, price ?? <Price key="r" />, <Faq key="f" />, kontakt ?? <KontaktSide key="k" heading="h2" id="kontakt" />];
   return (
     <div style={{ background: c.page }}>
       {/* In white areas the white cards and buttons switch to the page colour so they still read as cards. */}
       <style>{`[data-tone="white"] .bg-white { background-color: ${c.page}; } [data-tone="sand"] .bg-white { background-color: #fff; }`}</style>
       {/* Marco 2026-11-23: the problem comes right after the hero; the video testimonials row is gone (the videos are in the hero). */}
-      <Problem />
+      {problem ?? <Problem />}
       {parts.map((node, k) => <Sec key={k} sep={sep} k={k}>{node}</Sec>)}
     </div>
   );
