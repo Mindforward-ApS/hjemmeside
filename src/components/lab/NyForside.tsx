@@ -129,7 +129,8 @@ function ToolCycler() {
   }, [reduce]);
   const t = cycleTools[i];
   return (
-    <span className="relative -ml-1 inline-flex h-7 min-w-[7.5rem] items-center overflow-hidden" aria-label="Claude, ChatGPT og Copilot">
+    <span className="relative -ml-1 inline-flex h-7 min-w-[7.5rem] items-center overflow-hidden">
+      <span className="sr-only">Claude, ChatGPT og Copilot</span>
       <span key={t.name} aria-hidden className="nf-cycle inline-flex items-center gap-2 font-semibold text-white">
         <Image src={t.src} alt="" width={20} height={20} className="size-5 rounded-[5px]" />
         {t.name}

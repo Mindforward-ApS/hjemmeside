@@ -10,6 +10,7 @@ import { GrebBtn } from "@/components/ui/GrebBtn";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { VaerktoejBeam } from "./VaerktoejBeam";
 import { EuBadge } from "./EuBadge";
+import { LazyVideo } from "@/components/lab/LazyVideo";
 
 const ink = "#0f0d0c";
 const muted = "#4a4440";
@@ -86,7 +87,7 @@ export function FeatureBento({ enKnap = false, skarp = false }: { enKnap?: boole
             <div className="order-first flex flex-1 justify-center lg:order-none">
               <div data-mind="peek" className="relative w-[250px] rounded-[42px] p-[8px] shadow-[0_30px_60px_-28px_rgba(31,22,17,0.55)] lg:w-[236px]" style={{ background: "#0f0d0c" }}>
                 <div className="relative overflow-hidden rounded-[34px] bg-white" style={{ aspectRatio: "390 / 844" }}>
-                  <video src="/video/platform-mobil.mp4" poster="/video/platform-mobil-poster.jpg" autoPlay muted loop playsInline aria-label="Platformen på en telefon: oversigt, kurser og kursusbeviser" className="absolute inset-0 h-full w-full object-cover" />
+                  <LazyVideo src="/video/platform-mobil.mp4" poster="/video/platform-mobil-poster.jpg" autoPlay muted loop playsInline aria-label="Platformen på en telefon: oversigt, kurser og kursusbeviser" className="absolute inset-0 h-full w-full object-cover" />
                 </div>
                 <span aria-hidden className="absolute left-1/2 top-[15px] h-[20px] w-[72px] -translate-x-1/2 rounded-full" style={{ background: "#0f0d0c" }} />
               </div>

@@ -76,7 +76,7 @@ export function Problem({ udenDublet = false }: { udenDublet?: boolean } = {}) {
               <p className={`${head} text-[1.25rem]`} style={{ color: ink }}>Selvlært, i farten</p>
             </div>
             <p className={`${head} mt-8 !font-semibold text-[clamp(2.75rem,2rem+2vw,3.25rem)] leading-none tracking-[-0.04em] tabular-nums`} style={{ color: ink }}>1 ud af 10</p>
-            <p className="mt-3 text-[1rem]" style={{ color: muted }}>har fået formel AI-træning på jobbet <span className="text-[0.8125rem] opacity-70">(CBS, 2026)</span></p>
+            <p className="mt-3 text-[1rem]" style={{ color: muted }}>har fået formel AI-træning på jobbet <span className="text-[0.8125rem]">(CBS, 2026)</span></p>
             <ul className="mt-7 space-y-3.5 border-t pt-7" style={{ borderColor: line }}>
               {uden.map((t) => <li key={t} className="flex gap-3 text-[1rem] leading-6" style={{ color: muted }}><Minus />{t}</li>)}
             </ul>

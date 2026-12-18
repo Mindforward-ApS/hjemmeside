@@ -10,6 +10,7 @@ import { Price, Faq } from "@/components/lab/Forside2";
 import * as Pilot3 from "@/components/lab/PilotTre";
 import { KontaktSide } from "@/components/forms/KontaktSide";
 import { appLinks } from "@/lib/app";
+import { LazyVideo } from "@/components/lab/LazyVideo";
 
 // Version 2 · Historien (Marco 2026-11-26: "Du skal bygge noget"). The page reads as one team's way from AI "i farten"
 // to AI on the whole team, chapter by chapter, with the product shown at each step: the lesson on the phone, the
@@ -72,7 +73,7 @@ export function HistorieForside() {
       <Chapter step="Uge 1" title="Ti minutter om dagen, på telefonen" flip media={
         <div className="mx-auto w-[260px] rounded-[42px] p-[8px] shadow-[0_40px_80px_-30px_rgba(31,22,17,0.55)]" style={{ background: "#0f0d0c" }}>
           <div className="relative overflow-hidden rounded-[34px] bg-white" style={{ aspectRatio: "390 / 844" }}>
-            <video src="/video/platform-mobil.mp4" poster="/video/platform-mobil-poster.jpg" autoPlay muted loop playsInline aria-label="Platformen på en telefon: oversigt, kurser og kursusbeviser" className="absolute inset-0 h-full w-full object-cover" />
+            <LazyVideo src="/video/platform-mobil.mp4" poster="/video/platform-mobil-poster.jpg" autoPlay muted loop playsInline aria-label="Platformen på en telefon: oversigt, kurser og kursusbeviser" className="absolute inset-0 h-full w-full object-cover" />
           </div>
         </div>
       }>
