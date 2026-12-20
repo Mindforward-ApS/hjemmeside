@@ -1,0 +1,23 @@
+# Mindforward
+
+> Mindforward er en dansk læringsplatform med korte online kurser i ChatGPT, Microsoft Copilot og Claude til medarbejdere og ledere. Alt er på dansk.
+
+Mindforward ApS er en selvstændig dansk virksomhed. En lektion tager cirka 10 minutter, og et helt kursus tager 1-2 timer. Hver lektion slutter med en opgave i et øvemiljø, hvor man selv skriver prompten og får en score fra 0 til 100 og feedback med det samme. Når kurset er gennemført, får man et kursusbevis med navn, score og et unikt ID, som kan tjekkes via en QR-kode. Lederen får et overblik over holdets fremskridt. Platformen er hostet i EU med data i Frankfurt, og en databehandleraftale følger med.
+
+Kursusbeviset dokumenterer gennemført træning. Det er ikke en certificering efter EU's AI-forordning.
+
+## Kurser
+
+- [Copilot-kursus](https://mindforward.dk/copilot-kursus): Online kursus i Microsoft 365 Copilot til medarbejdere, med Outlook, Teams, Word og Excel.
+- [ChatGPT-kursus](https://mindforward.dk/chatgpt-kursus): Online kursus i ChatGPT til arbejdsbrug.
+- [Claude-kursus](https://mindforward.dk/claude-kursus): Online kursus i Claude på dansk.
+- [AI-kursus for virksomheder](https://mindforward.dk/ai-kursus-for-virksomheder): AI-træning til hele holdet, med overblik til lederen.
+
+## Priser og kontakt
+
+- [Priser](https://mindforward.dk/priser): Aktuelle priser for virksomheder og private.
+- [Kontakt](https://mindforward.dk/kontakt): Telefon 30 12 70 10, kontakt@mindforward.dk.
+
+## Viden
+
+- [Blog](https://mindforward.dk/blog): Guides og nyheder på dansk om Copilot, ChatGPT og Claude på arbejdet.

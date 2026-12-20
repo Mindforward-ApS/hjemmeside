@@ -77,6 +77,12 @@ En lektion tager cirka ti minutter, og et helt kursus tager en til to timer. Det
 
 Som leder kan du følge med i, hvem på holdet der er nået hvor langt, og få en rapport på det. Hver medarbejder, der bliver færdig, får et kursusbevis med navn, score og et unikt ID, som kan tjekkes med en QR-kode.
 
+## Læs også
+
+- [Copilot i Excel: 6 opgaver den løser - og hvor den fejler](/blog/copilot-i-excel-6-opgaver)
+- [Copilot-kursus: online eller fysisk? Sådan vælger I](/blog/copilot-kursus-online-eller-fysisk)
+- [Hvad koster et Copilot-kursus? Priser, og hvad I får for pengene](/blog/hvad-koster-et-copilot-kursus)
+
 ## Ofte stillede spørgsmål
 
 ### Skal medarbejderne kunne noget på forhånd?

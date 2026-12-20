@@ -80,6 +80,12 @@ Hver lektion slutter med en opgave i øvemiljøet, hvor du skriver prompten selv
 
 Priserne står på vores [prisside](/priser).
 
+## Læs også
+
+- [Copilot-kursus: online eller fysisk? Sådan vælger I](/blog/copilot-kursus-online-eller-fysisk)
+- [Hvad lærer man på et Copilot-kursus? Outlook, Word og Excel](/blog/hvad-laerer-man-paa-et-copilot-kursus)
+- [Hvorfor bruger medarbejderne ikke Copilot? Fem årsager og en plan](/blog/hvorfor-bruger-medarbejderne-ikke-copilot)
+
 ## Ofte stillede spørgsmål
 
 ### Hvad koster et Copilot-kursus pr. deltager?
