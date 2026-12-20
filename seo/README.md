@@ -10,6 +10,10 @@ til på en kursusplatform.
 | [`blog-cloud-runbook.md`](blog-cloud-runbook.md) | Facit for blog-agenterne: regler, filformat, billeder og udgivelse. |
 | [`blog-backlog.md`](blog-backlog.md) | Emnekøen til blogindlæg. Øverst skrives først. |
 | [`blog-log.md`](blog-log.md) | Log over udgivne indlæg. Læs den før hvert nyt indlæg. |
+| [`blog-agenter-claude-chatgpt.md`](blog-agenter-claude-chatgpt.md) | De to blog-agenter for Claude og ChatGPT: regler oven i runbooken. |
+| [`blog-koe-claude.md`](blog-koe-claude.md) | Emnekøen til Claude-agenten. |
+| [`blog-koe-chatgpt.md`](blog-koe-chatgpt.md) | Emnekøen til ChatGPT-agenten. |
+| [`blog-sprogregler.md`](blog-sprogregler.md) | Sprogregler for alle blogindlæg (uddrag af sprogguiden). |
 | [`soegeord-undervisning.csv`](soegeord-undervisning.csv) | 240 søgeord om kurser, uddannelse, workshops og foredrag med volumen. |
 
 ## Faste regler
