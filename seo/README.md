@@ -10,6 +10,8 @@ til på en kursusplatform.
 | [`blog-cloud-runbook.md`](blog-cloud-runbook.md) | Facit for blog-agenterne: regler, filformat, billeder og udgivelse. |
 | [`blog-backlog.md`](blog-backlog.md) | Emnekøen til blogindlæg. Øverst skrives først. |
 | [`blog-log.md`](blog-log.md) | Log over udgivne indlæg. Læs den før hvert nyt indlæg. |
+| [`faktatekst-om-mindforward.md`](faktatekst-om-mindforward.md) | Den faste tekst om Mindforward til siden, LinkedIn og profiler. |
+| [`samlesider/`](samlesider/README.md) | Udkast til samlesider for Claude og ChatGPT. |
 | [`soegeord-undervisning.csv`](soegeord-undervisning.csv) | 240 søgeord om kurser, uddannelse, workshops og foredrag med volumen. |
 
 ## Faste regler

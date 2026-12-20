@@ -1,0 +1,54 @@
+# Fortæller Bing og de andre IndexNow-søgemaskiner, at et blogindlæg er nyt eller ændret.
+# Kører, når der pushes til main med ændringer i content/blog/. Rører ikke siden.
+# Nøglen er ikke hemmelig: den ligger offentligt i public/b1f7fcd47e9cdde736ec93c7dffb2d42.txt, som IndexNow kræver.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/blog/**.md"
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Find nye og ændrede indlæg
+        id: find
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then BEFORE="$AFTER~1"; fi
+          git diff --name-only --diff-filter=AM "$BEFORE" "$AFTER" -- 'content/blog/*.md' \
+            | sed -E 's#^content/blog/(.+)\.md$#https://mindforward.dk/blog/\1#' > urls.txt
+          if [ -s urls.txt ]; then echo "https://mindforward.dk/blog" >> urls.txt; fi
+          echo "antal=$(wc -l < urls.txt | tr -d ' ')" >> "$GITHUB_OUTPUT"
+          cat urls.txt
+
+      - name: Vent, til det første indlæg er live
+        if: steps.find.outputs.antal != '0'
+        run: |
+          url=$(head -n 1 urls.txt)
+          for i in $(seq 1 20); do
+            if [ "$(curl -s -o /dev/null -w '%{http_code}' "$url")" = "200" ]; then echo "live: $url"; exit 0; fi
+            sleep 30
+          done
+          echo "Indlægget blev ikke live inden for 10 minutter: $url"; exit 1
+
+      - name: Send til IndexNow
+        if: steps.find.outputs.antal != '0'
+        run: |
+          jq -R -s '{host: "mindforward.dk", key: "b1f7fcd47e9cdde736ec93c7dffb2d42", keyLocation: "https://mindforward.dk/b1f7fcd47e9cdde736ec93c7dffb2d42.txt", urlList: (split("\n") | map(select(length > 0)))}' urls.txt > payload.json
+          cat payload.json
+          curl -sS -o svar.txt -w '%{http_code}\n' -X POST 'https://api.indexnow.org/indexnow' \
+            -H 'Content-Type: application/json; charset=utf-8' --data-binary @payload.json | tee kode.txt
+          kode=$(cat kode.txt)
+          if [ "$kode" != "200" ] && [ "$kode" != "202" ]; then cat svar.txt; exit 1; fi
